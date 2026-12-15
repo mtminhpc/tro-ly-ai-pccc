@@ -82,6 +82,25 @@ button:disabled{cursor:not-allowed}
 .sap-co-t:focus{outline:none}
 .sap-co-s{margin:4px 0 12px;font-size:16.5px;color:var(--ink2)}
 
+/* Tin tức PCCC (danh sách tin PC07 lấy tự động) */
+.ds-tin{padding:18px 24px 20px;background:#FFF8E8;border-bottom:1px solid var(--kem-d)}
+.ds-tin-dau{max-width:80ch}
+.ds-tin-t{margin:0;font:700 22px/1.3 var(--sans);color:var(--ink)}
+.ds-tin-t:focus{outline:none}
+.ds-tin-s{margin:4px 0 0;font-size:16.5px;line-height:1.5;color:var(--ink2)}
+.ds-tin-tt{margin:14px 0 0;font-size:16.5px;color:var(--ink2)}
+.ds-tin-ds{list-style:none;margin:16px 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tt-in{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.tt-anh{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--mat)}
+.tt-anh.trong{background:linear-gradient(0deg,rgba(163,22,29,.08),rgba(163,22,29,.08)),var(--mat)}
+.tt-noi{display:flex;flex-direction:column;gap:6px;flex:1;padding:12px 14px 14px}
+.tt-nhan{align-self:flex-start;margin:0;padding:1px 8px;border-radius:4px;background:var(--do);color:#fff;font:600 14px/1.5 var(--sans)}
+.tt-t{margin:0;font:700 17px/1.4 var(--sans);color:var(--ink)}
+.tt-t:focus{outline:none}
+.tt-meta{display:flex;flex-direction:column;gap:1px;margin:0;font-size:16px;line-height:1.4;color:var(--ink2)}
+.tt-tom{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
+.tt-doc{align-self:flex-start;margin-top:auto;min-height:44px}
+
 .tin{display:flex;align-items:center;min-height:52px;background:#fff;border-bottom:1px solid var(--rule)}
 .tin-ngay{flex:none;margin:0;padding:0 18px 0 24px;border-right:1px solid var(--rule);font:500 16px/1.3 var(--sans);color:var(--ink2);white-space:nowrap}
 .tin-chay{flex:1;display:flex;align-items:center;min-width:0}
@@ -340,6 +359,7 @@ button:disabled{cursor:not-allowed}
 .foot section{min-width:0}
 .foot h2{margin:0 0 2px;font:600 16px/1.35 var(--sans);color:#fff}
 .foot p{margin:0;max-width:80ch}
+.foot .nguon-tin{grid-column:1/-1;max-width:none;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
 
 /* Hộp thoại */
 .dlg{border:0;padding:0;background:transparent;max-width:min(600px,94vw);width:100%;color:var(--ink)}
@@ -385,9 +405,20 @@ button:disabled{cursor:not-allowed}
   .dau-duoi{font-size:16.5px;line-height:1.3}
   .dau-duoi > span{display:inline-block}
   /* hàng thanh mục: nút Danh mục bên trái, ngày bên phải; chữ chạy xuống hàng riêng */
-  .dau{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"band band" "menu ngay" "sap sap" "chay chay"}
+  .dau{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"band band" "menu ngay" "sap sap" "dstin dstin" "chay chay"}
   .dau-band{grid-area:band}
   .sap-co{grid-area:sap}
+  .ds-tin{grid-area:dstin;padding:14px 16px 16px}
+  .ds-tin-t{font-size:20px}
+  .ds-tin-ds{grid-template-columns:minmax(0,1fr);gap:12px}
+  /* điện thoại: ảnh nhỏ bên trái tiêu đề; tóm tắt và nút chạy hết bề ngang */
+  .tt-in{display:grid;grid-template-columns:100px minmax(0,1fr);gap:6px 12px;align-content:start;padding:12px}
+  .tt-anh{grid-column:1;grid-row:1/span 3;width:100px;border-radius:4px}
+  .tt-noi{display:contents}
+  .tt-nhan,.tt-t,.tt-meta{grid-column:2}
+  .tt-nhan{justify-self:start}
+  .tt-tom,.tt-doc{grid-column:1/-1}
+  .tt-doc{width:100%;justify-content:center}
   .tin{display:contents}
   .tin-ngay{grid-area:ngay;display:flex;align-items:center;justify-content:flex-end;padding:0 16px 0 8px;border-right:0;background:var(--kem);border-bottom:1px solid var(--kem-d)}
   .tin-chay{grid-area:chay;min-height:44px;background:#fff;border-bottom:1px solid var(--rule)}

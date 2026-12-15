@@ -44,4 +44,5 @@ test('chu-chay.json đúng khuôn', () => {
     assert.ok(typeof x.nguon === 'string' && x.nguon.trim(), 'nguon');
     assert.doesNotMatch(x.chu, /https?:\/\//, 'không có đường dẫn ngoài');
   }
+  assert.ok(Number.isInteger(d.tin_moi) && d.tin_moi >= 0 && d.tin_moi <= 3, 'tin_moi: số tiêu đề tin PC07 mới nhất đưa vào chữ chạy (0–3)');
 });

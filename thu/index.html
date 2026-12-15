@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Tra cứu nhanh quy định PCCC</title>
@@ -38,7 +39,7 @@
       </button>
       <ul class="menu-ds" id="menu-ds">
         <li><a href="#tro-ly" aria-current="page">Trợ lý tra cứu</a></li>
-        <li><button type="button" data-muc="Tin tức PCCC" aria-controls="sap-co" aria-expanded="false">Tin tức PCCC <span class="menu-sap">(sắp có)</span></button></li>
+        <li><button type="button" data-muc="Tin tức PCCC" aria-controls="tin-pccc" aria-expanded="false">Tin tức PCCC</button></li>
         <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="sap-co" aria-expanded="false">Văn bản pháp luật <span class="menu-sap">(sắp có)</span></button></li>
         <li><button type="button" data-muc="Hướng dẫn an toàn" aria-controls="sap-co" aria-expanded="false">Hướng dẫn an toàn <span class="menu-sap">(sắp có)</span></button></li>
       </ul>
@@ -48,6 +49,15 @@
       <p class="sap-co-s">Trong lúc chờ, bạn vẫn dùng được Trợ lý tra cứu ngay bên dưới hoặc xem câu hỏi thường gặp.</p>
       <div class="btn-row"><button type="button" class="btn" data-act="den-faq">Xem câu hỏi thường gặp</button><button type="button" class="btn" id="sap-co-dong">Đóng</button></div>
     </div>
+    <section class="ds-tin" id="tin-pccc" hidden aria-labelledby="tin-pccc-t">
+      <div class="ds-tin-dau">
+        <h2 class="ds-tin-t" id="tin-pccc-t" tabindex="-1">Tin tức PCCC</h2>
+        <p class="ds-tin-s">Tin và ảnh lấy tự động từ trang của Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM. Tin của Khu vực 24 xếp trước. Bấm “Đọc trên trang gốc” để xem bài đầy đủ.</p>
+      </div>
+      <p class="ds-tin-tt" id="tin-tt" role="status">Đang tải tin…</p>
+      <ul class="ds-tin-ds" id="tin-ds"></ul>
+      <div class="btn-row"><button type="button" class="btn" id="tin-them" hidden>Xem thêm tin</button><button type="button" class="btn" id="tin-dong">Đóng</button></div>
+    </section>
     <div class="tin">
       <p class="tin-ngay"><time id="ngay"></time></p>
       <div class="tin-chay" id="chu-chay" role="region" aria-label="Nhắc an toàn" tabindex="0">
@@ -165,6 +175,7 @@
       <h2 id="mt-h">Miễn trừ trách nhiệm</h2>
       <p>Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 30 ngày để cải thiện chất lượng.</p>
     </section>
+    <p class="nguon-tin">Nguồn tin và ảnh: Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM (pccc-congan.hochiminhcity.gov.vn). <span id="tin-cap-nhat">Cập nhật tự động lúc …</span></p>
   </footer>
 </div>
 </div>

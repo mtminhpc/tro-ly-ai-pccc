@@ -4,6 +4,9 @@
 //   - prefers-reduced-motion hoặc màn hẹp (điện thoại): đứng yên, hiện lần lượt từng dòng
 //   - trường nguon giữ trong dữ liệu, không hiện ra
 //   - bước nhảy 30 khung hình/giây; trình duyệt tự dừng khi tab ẩn
+//   - tin_moi: nối thêm tiêu đề tin PC07 mới nhất (du-lieu/tin.json)
+// Mục "Tin tức PCCC" mở danh sách tin (js/tin.js); chân trang ghi giờ cập nhật tin.
+import { docTin, dongChuChay, gioCapNhat, veDanhSach } from './tin.js';
 
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const TOC_DO = 55; // điểm ảnh mỗi giây
@@ -40,8 +43,10 @@ function ganMenu() {
   document.addEventListener('focusin', (e) => { if (dangMoMenu() && !nav.contains(e.target)) datMo(false); });
 
   const nutMuc = ds.querySelectorAll('button[data-muc]');
+  const dsTin = $('#tin-pccc'), dsTinT = $('#tin-pccc-t');
   const dongSap = (veNut) => {
     sap.hidden = true;
+    if (dsTin) dsTin.hidden = true;
     let nut = null;
     nutMuc.forEach((b) => { if (b.getAttribute('aria-expanded') === 'true') nut = b; b.setAttribute('aria-expanded', 'false'); });
     if (veNut && nut) nut.focus();
@@ -51,12 +56,19 @@ function ganMenu() {
     dongSap(false);
     if (dangMo) return;
     b.setAttribute('aria-expanded', 'true');
+    if (hep.matches) datMo(false);
+    if (dsTin && b.getAttribute('aria-controls') === 'tin-pccc') {
+      moTin();
+      dsTin.hidden = false;
+      dsTinT.focus({ preventScroll: true });
+      return;
+    }
     sapT.textContent = `Mục “${b.dataset.muc}” sắp có.`;
     sap.hidden = false;
-    if (hep.matches) datMo(false);
     sapT.focus({ preventScroll: true });
   }));
   $('#sap-co-dong')?.addEventListener('click', () => dongSap(true));
+  $('#tin-dong')?.addEventListener('click', () => dongSap(true));
   sap.addEventListener('click', (e) => { if (e.target.closest('[data-act="den-faq"]')) dongSap(false); });
   ds.querySelector('a[aria-current]')?.addEventListener('click', () => { dongSap(false); datMo(false); });
 }
@@ -129,13 +141,48 @@ async function taiChuChay() {
     const r = await fetch('du-lieu/chu-chay.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
-    const dong = (Array.isArray(d?.dong) ? d.dong : [])
+    let dong = (Array.isArray(d?.dong) ? d.dong : [])
       .filter((x) => x && typeof x.chu === 'string' && x.chu.trim())
       .map((x) => ({ chu: x.chu.trim(), nguon: typeof x.nguon === 'string' ? x.nguon.trim() : '' }));
+    // tin_moi: số tiêu đề tin PC07 mới nhất nối vào cuối chữ chạy (lỗi tải tin thì bỏ qua)
+    const soTin = Number.isInteger(d?.tin_moi) ? d.tin_moi : 0;
+    if (soTin > 0) dong = dong.concat(await taiTin().then((t) => dongChuChay(t.tin, soTin), () => []));
     if (dong.length) chayChu(dong);
   } catch { /* giữ dòng mặc định trong index.html, đứng yên */ }
+}
+
+/* ---------- Tin PCCC (du-lieu/tin.json) ---------- */
+let henTin = null;
+function taiTin() {
+  if (!henTin) {
+    henTin = fetch('du-lieu/tin.json', { cache: 'no-cache' })
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(docTin)
+      .catch((e) => { henTin = null; throw e; }); // lần mở sau thử lại
+  }
+  return henTin;
+}
+
+let daVeTin = false;
+function moTin() {
+  const tt = $('#tin-tt'), ul = $('#tin-ds'), them = $('#tin-them');
+  if (daVeTin || !tt || !ul || !them) return;
+  tt.hidden = false;
+  tt.textContent = 'Đang tải tin…';
+  taiTin().then((d) => {
+    if (!d.tin.length) { tt.textContent = 'Chưa có tin. Mời xem lại sau.'; return; }
+    tt.hidden = true;
+    veDanhSach(ul, them, d.tin);
+    daVeTin = true;
+  }, () => { tt.textContent = 'Chưa tải được tin. Kiểm tra mạng rồi mở lại mục này.'; });
+}
+
+function ghiGioCapNhat() {
+  const o = $('#tin-cap-nhat');
+  if (o) taiTin().then((d) => { o.textContent = gioCapNhat(d.capNhat); }, () => { o.textContent = gioCapNhat(''); });
 }
 
 veNgay();
 ganMenu();
 taiChuChay();
+ghiGioCapNhat();
