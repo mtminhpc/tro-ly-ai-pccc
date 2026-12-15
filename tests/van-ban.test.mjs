@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { docVanBan, nhomVanBan, veVanBan, THU_TU_LOAI } from '../thu/js/van-ban.js';
+import { docVanBan, nhomVanBan, veVanBan, THU_TU_LOAI, nhanNgan, tenNgan, locVanBan, veThanhLoai, khoaNgay } from '../thu/js/van-ban.js';
 import { gioDuLieu } from '../thu/js/tin.js';
 import { taoDomGia } from './gia-dom.mjs';
 
@@ -44,29 +44,102 @@ test('nhomVanBan: Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định
 
 const chuTrong = (n) => [n.textContent, ...n.children.map(chuTrong)].join(' ');
 
-test('veVanBan: nhóm có tiêu đề + số văn bản; sắp có hiệu lực có nhãn ngày; nhãn sửa đổi hiện rõ; lĩnh vực khác', () => {
+test('khoaNgay + nhomVanBan (Board 15/12 khuya): trong nhóm xếp ngày ban hành mới nhất trước; chỉ ghi năm xếp sau ngày đủ cùng năm; không ngày cuối cùng', () => {
+  assert.ok(khoaNgay('29/11/2024') > khoaNgay('2024'));
+  assert.ok(khoaNgay('2024') > khoaNgay('31/12/2023'));
+  assert.equal(khoaNgay(''), -1);
+  const n = nhomVanBan([
+    vb({ so_hieu: 'A', ngay_ban_hanh: '2019' }), vb({ so_hieu: 'B', ngay_ban_hanh: '20/11/2026' }),
+    vb({ so_hieu: 'C', ngay_ban_hanh: '' }), vb({ so_hieu: 'D', ngay_ban_hanh: '21/11/2019' }), vb({ so_hieu: 'E', ngay_ban_hanh: '01/07/2025' }),
+  ]);
+  assert.deepEqual(n[0].ds.map((x) => x.so_hieu), ['B', 'E', 'D', 'A', 'C']);
+});
+
+test('nhanNgan: nhãn ngắn cho dòng gọn', () => {
+  assert.deepEqual(nhanNgan(vb({ trang_thai: 'SAP-CO-HIEU-LUC', ngay_hieu_luc: '01/03/2027', nhan_canh_bao: 'SẮP CÓ HIỆU LỰC - chưa áp dụng' })), { chu: 'Sắp hiệu lực 01/03/2027', kieu: 'sap' });
+  assert.deepEqual(nhanNgan(vb({ nhan_canh_bao: 'ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15 (Điều 10…)' })), { chu: 'Đã sửa đổi', kieu: 'sua' });
+  assert.deepEqual(nhanNgan(vb({ nhan_canh_bao: 'ĐÃ BỊ SỬA TIẾP bởi NĐ 58/2026' })), { chu: 'Đã sửa đổi', kieu: 'sua' });
+  assert.deepEqual(nhanNgan(vb({ nhan_canh_bao: 'VĂN BẢN SỬA ĐỔI Luật PCCC 55/2024/QH15' })), { chu: 'Văn bản sửa đổi', kieu: 'sdoi' });
+  assert.deepEqual(nhanNgan(vb({ nhan_canh_bao: 'VĂN BẢN HỢP NHẤT NĐ 189/2025/NĐ-CP' })), { chu: 'Hợp nhất', kieu: 'khac' });
+  assert.deepEqual(nhanNgan(vb({ nhan_canh_bao: 'QUY ĐỊNH BẮT BUỘC (thay vai trò…)' })), { chu: 'Bắt buộc', kieu: 'khac' });
+  assert.deepEqual(nhanNgan(vb({ nhan_canh_bao: 'Chỉ thay phần an ninh trật tự…' })), { chu: 'Lưu ý', kieu: 'khac' });
+  assert.equal(nhanNgan(vb()), null);
+});
+
+test('tenNgan: cắt ở ranh giới từ, tối đa 90 ký tự', () => {
+  assert.equal(tenNgan('Luật PCCC'), 'Luật PCCC');
+  const t = tenNgan('chữ '.repeat(60));
+  assert.ok(t.length <= 90 && t.endsWith('…') && !t.includes('  '));
+});
+
+test('locVanBan: gõ không dấu theo số hiệu, tên, loại; lọc theo loại', () => {
+  const ds = [vb(), vb({ so_hieu: '105/2025/NĐ-CP', loai: 'Nghị định', mo_ta: 'Quy định chi tiết Luật PCCC và CNCH' }),
+    vb({ so_hieu: 'QCVN 06:2022/BXD (TT 06/2022/TT-BXD)', loai: 'QCVN-TCVN', mo_ta: 'An toàn cháy cho nhà và công trình' })];
+  const so = (q, l) => locVanBan(ds, q, l).map((x) => x.so_hieu);
+  assert.deepEqual(so('nd 105'), ['105/2025/NĐ-CP']);
+  assert.deepEqual(so('nghi dinh'), ['105/2025/NĐ-CP']);
+  assert.deepEqual(so('an toan chay'), ['QCVN 06:2022/BXD (TT 06/2022/TT-BXD)']);
+  assert.deepEqual(so('qcvn 06'), ['QCVN 06:2022/BXD (TT 06/2022/TT-BXD)']);
+  assert.deepEqual(so('PHÒNG CHÁY'), ['55/2024/QH15']);
+  assert.equal(so('').length, 3);
+  assert.deepEqual(so('', 'Luật'), ['55/2024/QH15']);
+  assert.deepEqual(so('xyz'), []);
+});
+
+
+test('veVanBan: nhóm "Loại (số)"; mỗi văn bản một dòng gọn mở được (số hiệu, tên ngắn, ngày, nhãn ngắn), mở ra thấy đủ', () => {
   const document = taoDomGia();
   const khung = document.createElement('div');
-  veVanBan(khung, [
+  const dai = 'Luật sửa đổi, bổ sung một số điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ, Luật PCCC và CNCH';
+  const n = veVanBan(khung, [
     vb({ nhan_canh_bao: 'ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15' }),
-    vb({ so_hieu: '40/2026/QH16', trang_thai: 'SAP-CO-HIEU-LUC', ngay_hieu_luc: '01/01/2028', nhan_canh_bao: 'SẮP CÓ HIỆU LỰC - chưa áp dụng' }),
-    vb({ loai: 'QCVN-TCVN', so_hieu: 'QCVN 17:2018/BXD', linh_vuc: 'Lĩnh vực khác' }),
+    vb({ so_hieu: '42/2026/QH16', trang_thai: 'SAP-CO-HIEU-LUC', ngay_ban_hanh: '20/11/2026', ngay_hieu_luc: '01/03/2027', mo_ta: dai, nhan_canh_bao: 'SẮP CÓ HIỆU LỰC - chưa áp dụng' }),
+    vb({ loai: 'QCVN-TCVN', so_hieu: 'QCVN 17:2018/BXD', linh_vuc: 'Lĩnh vực khác', ngay_hieu_luc: '' }),
   ]);
+  assert.equal(n, 3);
   const nhom = khung.querySelectorAll('section');
   assert.equal(nhom.length, 2);
   assert.equal(nhom[0].querySelector('h3').textContent, 'Luật (2)');
   assert.equal(nhom[1].querySelector('h3').textContent, 'QCVN-TCVN (1)');
   const the = khung.querySelectorAll('li');
   assert.equal(the.length, 3);
-  assert.equal(the[0].querySelector('.vb-so').textContent, 'Luật 55/2024/QH15');
-  assert.equal(the[0].querySelector('.vb-sua').textContent, 'ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15');
-  assert.equal(the[0].querySelector('.vb-sap'), null);
-  assert.match(chuTrong(the[0]), /Ban hành 29\/11\/2024/);
-  assert.match(chuTrong(the[0]), /hiệu lực từ 01\/07\/2025/);
-  assert.equal(the[1].querySelector('.vb-sap').textContent, 'Sắp có hiệu lực từ 01/01/2028');
+  // mới nhất trước: Luật 42/2026 trước Luật 55/2024
+  assert.equal(the[0].querySelector('.vb-so').textContent, 'Luật 42/2026/QH16');
+  assert.equal(the[0].querySelector('.vb-nhan').textContent, 'Sắp hiệu lực 01/03/2027');
+  assert.ok(the[0].querySelector('.vb-ten').textContent.length <= 90);
+  assert.equal(the[0].querySelector('.vb-mt').textContent, dai, 'mở dòng thấy đủ mô tả');
+  assert.equal(the[0].querySelector('.vb-ngay').textContent, 'Ban hành 20/11/2026');
+  assert.ok(the[0].querySelector('details') && the[0].querySelector('summary'));
+  assert.equal(the[1].querySelector('.vb-so').textContent, 'Luật 55/2024/QH15');
+  assert.equal(the[1].querySelector('.vb-nhan').textContent, 'Đã sửa đổi');
+  assert.equal(the[1].querySelector('.vb-sua').textContent, 'ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15');
+  assert.equal(the[1].querySelector('.vb-ngay').textContent, 'Ban hành 29/11/2024 · Hiệu lực 01/07/2025');
+  assert.match(chuTrong(the[1]), /Quốc hội/);
   assert.equal(the[2].querySelector('.vb-so').textContent, 'QCVN 17:2018/BXD', 'QCVN không thêm chữ loại');
   assert.equal(the[2].querySelector('.vb-lv').textContent, 'Lĩnh vực khác');
-  assert.equal(the[0].querySelector('.vb-lv'), null, 'PCCC không gắn nhãn lĩnh vực');
+  assert.equal(the[1].querySelector('.vb-lv'), null, 'PCCC không gắn nhãn lĩnh vực');
+  assert.equal(the[2].querySelector('.vb-nhan'), null);
+});
+
+test('veVanBan: lọc theo ô gõ và loại; không thấy thì báo', () => {
+  const document = taoDomGia();
+  const khung = document.createElement('div');
+  const ds = [vb(), vb({ so_hieu: '105/2025/NĐ-CP', loai: 'Nghị định' })];
+  assert.equal(veVanBan(khung, ds, { q: '105' }), 1);
+  assert.equal(khung.querySelectorAll('section').length, 1);
+  assert.equal(veVanBan(khung, ds, { loai: 'Luật' }), 1);
+  assert.equal(veVanBan(khung, ds, { q: 'khong co' }), 0);
+  assert.match(chuTrong(khung), /Không thấy văn bản/);
+});
+
+test('veThanhLoai: nút "Tất cả" + từng loại kèm số, đánh dấu loại đang chọn', () => {
+  const document = taoDomGia();
+  const thanh = document.createElement('div');
+  veThanhLoai(thanh, [vb(), vb({ loai: 'Nghị định', so_hieu: 'N1' }), vb({ loai: 'Nghị định', so_hieu: 'N2' })], 'Nghị định');
+  const nut = thanh.querySelectorAll('button');
+  assert.deepEqual(nut.map((b) => b.textContent), ['Tất cả (3)', 'Luật (1)', 'Nghị định (2)']);
+  assert.deepEqual(nut.map((b) => b.getAttribute('aria-pressed')), ['false', 'false', 'true']);
+  assert.deepEqual(nut.map((b) => b.dataset.loai), ['', 'Luật', 'Nghị định']);
 });
 
 test('veVanBan: chèn chữ thuần, không chèn HTML', () => {
@@ -102,8 +175,10 @@ test('van-ban.json: đúng khuôn, có cap_nhat +07:00, không có đường d�
   }
 });
 
-test('index.html: mục văn bản và script van-ban nạp qua dau-trang.js', () => {
+test('index.html: mục văn bản có ô lọc nhanh, thanh chọn loại; script van-ban nạp qua dau-trang.js', () => {
   const html = doc('../thu/index.html');
   assert.match(html, /<div class="vb-nhom" id="vb-ds"><\/div>/);
+  assert.match(html, /<input id="vb-loc" type="search"/);
+  assert.match(html, /<div class="vb-thanh" id="vb-thanh" role="group" aria-label="Chọn loại văn bản"><\/div>/);
   assert.match(doc('../thu/js/dau-trang.js'), /from '\.\/van-ban\.js'/);
 });

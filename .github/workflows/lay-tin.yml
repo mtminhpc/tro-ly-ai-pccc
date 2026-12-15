@@ -3,7 +3,8 @@
 # (sửa mã cũng dựng lại trang, kèm tải ảnh). Phút 17 (không phải phút 0): giờ chẵn GitHub đông, lịch hay trễ.
 #
 # Ảnh tin KHÔNG commit vào Git (kho công khai, không tích ảnh trong lịch sử; thu/anh/tin/ trong .gitignore):
-# mỗi lượt tải ảnh vào thư mục làm việc, chỉ commit tin.json (chữ) khi đổi, rồi dựng trang = các tệp của kho
+# mỗi lượt tải ảnh còn thiếu (bộ đệm Actions giữ ảnh cũ), chỉ commit chữ trong thu/du-lieu/ (danh sách +
+# thân bài chép toàn bài) khi đổi, rồi dựng trang = các tệp của kho
 # (trừ tests, tools, .github) + ảnh vừa tải, triển khai bằng upload-pages-artifact + deploy-pages.
 #
 # !!! TRƯỚC KHI GỘP VÀO main: phải đổi Settings > Pages > Build and deployment > Source sang "GitHub Actions"
@@ -31,7 +32,8 @@ concurrency:
 jobs:
   lay-tin:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # lần đầu chép toàn bài (~30 tin + 8 hướng dẫn, nghỉ 2 giây mỗi yêu cầu) chạy lâu
+    timeout-minutes: 45
     permissions:
       contents: write
     outputs:
@@ -44,6 +46,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      # Ảnh (đại diện + trong bài) không vào Git: giữ qua các lượt bằng bộ đệm Actions để chỉ tải ảnh mới
+      - name: Bo dem anh
+        uses: actions/cache@v4
+        with:
+          path: thu/anh/tin
+          key: anh-tin-${{ github.run_id }}
+          restore-keys: anh-tin-
 
       - name: Cai thu vien
         run: python -m pip install -r tools/requirements.txt
@@ -63,11 +73,11 @@ jobs:
         if: steps.lay.outcome == 'failure'
         run: python tools/lay_tin.py --chi-anh
 
-      - name: Commit tin.json neu co thay doi
+      - name: Commit tin.json, huong-dan.json va than bai neu co thay doi
         env:
           MA_DAY: ${{ github.token }}
         run: |
-          git add thu/du-lieu/tin.json thu/du-lieu/huong-dan.json
+          git add --all -- thu/du-lieu/
           if git diff --cached --quiet; then
             echo "Khong co tin moi"
             exit 0

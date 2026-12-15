@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tra cứu nhanh quy định PCCC</title>
+<title>Trợ lý AI</title>
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,24 +54,37 @@
         <h2 class="ds-tin-t" id="tin-pccc-t" tabindex="-1">Tin tức PCCC</h2>
         <p class="ds-tin-gio" id="tin-gio">Dữ liệu cập nhật gần nhất lúc: …</p>
       </div>
-      <p class="ds-tin-tt" id="tin-tt" role="status">Đang tải tin…</p>
-      <ul class="ds-tin-ds" id="tin-ds"></ul>
-      <div class="btn-row"><button type="button" class="btn" id="tin-them" hidden>Xem thêm tin</button><button type="button" class="btn" id="tin-dong">Đóng</button></div>
+      <div class="ds-khoi" id="tin-khoi">
+        <p class="ds-tin-tt" id="tin-tt" role="status">Đang tải tin…</p>
+        <ul class="ds-tin-ds" id="tin-ds"></ul>
+        <div class="btn-row"><button type="button" class="btn" id="tin-them" hidden>Xem thêm tin</button><button type="button" class="btn" id="tin-dong">Đóng</button></div>
+      </div>
+      <article class="bai" id="tin-bai" hidden aria-live="polite"></article>
     </section>
     <section class="ds-tin" id="huong-dan" hidden aria-labelledby="huong-dan-t">
       <div class="ds-tin-dau">
         <h2 class="ds-tin-t" id="huong-dan-t" tabindex="-1">Hướng dẫn cộng đồng</h2>
         <p class="ds-tin-gio" id="hd-gio">Dữ liệu cập nhật gần nhất lúc: …</p>
       </div>
-      <p class="ds-tin-tt" id="hd-tt" role="status">Đang tải bài hướng dẫn…</p>
-      <ul class="ds-tin-ds" id="hd-ds"></ul>
-      <div class="btn-row"><button type="button" class="btn" id="hd-them" hidden>Xem thêm bài</button><button type="button" class="btn" id="hd-dong">Đóng</button></div>
+      <div class="ds-khoi" id="hd-khoi">
+        <p class="ds-tin-tt" id="hd-tt" role="status">Đang tải bài hướng dẫn…</p>
+        <ul class="ds-tin-ds" id="hd-ds"></ul>
+        <div class="btn-row"><button type="button" class="btn" id="hd-them" hidden>Xem thêm bài</button><button type="button" class="btn" id="hd-dong">Đóng</button></div>
+      </div>
+      <article class="bai" id="hd-bai" hidden aria-live="polite"></article>
     </section>
     <section class="ds-tin ds-vb" id="van-ban" hidden aria-labelledby="van-ban-t">
       <div class="ds-tin-dau">
         <h2 class="ds-tin-t" id="van-ban-t" tabindex="-1">Văn bản pháp luật</h2>
         <p class="ds-tin-s">Văn bản còn hiệu lực hoặc sắp có hiệu lực. Đề nghị đối chiếu văn bản gốc.</p>
         <p class="ds-tin-gio" id="vb-gio">Dữ liệu cập nhật gần nhất lúc: …</p>
+      </div>
+      <div class="vb-cong" id="vb-cong" hidden>
+        <label class="vb-loc-l" for="vb-loc">Lọc nhanh theo số hiệu hoặc tên</label>
+        <input id="vb-loc" type="search" placeholder="Ví dụ: 105/2025, QCVN 06, xử phạt" aria-describedby="vb-loc-g vb-dem">
+        <p class="vb-goi-y" id="vb-loc-g">Gõ có dấu hay không dấu đều được. Bấm vào dòng để xem đủ thông tin.</p>
+        <div class="vb-thanh" id="vb-thanh" role="group" aria-label="Chọn loại văn bản"></div>
+        <p class="vb-dem" id="vb-dem" aria-live="polite"></p>
       </div>
       <p class="ds-tin-tt" id="vb-tt" role="status">Đang tải danh sách văn bản…</p>
       <div class="vb-nhom" id="vb-ds"></div>
@@ -97,7 +110,7 @@
 
   <main class="qa" id="tro-ly" aria-labelledby="tieu-de"><div class="qa-in">
     <header class="qa-head">
-      <h1 class="qa-t" id="tieu-de">Tra cứu nhanh quy định PCCC</h1>
+      <h1 class="qa-t" id="tieu-de">Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH</h1>
       <p class="qa-s">trả lời tự động, có kiểm tra trích dẫn</p>
       <p class="qa-note">Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan</p>
       <p class="status">
@@ -124,6 +137,12 @@
       <p class="ask-err" id="loi-hoi" role="alert" hidden></p>
       <div class="fmatch" id="goi-y-faq"></div>
     </form>
+
+    <!-- Điện thoại (≤760px): khung phân tích gọn ngay dưới ô hỏi; js/bo-tri.js chuyển HUD (.an) vào đây -->
+    <div class="an-dt" id="an-dt" hidden>
+      <button type="button" class="an-dt-nut" id="an-dt-nut" aria-expanded="false" aria-controls="an-dt-than"><span class="an-dt-t">Quá trình tra cứu (minh hoạ)</span><span class="an-dt-tom" id="an-dt-tom"></span></button>
+      <div class="an-dt-than" id="an-dt-than"></div>
+    </div>
 
     <div class="wait" id="cho" hidden>
       <p class="w-q"><span>Câu bạn đã gửi</span><q id="cho-q"></q></p>

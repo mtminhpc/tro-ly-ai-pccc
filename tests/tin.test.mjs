@@ -80,18 +80,26 @@ test('dongChuChay: chỉ đưa tin đăng trong 7 ngày vào chữ chạy "Tin m
   assert.deepEqual(dongChuChay([ds[0]], 3, nay), []);
 });
 
-test('veDanhSach: nút "Đọc trên trang gốc" gắn aria-describedby tới tiêu đề tin', () => {
+test('veDanhSach (Board 15/12 khuya): bấm tiêu đề hoặc ảnh mở bài ngay trên trang (#<mục>/<mã>); bỏ nút "Đọc trên trang gốc"', () => {
   taoDomGia();
   const ul = document.createElement('ul'), nut = document.createElement('button');
-  veDanhSach(ul, nut, [tin({ ma: 'h00000000001', tieu_de: 'Một' }), tin({ ma: 'h00000000002', tieu_de: 'Hai' })]);
-  const ids = new Set();
-  for (const li of ul.children) {
-    const h = li.querySelector('h3'), a = li.querySelector('a');
-    assert.ok(h.id, 'tiêu đề có id');
-    assert.equal(a.getAttribute('aria-describedby'), h.id);
-    ids.add(h.id);
-  }
-  assert.equal(ids.size, 2, 'id không trùng');
+  veDanhSach(ul, nut, [tin({ ma: 'h00000000001', tieu_de: 'Một' }), tin({ ma: 'h00000000002', tieu_de: 'Hai', anh: '' })], '', 'huong-dan');
+  const [a, b] = ul.children;
+  const tdA = a.querySelector('h3').querySelector('a');
+  assert.equal(tdA.href, '#huong-dan/h00000000001');
+  assert.equal(tdA.textContent, 'Một');
+  const anh = a.querySelectorAll('a').find((x) => x.querySelector('img'));
+  assert.equal(anh.href, '#huong-dan/h00000000001', 'ảnh bấm được');
+  assert.equal(anh.getAttribute('tabindex'), '-1', 'ảnh không thêm một điểm dừng bàn phím');
+  assert.equal(anh.getAttribute('aria-hidden'), 'true');
+  assert.equal(b.querySelector('h3').querySelector('a').href, '#huong-dan/h00000000002');
+  const chu = (n) => [n.textContent, ...n.children.map(chu)].join(' ');
+  assert.doesNotMatch(chu(ul), /Đọc trên trang gốc/);
+  assert.ok(!ul.querySelectorAll('a').some((x) => x.target === '_blank'), 'danh sách không mở trang ngoài');
+  // mặc định là mục Tin tức
+  const ul2 = document.createElement('ul');
+  veDanhSach(ul2, document.createElement('button'), [tin({ ma: 'h00000000003' })]);
+  assert.equal(ul2.querySelector('h3').querySelector('a').href, '#tin-pccc/h00000000003');
 });
 
 test('veDanhSach: ảnh tin lỗi tải thì thay bằng ô trống (không hiện ảnh vỡ)', () => {
@@ -119,12 +127,10 @@ test('mã JS: không chứa đường dẫn trang PC07, phần tin không dùng 
     const s = readFileSync(new URL(f, thu), 'utf8');
     assert.ok(!s.includes('hochiminhcity'), `${f} có đường dẫn PC07`);
   }
-  for (const f of ['tin.js', 'dau-trang.js']) {
+  for (const f of ['tin.js', 'dau-trang.js', 'bai.js']) {
     const s = readFileSync(new URL(f, thu), 'utf8');
     assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML/.test(s), `${f} dùng innerHTML`);
   }
-  const t = readFileSync(new URL('tin.js', thu), 'utf8');
-  assert.ok(t.includes("'noopener noreferrer'") && t.includes("'_blank'"), 'nút đọc trên trang gốc');
 });
 
 test('tin.json trong kho: đọc được đủ tin, liên kết đúng nguồn, ảnh trong kho', () => {
@@ -140,7 +146,7 @@ test('tin.json trong kho: đọc được đủ tin, liên kết đúng nguồn,
   }
 });
 
-test('veDanhSach: mỗi tin ghi "Nguồn: <liên kết bài>, <đơn vị>", không có đơn vị thì ghi tên trang nguồn', () => {
+test('veDanhSach (Board 15/12 khuya): danh sách ghi nguồn ngắn "Nguồn: <đơn vị>", không có đơn vị thì tên Phòng', () => {
   taoDomGia();
   const ul = document.createElement('ul'), nut = document.createElement('button');
   const NGUON = 'Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM';
@@ -149,15 +155,9 @@ test('veDanhSach: mỗi tin ghi "Nguồn: <liên kết bài>, <đơn vị>", kh�
     tin({ ma: 'n00000000002', lien_ket: GOC + 'w/hai', don_vi: '' }),
   ], NGUON);
   const [a, b] = ul.children.map((li) => li.querySelector('.tt-nguon'));
-  for (const [p, lk, dv] of [[a, GOC + 'w/mot', 'Đội Chữa cháy và CNCH Khu vực 23'], [b, GOC + 'w/hai', NGUON]]) {
-    assert.ok(p, 'có dòng nguồn');
-    assert.equal(p.children[0].textContent, 'Nguồn: ');
-    const l = p.querySelector('a');
-    assert.equal(l.href, lk);
-    assert.equal(l.textContent, lk);
-    assert.equal(l.rel, 'noopener noreferrer');
-    assert.equal(p.children[2].textContent, `, ${dv}`);
-  }
+  assert.equal(a.textContent, 'Nguồn: Đội Chữa cháy và CNCH Khu vực 23');
+  assert.equal(b.textContent, `Nguồn: ${NGUON}`);
+  assert.equal(a.querySelector('a'), null, 'liên kết bài gốc chỉ ghi trong bài');
 });
 
 test('index.html: bỏ dòng "Tin và ảnh lấy tự động…" ở đầu danh sách tin', () => {

@@ -106,3 +106,36 @@ test('CSS: không còn lớp .dlcn-mh (đã bỏ dòng minh hoạ)', () => {
   const css = readFileSync(new URL('../thu/css/trang.css', import.meta.url), 'utf8');
   assert.ok(!css.includes('dlcn-mh'));
 });
+test('Board 15/12 khuya: tên "Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH" thay tên cũ; tab ghi gọn "Trợ lý AI"', () => {
+  const MOI = 'Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH';
+  assert.match(html, /<title>Trợ lý AI<\/title>/);
+  assert.match(html, new RegExp(`<h1 class="qa-t" id="tieu-de">${MOI}</h1>`));
+  const js = readFileSync(new URL('../thu/js/trang.js', import.meta.url), 'utf8');
+  assert.ok(js.includes(`'${MOI}'`), 'ảnh "Lưu ảnh" và chữ "Sao chép" dùng tên mới');
+  for (const [ten, s] of [['index.html', html], ['trang.js', js]]) assert.ok(!s.includes('Tra cứu nhanh quy định PCCC'), ten);
+});
+
+test('Board 15/12 khuya: trống đồng to hơn, rõ hơn chút; chữ trên dải đỏ vẫn đủ tương phản', () => {
+  const css = readFileSync(new URL('../thu/css/trang.css', import.meta.url), 'utf8');
+  const luat = css.match(/\n\.dau-band::before\{[^}]*\}/)?.[0] || '';
+  const rong = Number(luat.match(/width:(\d+)px/)?.[1]);
+  const mo = Number(luat.match(/opacity:([.\d]+)/)?.[1]);
+  assert.ok(rong >= 700 && rong <= 760, `to hơn một chút (${rong}px, trước 620px)`);
+  assert.ok(mo > 0.17 && mo <= 0.22, `rõ hơn một chút (${mo}, trước 0.17)`);
+  // nét trống màu #FFE4AA, alpha 245/255: chỗ nét đậm nhất, chữ vẫn ≥ 4,5:1
+  const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const L = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const a = (245 / 255) * mo;
+  const nen = L([[163, 255], [22, 228], [29, 170]].map(([n, t]) => (1 - a) * n + a * t));
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mau = css.match(/\n\.dau-tren\{[^}]*color:(#[0-9A-Fa-f]{6})/)?.[1];
+  for (const c of ['#FFFFFF', mau]) assert.ok((L(hex(c)) + 0.05) / (nen + 0.05) >= 4.5, `${c} trên dải đỏ`);
+});
+
+test('Tin tức và Hướng dẫn: mỗi mục có khung đọc bài (ẩn), danh sách nằm trong khối riêng', () => {
+  for (const [muc, tien] of [['tin-pccc', 'tin'], ['huong-dan', 'hd']]) {
+    const s = html.slice(html.indexOf(`id="${muc}"`), html.indexOf('</section>', html.indexOf(`id="${muc}"`)));
+    assert.match(s, new RegExp(`<div class="ds-khoi" id="${tien}-khoi">`));
+    assert.match(s, new RegExp(`<article class="bai" id="${tien}-bai" hidden aria-live="polite"></article>`));
+  }
+});

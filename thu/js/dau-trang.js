@@ -5,9 +5,11 @@
 //   - trường nguon giữ trong dữ liệu, không hiện ra
 //   - bước nhảy 30 khung hình/giây; trình duyệt tự dừng khi tab ẩn
 //   - tin_moi: nối thêm tiêu đề tin PC07 mới nhất (du-lieu/tin.json)
-// Mục "Tin tức PCCC" mở danh sách tin (js/tin.js); chân trang ghi giờ cập nhật tin.
+// Mục "Tin tức PCCC" và "Hướng dẫn cộng đồng" mở danh sách (js/tin.js); bấm ảnh/tiêu đề đọc toàn bài ngay trên
+// trang (js/bai.js, địa chỉ #<mục>/<mã> chia sẻ được, nút quay lại trình duyệt dùng được). Chân trang ghi giờ cập nhật tin.
 import { docTin, dongChuChay, gioCapNhat, gioDuLieu, veDanhSach } from './tin.js';
-import { docVanBan, veVanBan } from './van-ban.js';
+import { docVanBan, veVanBan, veThanhLoai } from './van-ban.js';
+import { docHash, duongBai, docBai, veBai } from './bai.js';
 
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const TOC_DO = 55; // điểm ảnh mỗi giây
@@ -28,6 +30,7 @@ function veNgay() {
 }
 
 /* ---------- Thanh mục ---------- */
+let moMuc = () => {};
 function ganMenu() {
   const mo = $('#menu-mo'), ds = $('#menu-ds'), sap = $('#sap-co'), sapT = $('#sap-co-t');
   if (!mo || !ds || !sap) return;
@@ -43,43 +46,43 @@ function ganMenu() {
   document.addEventListener('pointerdown', (e) => { if (dangMoMenu() && !nav.contains(e.target)) datMo(false); });
   document.addEventListener('focusin', (e) => { if (dangMoMenu() && !nav.contains(e.target)) datMo(false); });
 
-  const nutMuc = ds.querySelectorAll('button[data-muc]');
-  const dsTin = $('#tin-pccc'), dsTinT = $('#tin-pccc-t');
-  const dsVb = $('#van-ban'), dsVbT = $('#van-ban-t');
-  const dsHd = $('#huong-dan'), dsHdT = $('#huong-dan-t');
+  const nutMuc = [...ds.querySelectorAll('button[data-muc]')];
+  const MUC_MO = { 'tin-pccc': () => hienDs('tin-pccc'), 'huong-dan': () => hienDs('huong-dan'), 'van-ban': () => moVanBan() };
+  // địa chỉ: mở mục thì #<mục>; đóng thì bỏ # (để bấm lại đúng bài cũ vẫn có sự kiện hashchange)
+  const datDiaChi = (h) => { try { history.replaceState(null, '', location.pathname + location.search + h); } catch { /* bỏ qua */ } };
   const dongSap = (veNut) => {
     sap.hidden = true;
-    if (dsTin) dsTin.hidden = true;
-    if (dsHd) dsHd.hidden = true;
-    if (dsVb) dsVb.hidden = true;
+    for (const id of Object.keys(MUC_MO)) { const x = document.getElementById(id); if (x) x.hidden = true; }
     let nut = null;
     nutMuc.forEach((b) => { if (b.getAttribute('aria-expanded') === 'true') nut = b; b.setAttribute('aria-expanded', 'false'); });
+    if (docHash(location.hash)) datDiaChi('');
+    document.title = TIEU_DE_TAB;
     if (veNut && nut) nut.focus();
   };
+  moMuc = (id, tieuDiem = true) => {
+    const b = nutMuc.find((x) => x.getAttribute('aria-controls') === id);
+    const muc = document.getElementById(id);
+    if (!b || !muc || !(id in MUC_MO)) return;
+    if (b.getAttribute('aria-expanded') !== 'true' || muc.hidden) {
+      dongSap(false);
+      b.setAttribute('aria-expanded', 'true');
+      muc.hidden = false;
+    }
+    if (hep.matches) datMo(false);
+    if (tieuDiem) muc.querySelector('.ds-tin-t')?.focus({ preventScroll: true });
+  };
   nutMuc.forEach((b) => b.addEventListener('click', () => {
-    const dangMo = b.getAttribute('aria-expanded') === 'true';
+    const id = b.getAttribute('aria-controls');
+    if (b.getAttribute('aria-expanded') === 'true') { dongSap(false); return; }
+    if (id in MUC_MO) {
+      moMuc(id);
+      MUC_MO[id]();
+      datDiaChi(id === 'van-ban' ? '' : `#${id}`);
+      return;
+    }
     dongSap(false);
-    if (dangMo) return;
     b.setAttribute('aria-expanded', 'true');
     if (hep.matches) datMo(false);
-    if (dsTin && b.getAttribute('aria-controls') === 'tin-pccc') {
-      moTin();
-      dsTin.hidden = false;
-      dsTinT.focus({ preventScroll: true });
-      return;
-    }
-    if (dsHd && b.getAttribute('aria-controls') === 'huong-dan') {
-      moHuongDan();
-      dsHd.hidden = false;
-      dsHdT.focus({ preventScroll: true });
-      return;
-    }
-    if (dsVb && b.getAttribute('aria-controls') === 'van-ban') {
-      moVanBan();
-      dsVb.hidden = false;
-      dsVbT.focus({ preventScroll: true });
-      return;
-    }
     sapT.textContent = `Mục “${b.dataset.muc}” sắp có.`;
     sap.hidden = false;
     sapT.focus({ preventScroll: true });
@@ -182,20 +185,6 @@ function taiTin() {
   return henTin;
 }
 
-let daVeTin = false;
-function moTin() {
-  const tt = $('#tin-tt'), ul = $('#tin-ds'), them = $('#tin-them');
-  if (daVeTin || !tt || !ul || !them) return;
-  tt.hidden = false;
-  tt.textContent = 'Đang tải tin…';
-  taiTin().then((d) => {
-    if (!d.tin.length) { tt.textContent = 'Chưa có tin. Mời xem lại sau.'; return; }
-    tt.hidden = true;
-    veDanhSach(ul, them, d.tin, d.tenNguon);
-    daVeTin = true;
-  }, () => { tt.textContent = 'Chưa tải được tin. Kiểm tra mạng rồi mở lại mục này.'; });
-}
-
 function ghiGioCapNhat() {
   const o = $('#tin-cap-nhat'), g = $('#tin-gio');
   taiTin().then((d) => {
@@ -207,32 +196,105 @@ function ghiGioCapNhat() {
   });
 }
 
-/* ---------- Hướng dẫn cộng đồng (du-lieu/huong-dan.json, cùng khuôn tin.json; lay_tin.py ghi) ---------- */
-let daVeHd = false, dangTaiHd = false;
-function moHuongDan() {
-  const tt = $('#hd-tt'), ul = $('#hd-ds'), them = $('#hd-them'), g = $('#hd-gio');
-  if (daVeHd || dangTaiHd || !tt || !ul || !them) return;
-  dangTaiHd = true;
+/* ---------- Tin tức + Hướng dẫn cộng đồng: danh sách và khung đọc bài ---------- */
+// huong-dan.json cùng khuôn tin.json (lay_tin.py ghi); thân bài du-lieu/<tin|huong-dan>/<mã>.json
+let henHd = null;
+function taiHuongDan() {
+  if (!henHd) {
+    henHd = fetch('du-lieu/huong-dan.json', { cache: 'no-cache' })
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(docTin)
+      .catch((e) => { henHd = null; throw e; });
+  }
+  return henHd;
+}
+const DS = {
+  'tin-pccc': { tai: taiTin, tien: 'tin', chu: 'tin', ve: false, dangDoc: '' },
+  'huong-dan': { tai: taiHuongDan, tien: 'hd', chu: 'bài hướng dẫn', ve: false, dangDoc: '' },
+};
+const phan = (muc, ten) => document.getElementById(`${DS[muc].tien}-${ten}`);
+
+/** Hiện danh sách của mục (vẽ lần đầu), ẩn khung đọc; vừa đọc xong bài nào thì đưa tiêu điểm về bài đó. */
+function hienDs(muc) {
+  const c = DS[muc], tt = phan(muc, 'tt'), ul = phan(muc, 'ds'), them = phan(muc, 'them'), g = phan(muc, 'gio');
+  const bai = phan(muc, 'bai'), khoi = phan(muc, 'khoi');
+  if (!tt || !ul || !them || !bai || !khoi) return;
+  const vuaDoc = !bai.hidden && c.dangDoc;
+  bai.hidden = true;
+  bai.replaceChildren();
+  khoi.hidden = false;
+  if (vuaDoc) {
+    const a = ul.querySelector(`a.tt-lk[href="#${muc}/${c.dangDoc}"]`);
+    if (a) { a.focus({ preventScroll: true }); a.closest('li').scrollIntoView({ block: 'center' }); }
+  }
+  c.dangDoc = '';
+  if (c.ve) return;
   tt.hidden = false;
-  tt.textContent = 'Đang tải bài hướng dẫn…';
-  fetch('du-lieu/huong-dan.json', { cache: 'no-cache' })
-    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(docTin)
-    .then((d) => {
-      if (g) g.textContent = gioDuLieu(d.capNhat);
-      if (!d.tin.length) { tt.textContent = 'Chưa có bài hướng dẫn. Mời xem lại sau.'; return; }
-      tt.hidden = true;
-      veDanhSach(ul, them, d.tin, d.tenNguon);
-      daVeHd = true;
-    })
-    .catch(() => { tt.textContent = 'Chưa tải được bài hướng dẫn. Kiểm tra mạng rồi mở lại mục này.'; })
-    .finally(() => { dangTaiHd = false; });
+  tt.textContent = `Đang tải ${c.chu}…`;
+  c.tai().then((d) => {
+    if (g) g.textContent = gioDuLieu(d.capNhat);
+    if (c.ve) return;
+    if (!d.tin.length) { tt.textContent = `Chưa có ${c.chu}. Mời xem lại sau.`; return; }
+    tt.hidden = true;
+    veDanhSach(ul, them, d.tin, d.tenNguon, muc);
+    c.ve = true;
+  }, () => { tt.textContent = `Chưa tải được ${c.chu}. Kiểm tra mạng rồi mở lại mục này.`; });
 }
 
-/* ---------- Văn bản pháp luật (du-lieu/van-ban.json) ---------- */
+let phienDoc = 0;
+/** Mở bài <mã> của mục trong khung đọc (thay chỗ danh sách). */
+function moBai(muc, ma) {
+  const c = DS[muc], bai = phan(muc, 'bai'), khoi = phan(muc, 'khoi'), muc_ = document.getElementById(muc);
+  if (!bai || !khoi) return;
+  const phien = ++phienDoc;
+  c.dangDoc = ma;
+  khoi.hidden = true;
+  bai.hidden = false;
+  bai.replaceChildren();
+  const cho = document.createElement('p');
+  cho.className = 'ds-tin-tt';
+  cho.textContent = 'Đang tải bài…';
+  bai.appendChild(cho);
+  muc_.scrollIntoView({ block: 'start' });
+  c.tai().then((d) => {
+    const g = phan(muc, 'gio');
+    if (g) g.textContent = gioDuLieu(d.capNhat);
+    const t = d.tin.find((x) => x.ma === ma);
+    if (!t) {
+      cho.textContent = 'Không thấy bài này (bài cũ đã rời danh sách). ';
+      const a = document.createElement('a');
+      a.href = `#${muc}`;
+      a.textContent = 'Xem danh sách';
+      cho.appendChild(a);
+      return;
+    }
+    return fetch(duongBai(muc, ma), { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((raw) => {
+        if (phien !== phienDoc) return;
+        veBai(bai, t, raw ? docBai(raw, t) : null, d.tenNguon, muc);
+        document.title = `${t.tieu_de} – Trợ lý AI`;
+        bai.querySelector('h3')?.focus({ preventScroll: true });
+      });
+  }, () => { if (phien === phienDoc) cho.textContent = 'Chưa tải được bài. Kiểm tra mạng rồi thử lại.'; });
+}
+
+/** Đi theo địa chỉ: #tin-pccc, #huong-dan (danh sách) hoặc #<mục>/<mã> (đọc bài). */
+const TIEU_DE_TAB = document.title;
+function diTheoHash() {
+  const h = docHash(location.hash);
+  if (!h) return;
+  document.title = TIEU_DE_TAB;
+  moMuc(h.muc, !h.ma);
+  if (h.ma) moBai(h.muc, h.ma);
+  else hienDs(h.muc);
+}
+
+/* ---------- Văn bản pháp luật (du-lieu/van-ban.json): thanh chọn loại + ô lọc nhanh ---------- */
 let daVeVb = false, dangTaiVb = false;
 function moVanBan() {
-  const tt = $('#vb-tt'), khung = $('#vb-ds'), g = $('#vb-gio');
+  const tt = $('#vb-tt'), khung = $('#vb-ds'), g = $('#vb-gio'), cong = $('#vb-cong'), loc = $('#vb-loc'), thanh = $('#vb-thanh'), dem = $('#vb-dem');
   if (daVeVb || dangTaiVb || !tt || !khung) return;
   dangTaiVb = true;
   tt.hidden = false;
@@ -244,7 +306,22 @@ function moVanBan() {
       if (g) g.textContent = gioDuLieu(d.capNhat);
       if (!d.vanBan.length) { tt.textContent = 'Chưa có danh sách văn bản. Mời xem lại sau.'; return; }
       tt.hidden = true;
-      veVanBan(khung, d.vanBan);
+      let loai = '';
+      const ve = () => {
+        const n = veVanBan(khung, d.vanBan, { q: loc ? loc.value : '', loai });
+        if (thanh) veThanhLoai(thanh, d.vanBan, loai);
+        if (dem) dem.textContent = n === d.vanBan.length ? `${n} văn bản` : `Đang hiện ${n}/${d.vanBan.length} văn bản`;
+      };
+      if (cong) cong.hidden = false;
+      loc?.addEventListener('input', ve);
+      thanh?.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-loai]');
+        if (!b) return;
+        loai = b.dataset.loai;
+        ve();
+        thanh.querySelector(`button[aria-pressed="true"]`)?.focus();
+      });
+      ve();
       daVeVb = true;
     })
     .catch(() => { tt.textContent = 'Chưa tải được danh sách văn bản. Kiểm tra mạng rồi mở lại mục này.'; })
@@ -253,5 +330,7 @@ function moVanBan() {
 
 veNgay();
 ganMenu();
+window.addEventListener('hashchange', diTheoHash);
+diTheoHash();
 taiChuChay();
 ghiGioCapNhat();

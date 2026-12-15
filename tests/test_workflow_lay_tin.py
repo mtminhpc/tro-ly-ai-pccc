@@ -63,9 +63,23 @@ def test_chi_commit_tin_json_khong_commit_anh():
     d, _ = doc()
     _, job = viec(d, "python tools/lay_tin.py")
     chay = chu_chay(job)
-    assert "git add thu/du-lieu/tin.json thu/du-lieu/huong-dan.json\n" in chay + "\n"
+    # danh sách + thân bài (chữ) trong thu/du-lieu/; --all để ghi cả tệp thân bài bị xoá (bài rơi khỏi danh sách)
+    assert "git add --all -- thu/du-lieu/\n" in chay + "\n"
     assert "thu/anh" not in "\n".join(l for l in chay.splitlines() if "git add" in l)
     assert "git add -A" not in chay and "git add ." not in chay
+
+
+def test_anh_giu_qua_cac_luot_bang_cache_khong_vao_git():
+    """Ảnh (đại diện + trong bài) không vào Git; giữ qua các lượt bằng actions/cache để chỉ tải ảnh mới
+    (lịch sự với trang PC07); lần đầu (chép ~38 bài) chạy lâu nên nới thời gian."""
+    d, _ = doc()
+    _, job = viec(d, "python tools/lay_tin.py")
+    (c,) = [b for b in job["steps"] if str(b.get("uses", "")).startswith("actions/cache@")]
+    assert c["with"]["path"] == "thu/anh/tin"
+    assert "restore-keys" in c["with"]
+    buoc = [str(b.get("run", "")) + str(b.get("uses", "")) for b in job["steps"]]
+    assert buoc.index(str(c.get("uses"))) < next(i for i, s in enumerate(buoc) if s.strip() == "python tools/lay_tin.py")
+    assert job["timeout-minutes"] >= 40
 
 
 def test_lay_tin_loi_thi_van_tai_anh_va_trien_khai_roi_bao_do():

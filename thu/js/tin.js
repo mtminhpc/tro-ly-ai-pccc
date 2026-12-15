@@ -81,10 +81,16 @@ function oTrong() {
   return o;
 }
 
-let soTieuDe = 0;
-function theTin(t, tenNguon) {
+// Board 15/12 khuya: bấm ảnh hoặc tiêu đề mở bài đọc ngay trên trang (#<mục>/<mã>, js/bai.js); bỏ nút
+// "Đọc trên trang gốc"; danh sách ghi nguồn ngắn (đơn vị), nguồn đầy đủ + liên kết bài gốc ghi trong bài.
+function theTin(t, tenNguon, muc) {
   const li = tao('li', 'tt');
   const bai = tao('article', 'tt-in');
+  const den = `#${muc}/${t.ma}`;
+  const oAnh = tao('a', 'tt-anh-lk');
+  oAnh.href = den;
+  oAnh.setAttribute('tabindex', '-1'); // tiêu đề đã là liên kết: ảnh không thêm điểm dừng bàn phím
+  oAnh.setAttribute('aria-hidden', 'true');
   if (t.anh) {
     const img = tao('img', 'tt-anh');
     // ảnh lỗi tải (vd. tin.json cũ còn trong bộ đệm trỏ tới ảnh đã xoá): thay bằng ô trống, không hiện ảnh vỡ
@@ -95,51 +101,37 @@ function theTin(t, tenNguon) {
     img.height = 320;
     img.loading = 'lazy';
     img.decoding = 'async';
-    bai.appendChild(img);
+    oAnh.appendChild(img);
   } else {
-    bai.appendChild(oTrong());
+    oAnh.appendChild(oTrong());
   }
+  bai.appendChild(oAnh);
   const noi = tao('div', 'tt-noi');
   if (t.khu_vuc_24) noi.appendChild(tao('p', 'tt-nhan', 'Khu vực 24'));
-  const h = tao('h3', 'tt-t', t.tieu_de);
-  h.id = `tt-t-${++soTieuDe}`;
+  const h = tao('h3', 'tt-t');
+  const a = tao('a', 'tt-lk', t.tieu_de);
+  a.href = den;
+  h.appendChild(a);
   noi.appendChild(h);
   const meta = tao('p', 'tt-meta');
   const gio = tao('time', '', ngayGio(t.ngay));
   gio.dateTime = t.ngay;
   meta.appendChild(gio);
-  if (t.don_vi) meta.appendChild(tao('span', 'tt-dv', t.don_vi));
-  noi.appendChild(meta);
+  noi.appendChild(meta); // đơn vị chỉ ghi một lần ở dòng "Nguồn:" dưới tóm tắt
   if (t.tom_tat) noi.appendChild(tao('p', 'tt-tom', t.tom_tat));
-  const a = tao('a', 'btn tt-doc', 'Đọc trên trang gốc');
-  a.href = t.lien_ket;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  a.setAttribute('aria-describedby', h.id); // 30 nút cùng tên: trình đọc màn hình đọc kèm tiêu đề tin
-  a.appendChild(tao('span', 'sr', ' (mở tab mới)'));
-  noi.appendChild(a);
-  // Nguồn từng tin: liên kết bài gốc + đơn vị đăng (không có thì tên trang nguồn trong tin.json)
-  const ng = tao('p', 'tt-nguon');
-  ng.appendChild(tao('span', '', 'Nguồn: '));
-  const l = tao('a', '', t.lien_ket);
-  l.href = t.lien_ket;
-  l.target = '_blank';
-  l.rel = 'noopener noreferrer';
-  ng.appendChild(l);
-  ng.appendChild(tao('span', '', `, ${t.don_vi || tenNguon}`));
-  noi.appendChild(ng);
+  noi.appendChild(tao('p', 'tt-nguon', `Nguồn: ${t.don_vi || tenNguon}`));
   bai.appendChild(noi);
   li.appendChild(bai);
   return li;
 }
 
-/** Vẽ danh sách vào ul; nút "Xem thêm" hiện tiếp MOI_LAN tin. */
-export function veDanhSach(ul, nutThem, ds, tenNguon = '') {
+/** Vẽ danh sách vào ul; nút "Xem thêm" hiện tiếp MOI_LAN tin; muc = id mục (tin-pccc | huong-dan) cho liên kết bài. */
+export function veDanhSach(ul, nutThem, ds, tenNguon = '', muc = 'tin-pccc') {
   const xep = sapXepTin(ds);
   let da = 0;
   const them = () => {
     const tiep = xep.slice(da, da + MOI_LAN);
-    tiep.forEach((t) => ul.appendChild(theTin(t, tenNguon)));
+    tiep.forEach((t) => ul.appendChild(theTin(t, tenNguon, muc)));
     da += tiep.length;
     nutThem.hidden = da >= xep.length;
     if (!nutThem.hidden) nutThem.textContent = `Xem thêm tin (còn ${xep.length - da})`;
@@ -150,9 +142,7 @@ export function veDanhSach(ul, nutThem, ds, tenNguon = '') {
   nutThem.onclick = () => {
     const dau = ul.children.length;
     if (!them()) return;
-    const h = ul.children[dau].querySelector('h3');
-    h.tabIndex = -1;
-    h.focus();
+    ul.children[dau].querySelector('h3 a')?.focus();
   };
   them();
 }

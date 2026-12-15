@@ -1,4 +1,4 @@
-// DOM giả tối thiểu cho test node (không cần thư viện): đủ cho tin.js (createElement, appendChild,
+// DOM giả tối thiểu (thêm insertBefore, remove, nextSibling cho bố trí HUD điện thoại) cho test node (không cần thư viện): đủ cho tin.js (createElement, appendChild,
 // replaceWith, setAttribute, querySelector theo tên thẻ, .lớp hoặc #id) và hộp dialog
 // (addEventListener, phat = phát sự kiện, showModal, close).
 
@@ -13,8 +13,25 @@ class PhanTu {
     this.hidden = false;
     this.id = '';
     this.open = false;
+    this.dataset = {};
   }
-  appendChild(c) { c.parentNode = this; this.children.push(c); return c; }
+  appendChild(c) { if (c.parentNode) c.remove(); c.parentNode = this; this.children.push(c); return c; }
+  insertBefore(c, truoc) {
+    if (!truoc) return this.appendChild(c);
+    if (c.parentNode) c.remove();
+    c.parentNode = this;
+    this.children.splice(this.children.indexOf(truoc), 0, c);
+    return c;
+  }
+  remove() {
+    const p = this.parentNode;
+    if (!p) return;
+    p.children.splice(p.children.indexOf(this), 1);
+    this.parentNode = null;
+  }
+  get nextSibling() { const p = this.parentNode; return p ? p.children[p.children.indexOf(this) + 1] || null : null; }
+  get firstChild() { return this.children[0] || null; }
+  removeAttribute(k) { delete this.attrs[k]; }
   replaceChildren(...ds) { this.children = []; ds.forEach((c) => this.appendChild(c)); }
   replaceWith(moi) {
     const p = this.parentNode;

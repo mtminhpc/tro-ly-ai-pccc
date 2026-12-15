@@ -1,6 +1,7 @@
 // Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (chế độ minh hoạ), góp ý, lưu ảnh.
 import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTinhTrang, dongLienHeDoi } from './loi.js';
 import { taoHud } from './hud.js';
+import { taoBoTriHud } from './bo-tri.js';
 import { taoCongAI, ganHopDLCN, datLienHe } from './dong-y.js';
 
 const CHU_DE = [
@@ -27,6 +28,8 @@ const ICON = {
   khac: '<circle cx="24" cy="24" r="17"/><path d="M19 19c0-3 2.3-5 5-5s5 2 5 4.6c0 3.8-5 4.4-5 8.4"/><path d="M24 33v1"/>',
 };
 const NHAN_MH = 'Chế độ minh hoạ, AI chưa mở cho người dân';
+// Tên trang (Board 15/12 khuya), dùng cho tiêu đề, ảnh "Lưu ảnh", chữ "Sao chép"
+const TEN_TRANG = 'Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH';
 const ORG = 'PHÒNG CẢNH SÁT PCCC VÀ CNCH - ĐỘI CHỮA CHÁY VÀ CỨU NẠN, CỨU HỘ KHU VỰC 24';
 const DONG_DUOI = 'Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan';
 const DISC_NGAN = 'Nội dung do hệ thống trí tuệ nhân tạo tổng hợp từ văn bản quy phạm pháp luật, chỉ có giá trị tham khảo, không phải ý kiến trả lời hay hướng dẫn chính thức của cơ quan nhà nước. Đề nghị đối chiếu văn bản gốc.';
@@ -56,6 +59,7 @@ const el = {
   chDoi: $('#ch-doi'), denFaq: $('#den-faq'),
   anh: $('#anh'), anhXem: $('#anh-xem'), anhTai: $('#anh-tai'), anhDong: $('#anh-dong'),
   dlcn: $('#dlcn'),
+  anDt: $('#an-dt'),
 };
 
 let faq = [];
@@ -68,6 +72,7 @@ let henDoc = 0;
 let tt = docTrangThai(null);
 let chuDe = '';
 let hud = null;
+let boTri = null; // điện thoại: HUD trong khung gọn dưới ô hỏi (js/bo-tri.js)
 let dangHoi = false;
 let choDongY = false;
 // Hộp dữ liệu cá nhân chỉ mở khi gửi câu hỏi (xem js/dong-y.js); trình duyệt chặn localStorage thì hỏi mỗi lần
@@ -130,8 +135,9 @@ function apDungTrangThai() {
   if (tt.tamDung) el.moTa.hidden = true;
   datLienHe(el.dlcn, tt.lienHeDuLieu);
 }
-function datPha(p) {
+function datPha(p, tomTat) {
   for (const x of ['idle', 'search', 'answer']) el.khung.classList.toggle('is-' + x, x === p);
+  boTri?.datPha(p, tomTat);
 }
 
 /* ---------- Nút tình huống và lưới chủ đề ---------- */
@@ -293,7 +299,7 @@ async function gui(e) {
   el.moTa.hidden = true;
   el.choQ.textContent = q;
   el.cho.hidden = false;
-  datPha('search');
+  datPha('search', 'Đang tra…');
   const n = dsVanBan().length;
   datBuoc(0, n);
   hud?.bat();
@@ -316,10 +322,11 @@ async function gui(e) {
   sau(1660, () => datBuoc(2, n));
   sau(2150, () => nk?.buoc('kiem', du ? `${soDoan}/${soDoan} khớp nguyên văn` : 'bỏ qua', du ? '' : 'bo'));
   sau(2500, () => xongHoi(q));
-  // máy tính: đưa khung chờ vào màn; điện thoại: đưa dải phân tích lên đầu
-  const ben = window.innerWidth > 760;
-  const r = el.cho.getBoundingClientRect();
-  if (r.top < 60 || r.bottom > window.innerHeight) el.cho.scrollIntoView({ behavior: muot(), block: ben ? 'center' : 'start' });
+  // máy tính: đưa khung chờ vào màn; điện thoại: đưa khung phân tích (ngay dưới ô hỏi) lên đầu
+  const dt = window.innerWidth <= 760 && el.anDt && !el.anDt.hidden;
+  const o = dt ? el.anDt : el.cho;
+  const r = o.getBoundingClientRect();
+  if (r.top < 60 || r.bottom > window.innerHeight) o.scrollIntoView({ behavior: muot(), block: dt ? 'start' : 'center' });
 }
 function xongHoi(q) {
   dangHoi = false;
@@ -342,7 +349,8 @@ function xongHoi(q) {
   const dsMa = (kq.can_cu || []).map((k) => k.ma_van_ban);
   hud?.tat(dsMa);
   hud?.nhatKy.buoc('xong', `mã câu ${ma}`, 'nong');
-  datPha('answer');
+  const soDoan = (kq.can_cu || []).length;
+  datPha('answer', `${soDoan} đoạn · ${[...new Set((kq.can_cu || []).map((k) => k.van_ban))].join(', ')}`);
   el.kq.innerHTML = theTraLoiHTML(traLoi);
   el.kq.hidden = false;
   const h = el.kq.querySelector('.c-h');
@@ -416,7 +424,7 @@ function baoThe(msg) { const m = el.kq.querySelector('.c-msg'); if (m) m.textCon
 /* ---------- Sao chép và Lưu ảnh ---------- */
 function chuThuong(t) {
   const k = t.kq;
-  return `Tra cứu nhanh quy định PCCC\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\nCâu minh hoạ gần nhất: ${k.hoi}\n\n` +
+  return `${TEN_TRANG}\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\nCâu minh hoạ gần nhất: ${k.hoi}\n\n` +
     `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”`).join('\n')}\n\nNội dung: ${k.tra_loi}\n` +
     (k.luu_y ? `\nLưu ý: ${k.luu_y}\n` : '') + `\n${NHAN_MH}\n${DISC_NGAN}\nKhi có cháy, gọi ngay 114.`;
 }
@@ -464,7 +472,7 @@ async function taoAnh(t) {
     { f: '600 24px', c: '#111816', t: ORG, lh: 34 },
     { f: 'italic 400 24px', c: '#46534F', t: DONG_DUOI, lh: 34, sau: 18 },
     { gach: true },
-    { f: '700 40px', c: '#111816', t: 'Tra cứu nhanh quy định PCCC', lh: 52 },
+    { f: '700 40px', c: '#111816', t: TEN_TRANG, lh: 52 },
     { f: '400 26px', c: '#46534F', t: 'trả lời tự động, có kiểm tra trích dẫn', lh: 36, sau: 14 },
     { f: '400 24px', c: '#46534F', t: `${t.gio} · Mã câu ${t.ma}`, lh: 34, sau: 18 },
     { gach: true },
@@ -617,6 +625,12 @@ async function khoiDong() {
   el.anhDong.addEventListener('click', () => el.anh.close());
   el.anh.addEventListener('close', () => { if (el.anh.traVe) el.anh.traVe.focus(); });
   document.addEventListener('click', khiBam);
+  try {
+    boTri = taoBoTriHud({
+      an: $('.an'), khung: el.anDt, nut: $('#an-dt-nut'), tom: $('#an-dt-tom'), than: $('#an-dt-than'),
+      hep: window.matchMedia('(max-width: 760px)'),
+    });
+  } catch { boTri = null; /* lớp trang trí, lỗi thì bỏ qua */ }
   apDungTrangThai();
   datPha('idle');
   khiGo();
