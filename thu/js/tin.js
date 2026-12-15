@@ -61,6 +61,12 @@ export function gioCapNhat(s) {
   return m ? `Cập nhật tự động lúc ${m[4]}:${m[5]} ngày ${m[3]}/${m[2]}/${m[1]}.` : 'Chưa tải được giờ cập nhật.';
 }
 
+/** Dòng giờ dữ liệu trong mục Tin tức, Văn bản (Board 15/12). cap_nhat là giờ Việt Nam (+07:00). */
+export function gioDuLieu(s) {
+  const m = ISO.exec(chuoi(s));
+  return `Dữ liệu cập nhật gần nhất lúc: ${m ? `${m[4]}:${m[5]} ngày ${m[3]}/${m[2]}/${m[1]}` : 'chưa rõ'}`;
+}
+
 /* ---------- Vẽ danh sách (chỉ chạy trong trình duyệt) ---------- */
 function tao(the, lop, chu) {
   const e = document.createElement(the);

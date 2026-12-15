@@ -6,7 +6,8 @@
 //   - bước nhảy 30 khung hình/giây; trình duyệt tự dừng khi tab ẩn
 //   - tin_moi: nối thêm tiêu đề tin PC07 mới nhất (du-lieu/tin.json)
 // Mục "Tin tức PCCC" mở danh sách tin (js/tin.js); chân trang ghi giờ cập nhật tin.
-import { docTin, dongChuChay, gioCapNhat, veDanhSach } from './tin.js';
+import { docTin, dongChuChay, gioCapNhat, gioDuLieu, veDanhSach } from './tin.js';
+import { docVanBan, veVanBan } from './van-ban.js';
 
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const TOC_DO = 55; // điểm ảnh mỗi giây
@@ -44,9 +45,11 @@ function ganMenu() {
 
   const nutMuc = ds.querySelectorAll('button[data-muc]');
   const dsTin = $('#tin-pccc'), dsTinT = $('#tin-pccc-t');
+  const dsVb = $('#van-ban'), dsVbT = $('#van-ban-t');
   const dongSap = (veNut) => {
     sap.hidden = true;
     if (dsTin) dsTin.hidden = true;
+    if (dsVb) dsVb.hidden = true;
     let nut = null;
     nutMuc.forEach((b) => { if (b.getAttribute('aria-expanded') === 'true') nut = b; b.setAttribute('aria-expanded', 'false'); });
     if (veNut && nut) nut.focus();
@@ -63,12 +66,19 @@ function ganMenu() {
       dsTinT.focus({ preventScroll: true });
       return;
     }
+    if (dsVb && b.getAttribute('aria-controls') === 'van-ban') {
+      moVanBan();
+      dsVb.hidden = false;
+      dsVbT.focus({ preventScroll: true });
+      return;
+    }
     sapT.textContent = `Mục “${b.dataset.muc}” sắp có.`;
     sap.hidden = false;
     sapT.focus({ preventScroll: true });
   }));
   $('#sap-co-dong')?.addEventListener('click', () => dongSap(true));
   $('#tin-dong')?.addEventListener('click', () => dongSap(true));
+  $('#vb-dong')?.addEventListener('click', () => dongSap(true));
   sap.addEventListener('click', (e) => { if (e.target.closest('[data-act="den-faq"]')) dongSap(false); });
   ds.querySelector('a[aria-current]')?.addEventListener('click', () => { dongSap(false); datMo(false); });
 }
@@ -178,8 +188,36 @@ function moTin() {
 }
 
 function ghiGioCapNhat() {
-  const o = $('#tin-cap-nhat');
-  if (o) taiTin().then((d) => { o.textContent = gioCapNhat(d.capNhat); }, () => { o.textContent = gioCapNhat(''); });
+  const o = $('#tin-cap-nhat'), g = $('#tin-gio');
+  taiTin().then((d) => {
+    if (o) o.textContent = gioCapNhat(d.capNhat);
+    if (g) g.textContent = gioDuLieu(d.capNhat);
+  }, () => {
+    if (o) o.textContent = gioCapNhat('');
+    if (g) g.textContent = gioDuLieu('');
+  });
+}
+
+/* ---------- Văn bản pháp luật (du-lieu/van-ban.json) ---------- */
+let daVeVb = false, dangTaiVb = false;
+function moVanBan() {
+  const tt = $('#vb-tt'), khung = $('#vb-ds'), g = $('#vb-gio');
+  if (daVeVb || dangTaiVb || !tt || !khung) return;
+  dangTaiVb = true;
+  tt.hidden = false;
+  tt.textContent = 'Đang tải danh sách văn bản…';
+  fetch('du-lieu/van-ban.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(docVanBan)
+    .then((d) => {
+      if (g) g.textContent = gioDuLieu(d.capNhat);
+      if (!d.vanBan.length) { tt.textContent = 'Chưa có danh sách văn bản. Mời xem lại sau.'; return; }
+      tt.hidden = true;
+      veVanBan(khung, d.vanBan);
+      daVeVb = true;
+    })
+    .catch(() => { tt.textContent = 'Chưa tải được danh sách văn bản. Kiểm tra mạng rồi mở lại mục này.'; })
+    .finally(() => { dangTaiVb = false; });
 }
 
 veNgay();

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../thu/index.html', import.meta.url), 'utf8');
-const MIEN_TRU = 'Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 30 ngày để cải thiện chất lượng.';
+const MIEN_TRU = 'Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 90 ngày để cải thiện chất lượng.';
 const LIEN_HE = 'Người dân, tổ chức, doanh nghiệp ở các địa bàn Phường Vũng Tàu, Phường Tam Thắng, Phường Rạch Dừa, Phường Phước Thắng, Xã Long Sơn cần hướng dẫn cụ thể về công tác PCCC và CNCH xin liên hệ trực tiếp tại Đội Chữa cháy và Cứu nạn, Cứu hộ Khu vực 24, số 46 đường 30/4, Phường Tam Thắng, TP.HCM.';
 
 test('trang thử: miễn trừ và liên hệ đúng nguyên văn', () => {
@@ -21,13 +21,38 @@ test('trang thử: CSP chỉ cho tài nguyên của trang (ảnh thêm data:, bl
   assert.ok(!/<script(?![^>]*\ssrc=)[^>]*>/.test(html), 'không có script nội tuyến');
 });
 
-test('trang thử: menu Tin tức mở danh sách tin, hai mục kia vẫn "(sắp có)"', () => {
+test('trang thử: menu Tin tức mở danh sách tin, Văn bản pháp luật mở danh sách văn bản, Hướng dẫn vẫn "(sắp có)"', () => {
   const nut = (ten) => html.match(new RegExp(`<button[^>]*data-muc="${ten}"[^>]*>[\\s\\S]*?</button>`))?.[0] || '';
   assert.match(nut('Tin tức PCCC'), /aria-controls="tin-pccc"/);
   assert.ok(!nut('Tin tức PCCC').includes('sắp có'), 'Tin tức không còn "sắp có"');
-  assert.ok(nut('Văn bản pháp luật').includes('(sắp có)'));
+  assert.match(nut('Văn bản pháp luật'), /aria-controls="van-ban"/);
+  assert.ok(!nut('Văn bản pháp luật').includes('sắp có'), 'Board 15/12: Văn bản bỏ "(sắp có)"');
   assert.ok(nut('Hướng dẫn an toàn').includes('(sắp có)'));
   assert.match(html, /<section class="ds-tin" id="tin-pccc" hidden/);
+  assert.match(html, /<section class="ds-tin ds-vb" id="van-ban" hidden aria-labelledby="van-ban-t">/);
+});
+
+test('Board 15/12: Tin tức và Văn bản ghi "Dữ liệu cập nhật gần nhất lúc"', () => {
+  const muc = (id) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
+  assert.match(muc('tin-pccc'), /<p class="ds-tin-gio" id="tin-gio">Dữ liệu cập nhật gần nhất lúc: …<\/p>/);
+  assert.match(muc('van-ban'), /<p class="ds-tin-gio" id="vb-gio">Dữ liệu cập nhật gần nhất lúc: …<\/p>/);
+});
+
+test('Board 15/12: đầu trang chỉ ghi "(trang trong giai đoạn hoạt động thử nghiệm)" chữ nghiêng, nhỏ', () => {
+  assert.ok(html.includes('<span class="dau-thu">(trang trong giai đoạn hoạt động thử nghiệm)</span>'));
+  assert.ok(!html.includes('Trang thử nghiệm tra cứu quy định PCCC'), 'bỏ câu cũ');
+  assert.ok(!html.includes('không phải cổng thông tin chính thức'), 'không lặp câu to (chân trang đã có miễn trừ)');
+  const css = readFileSync(new URL('../thu/css/trang.css', import.meta.url), 'utf8');
+  const luat = css.match(/\n\.dau-thu\{[^}]*\}/)?.[0] || '';
+  assert.match(luat, /italic/, 'chữ nghiêng');
+  const co = Number(luat.match(/(\d+(?:\.\d+)?)px/)?.[1]);
+  assert.ok(co > 0 && co <= 14, `chữ nhỏ (${co}px)`);
+});
+
+test('Board 15/12: dòng dưới ô câu hỏi chỉ dặn không nhập thông tin cá nhân, dữ liệu nhạy cảm; giữ ví dụ', () => {
+  assert.match(html, /<span id="rieng-tu">Không nhập các thông tin cá nhân, dữ liệu nhạy cảm\.<\/span>/);
+  assert.ok(!html.includes('Không nhập họ tên'), 'bỏ câu cũ');
+  assert.ok(html.includes('Nói rõ loại nhà và quy mô, ví dụ: nhà trọ 3 tầng, 10 phòng.'), 'giữ ví dụ');
 });
 
 test('trang thử: chân trang ghi nguồn tin và giờ cập nhật', () => {

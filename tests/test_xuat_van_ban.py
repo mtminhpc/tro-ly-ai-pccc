@@ -1,0 +1,153 @@
+"""Test tools/xuat_van_ban.py — CSV phân loại mẫu tạo trong thư mục tạm, không đọc OneDrive."""
+import csv
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+KHO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(KHO / "tools"))
+import xuat_van_ban  # noqa: E402
+
+VN = timezone(timedelta(hours=7))
+COT = ["stt", "duong_dan_tuong_doi", "loai", "so_hieu", "co_quan", "ngay_ban_hanh", "ngay_hieu_luc", "mo_ta",
+       "bi_thay_the_boi", "trang_thai", "do_chac", "nguon", "trung_voi", "ghi_chu", "phan_bien",
+       "thu_muc_de_xuat", "dung_cho_tro_ly", "nhan_canh_bao"]
+
+
+def dong(stt, **k):
+    d = {c: "" for c in COT}
+    d.update(stt=str(stt), duong_dan_tuong_doi=f"Thu muc\\tep {stt}.docx", loai="Luật", so_hieu=f"{stt}/2024/QH15",
+             co_quan="Quốc hội", ngay_ban_hanh="29/11/2024", ngay_hieu_luc="01/07/2025", mo_ta=f"Mô tả {stt}",
+             trang_thai="CON-HIEU-LUC", thu_muc_de_xuat="1 Con hieu luc\\Luat", dung_cho_tro_ly="trich-dan",
+             ghi_chu="ghi chú nội bộ", nguon="nguồn nội bộ")
+    d.update(k)
+    return d
+
+
+def ghi_csv(tmp_path, ds):
+    p = tmp_path / "phan-loai.csv"
+    with p.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COT)
+        w.writeheader()
+        w.writerows(ds)
+    return p
+
+
+LUC = datetime(2026, 12, 15, 21, 5, 7, tzinfo=VN)
+
+
+def test_chi_xuat_con_hoac_sap_co_hieu_luc_trich_dan_va_loai_qppl(tmp_path):
+    p = ghi_csv(tmp_path, [
+        dong(1),
+        dong(2, trang_thai="SAP-CO-HIEU-LUC", ngay_hieu_luc="01/01/2028"),
+        dong(3, trang_thai="HET-HIEU-LUC"),
+        dong(4, trang_thai="KHONG-RO"),
+        dong(5, dung_cho_tro_ly="tham-khao"),
+        dong(6, dung_cho_tro_ly="noi-bo-khong-dung"),
+        dong(7, loai="Tai lieu"),
+        dong(8, loai="Hướng dẫn-công văn"),
+        dong(9, thu_muc_de_xuat="6 Noi bo - khong dung\\Quyet dinh"),
+        dong(10, thu_muc_de_xuat="Du thao\\Luat"),
+        dong(11, loai="Nghị định", so_hieu="105/2025/NĐ-CP"),
+        dong(12, loai="Thông tư", so_hieu="36/2025/TT-BCA"),
+        dong(13, loai="QCVN-TCVN", so_hieu="QCVN 06:2022/BXD"),
+        dong(14, loai="Quyết định", so_hieu="728/QĐ-BCA"),
+    ])
+    d = xuat_van_ban.xuat(p, bay_gio=LUC)
+    assert sorted(x["so_hieu"] for x in d["van_ban"]) == sorted(
+        ["1/2024/QH15", "2/2024/QH15", "105/2025/NĐ-CP", "36/2025/TT-BCA", "QCVN 06:2022/BXD", "728/QĐ-BCA"])
+    assert d["cap_nhat"] == "2026-12-15T21:05:07+07:00"
+
+
+def test_truong_xuat_dung_va_khong_lo_duong_dan(tmp_path):
+    p = ghi_csv(tmp_path, [dong(1, nhan_canh_bao="ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15")])
+    x = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"][0]
+    assert x == {
+        "so_hieu": "1/2024/QH15", "loai": "Luật", "co_quan": "Quốc hội", "ngay_ban_hanh": "29/11/2024",
+        "ngay_hieu_luc": "01/07/2025", "mo_ta": "Mô tả 1", "trang_thai": "CON-HIEU-LUC",
+        "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15", "linh_vuc": "PCCC",
+    }
+
+
+def test_linh_vuc_khac_theo_thu_muc_de_xuat(tmp_path):
+    p = ghi_csv(tmp_path, [dong(1, thu_muc_de_xuat="1 Con hieu luc\\Linh vuc khac"), dong(2)])
+    ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
+    assert ds["1/2024/QH15"]["linh_vuc"] == "Lĩnh vực khác"
+    assert ds["2/2024/QH15"]["linh_vuc"] == "PCCC"
+
+
+def test_gop_tep_trung_theo_trung_voi_lay_dong_mo_ta_day_du(tmp_path):
+    p = ghi_csv(tmp_path, [
+        dong(38, loai="QCVN-TCVN", so_hieu="QCVN 10:2025/BCA", duong_dan_tuong_doi="QC\\2- QCVN10.docx",
+             mo_ta="Bản PDF của QCVN 10:2025/BCA", trung_voi="2- QC10.pdf"),
+        dong(41, loai="QCVN-TCVN", so_hieu="QCVN 10:2025/BCA (kèm TT 103/2025/TT-BCA)",
+             duong_dan_tuong_doi="QC\\2- QC10.pdf", mo_ta="Quy chuẩn trang bị phương tiện PCCC",
+             trung_voi="2- QCVN10.docx", nhan_canh_bao="QUY ĐỊNH BẮT BUỘC"),
+        # ba tệp một văn bản, nối vòng qua trung_voi (A->B, B->C)
+        dong(3, loai="Thông tư", so_hieu="37/2025/TT-BCA", duong_dan_tuong_doi="a.docx", trung_voi="b.pdf; c.doc"),
+        dong(28, loai="Thông tư", so_hieu="37/2025/TT-BCA", duong_dan_tuong_doi="x\\b.pdf", mo_ta="Bản PDF quét"),
+        dong(71, loai="Thông tư", so_hieu="37/2025/TT-BCA", duong_dan_tuong_doi="y\\c.doc", mo_ta="Bản .doc"),
+    ])
+    ds = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    assert len(ds) == 2
+    qc = next(x for x in ds if x["loai"] == "QCVN-TCVN")
+    assert qc["mo_ta"] == "Quy chuẩn trang bị phương tiện PCCC"
+    assert qc["so_hieu"] == "QCVN 10:2025/BCA (kèm TT 103/2025/TT-BCA)"
+    assert qc["nhan_canh_bao"] == "QUY ĐỊNH BẮT BUỘC"
+    tt = next(x for x in ds if x["loai"] == "Thông tư")
+    assert tt["mo_ta"] == "Mô tả 3"
+
+
+def test_gop_dong_trung_con_lai_thieu_truong_thi_lay_tu_ban_kia(tmp_path):
+    p = ghi_csv(tmp_path, [
+        dong(1, duong_dan_tuong_doi="a.docx", trung_voi="b.pdf", nhan_canh_bao="", ngay_hieu_luc=""),
+        dong(2, duong_dan_tuong_doi="b.pdf", trung_voi="a.docx", nhan_canh_bao="ĐÃ BỊ SỬA ĐỔI bởi X",
+             ngay_hieu_luc="01/07/2025", mo_ta="Bản PDF"),
+    ])
+    (x,) = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    assert x["mo_ta"] == "Mô tả 1"
+    assert x["nhan_canh_bao"] == "ĐÃ BỊ SỬA ĐỔI bởi X"
+    assert x["ngay_hieu_luc"] == "01/07/2025"
+
+
+def test_bo_so_dong_noi_bo_cua_bang_phan_loai(tmp_path):
+    p = ghi_csv(tmp_path, [dong(1,
+        nhan_canh_bao="ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP (dòng 23, 92) và NĐ 190/2025/NĐ-CP (dòng 91) — đối chiếu",
+        mo_ta="Thông tư ban hành QCVN 10 (tệp chỉ gồm phần Thông tư; QCVN 10 ở dòng 38, 41)"),
+        dong(2, nhan_canh_bao="ĐÃ BỊ SỬA ĐỔI bởi Sửa đổi 1:2023 (TT 09/2023/TT-BXD; dòng 39, 40); chưa thấy Sửa đổi 2"),
+        dong(3, nhan_canh_bao="Luật 42/2026/QH16 (từ 01/03/2027; xem dòng 60) — đối chiếu"),
+    ])
+    ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
+    assert ds["1/2024/QH15"]["nhan_canh_bao"] == "ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP và NĐ 190/2025/NĐ-CP — đối chiếu"
+    assert ds["1/2024/QH15"]["mo_ta"] == "Thông tư ban hành QCVN 10 (tệp chỉ gồm phần Thông tư)"
+    assert ds["2/2024/QH15"]["nhan_canh_bao"] == "ĐÃ BỊ SỬA ĐỔI bởi Sửa đổi 1:2023 (TT 09/2023/TT-BXD); chưa thấy Sửa đổi 2"
+    assert ds["3/2024/QH15"]["nhan_canh_bao"] == "Luật 42/2026/QH16 (từ 01/03/2027) — đối chiếu"
+
+
+def test_sap_xep_theo_loai_roi_ngay_ban_hanh_moi_truoc(tmp_path):
+    p = ghi_csv(tmp_path, [
+        dong(1, loai="Thông tư", so_hieu="T-cu", ngay_ban_hanh="01/01/2020"),
+        dong(2, loai="Thông tư", so_hieu="T-moi", ngay_ban_hanh="15/05/2025"),
+        dong(3, loai="Luật", so_hieu="L", ngay_ban_hanh="2019"),
+        dong(4, loai="QCVN-TCVN", so_hieu="Q", ngay_ban_hanh=""),
+    ])
+    assert [x["so_hieu"] for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]] == ["L", "T-moi", "T-cu", "Q"]
+
+
+def test_cli_ghi_tep_utf8_va_khong_viet_cung_duong_onedrive(tmp_path):
+    p = ghi_csv(tmp_path, [dong(1)])
+    ra = tmp_path / "ra" / "van-ban.json"
+    assert xuat_van_ban.main([str(p), "--ra", str(ra)]) == 0
+    d = json.loads(ra.read_text(encoding="utf-8"))
+    assert d["van_ban"][0]["so_hieu"] == "1/2024/QH15"
+    assert "Mô tả" in ra.read_text(encoding="utf-8"), "giữ chữ Việt, không \\u"
+    src = (KHO / "tools" / "xuat_van_ban.py").read_text(encoding="utf-8")
+    assert "OneDrive" not in src and "C:\\" not in src and "Users" not in src
+
+
+def test_cli_khong_co_van_ban_nao_thi_bao_loi_khong_ghi_tep(tmp_path):
+    p = ghi_csv(tmp_path, [dong(1, trang_thai="HET-HIEU-LUC")])
+    ra = tmp_path / "van-ban.json"
+    assert xuat_van_ban.main([str(p), "--ra", str(ra)]) != 0
+    assert not ra.exists()

@@ -31,7 +31,7 @@ const ORG = 'PHÒNG CẢNH SÁT PCCC VÀ CNCH - ĐỘI CHỮA CHÁY VÀ CỨU N�
 const DONG_DUOI = 'Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan';
 const DISC_NGAN = 'Nội dung do hệ thống trí tuệ nhân tạo tổng hợp từ văn bản quy phạm pháp luật, chỉ có giá trị tham khảo, không phải ý kiến trả lời hay hướng dẫn chính thức của cơ quan nhà nước. Đề nghị đối chiếu văn bản gốc.';
 // Dòng ngắn về dữ liệu cá nhân (bản nháp (a), Cách 1 Board chốt 15/12), dưới miễn trừ; chi tiết ở hộp #dlcn
-const DONG_DLCN = 'Dữ liệu thu thập, kể cả địa chỉ IP, chỉ dùng để trả lời, nâng cấp trang và chống tấn công, lạm dụng. Địa chỉ IP chỉ lưu tạm trong 24 giờ rồi tự xoá. Chi tiết hiện khi anh/chị dùng Trợ lý AI.';
+const DONG_DLCN = 'Dữ liệu thu thập, kể cả địa chỉ IP, mã trình duyệt, chỉ dùng để trả lời, nâng cấp trang và chống tấn công mạng, chống lạm dụng. Địa chỉ IP, mã trình duyệt được lưu trữ nội bộ, tự động xoá sau 24 giờ. Chi tiết hiện khi anh/chị dùng Trợ lý AI.';
 const BAO_KHONG_KHOP = 'Trợ lý AI đang thử nghiệm, mời xem câu hỏi thường gặp';
 const CAM_ON_GY = 'Cảm ơn. Chế độ minh hoạ: góp ý chưa được ghi nhận.';
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.8 3.8 7.2-8.3"/></svg>';

@@ -1,0 +1,139 @@
+"""Xuất danh sách văn bản pháp luật cho mục "Văn bản pháp luật" của trang thử (thu/du-lieu/van-ban.json).
+
+Chạy: python tools/xuat_van_ban.py <bảng phân loại .csv> [--ra thu/du-lieu/van-ban.json]
+      (đường dẫn bảng phân loại truyền bằng tham số; kho công khai không ghi đường dẫn máy)
+
+- Chỉ xuất dòng trang_thai ∈ {CON-HIEU-LUC, SAP-CO-HIEU-LUC}, dung_cho_tro_ly = trich-dan, loại là văn bản
+  QPPL hoặc QCVN-TCVN (Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định); bỏ tài liệu, công văn, nội bộ,
+  dự thảo, tham khảo.
+- Gộp các tệp cùng một văn bản (cột trung_voi ghi tên tệp trùng) thành một mục; mục giữ dòng có mô tả
+  đầy đủ (không phải "Bản PDF…"), trường trống lấy từ dòng trùng.
+- Chỉ xuất: so_hieu, loai, co_quan, ngay_ban_hanh, ngay_hieu_luc, mo_ta, trang_thai, nhan_canh_bao,
+  linh_vuc ("PCCC" hoặc "Lĩnh vực khác"). KHÔNG xuất đường dẫn tệp, tên thư mục, ghi chú, nguồn nội bộ;
+  bỏ cả tham chiếu "dòng N" của bảng phân loại.
+- cap_nhat = thời điểm xuất (ISO, +07:00). Không còn văn bản nào: không ghi tệp, thoát mã khác 0.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import ntpath
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+VN = timezone(timedelta(hours=7))
+KHO = Path(__file__).resolve().parents[1]
+RA_MAC_DINH = KHO / "thu" / "du-lieu" / "van-ban.json"
+
+TRANG_THAI = {"CON-HIEU-LUC", "SAP-CO-HIEU-LUC"}
+LOAI = ["Luật", "Nghị định", "Thông tư", "QCVN-TCVN", "Quyết định"]
+TRUONG = ["so_hieu", "loai", "co_quan", "ngay_ban_hanh", "ngay_hieu_luc", "mo_ta", "trang_thai", "nhan_canh_bao"]
+THU_MUC_LOAI_BO = re.compile(r"noi bo|du thao|tham khao", re.I)
+MO_TA_BAN_SAO = re.compile(r"^Bản\b")  # "Bản PDF", "Bản .doc", "Bản PDF quét của…": mô tả tệp, không phải văn bản
+
+_DONG = r"(?:xem |ở )?dòng \d+(?:, \d+)*"
+_BO_DONG = [
+    re.compile(r"\s*\(" + _DONG + r"\)"),             # "(dòng 23, 92)", "(xem dòng 60)"
+    re.compile(r";\s*(?:[^;()]*?\s)?" + _DONG + r"(?=\))"),  # "(TT 09/2023; dòng 39, 40)", "(…; QCVN 10 ở dòng 38, 41)"
+]
+
+
+def bo_dong_noi_bo(s: str) -> str:
+    for r in _BO_DONG:
+        s = r.sub("", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _sach(s) -> str:
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def _nhan(d: dict) -> bool:
+    return (d.get("trang_thai") in TRANG_THAI and d.get("dung_cho_tro_ly") == "trich-dan"
+            and d.get("loai") in LOAI and not THU_MUC_LOAI_BO.search(d.get("thu_muc_de_xuat") or ""))
+
+
+def _gop(ds: list[dict]) -> list[list[dict]]:
+    """Nhóm các dòng cùng văn bản theo trung_voi (tên tệp trùng), nối bắc cầu."""
+    cha = list(range(len(ds)))
+
+    def goc(i):
+        while cha[i] != i:
+            cha[i] = cha[cha[i]]
+            i = cha[i]
+        return i
+
+    theo_ten = {ntpath.basename(d.get("duong_dan_tuong_doi") or "").strip(): i for i, d in enumerate(ds)}
+    for i, d in enumerate(ds):
+        for ten in (d.get("trung_voi") or "").split(";"):
+            j = theo_ten.get(ntpath.basename(ten.strip()))
+            if ten.strip() and j is not None:
+                cha[goc(i)] = goc(j)
+    nhom: dict[int, list[dict]] = {}
+    for i, d in enumerate(ds):
+        nhom.setdefault(goc(i), []).append(d)
+    return list(nhom.values())
+
+
+def _so_stt(d):
+    try:
+        return int(d.get("stt") or 0)
+    except ValueError:
+        return 0
+
+
+def _mot_muc(nhom: list[dict]) -> dict:
+    xep = sorted(nhom, key=_so_stt)
+    chinh = next((d for d in xep if not MO_TA_BAN_SAO.match(_sach(d.get("mo_ta")))), xep[0])
+    muc = {}
+    for k in TRUONG:
+        v = _sach(chinh.get(k))
+        if not v:
+            v = next((_sach(d.get(k)) for d in xep if _sach(d.get(k))), "")
+        muc[k] = v
+    muc["mo_ta"] = bo_dong_noi_bo(muc["mo_ta"])
+    muc["nhan_canh_bao"] = bo_dong_noi_bo(muc["nhan_canh_bao"])
+    khac = any("linh vuc khac" in (d.get("thu_muc_de_xuat") or "").lower() for d in nhom)
+    muc["linh_vuc"] = "Lĩnh vực khác" if khac else "PCCC"
+    return muc
+
+
+def _ngay_so(s: str) -> tuple:
+    m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", s)
+    if m:
+        return (int(m[3]), int(m[2]), int(m[1]))
+    m = re.fullmatch(r"(\d{4})", s)
+    return (int(m[1]), 0, 0) if m else (0, 0, 0)
+
+
+def xuat(duong_csv, bay_gio: datetime | None = None) -> dict:
+    with open(duong_csv, encoding="utf-8-sig", newline="") as f:
+        ds = [d for d in csv.DictReader(f) if _nhan(d)]
+    muc = [_mot_muc(n) for n in _gop(ds)]
+    # theo loại, rồi ngày ban hành mới trước; cùng ngày giữ thứ tự bảng
+    muc.sort(key=lambda m: (LOAI.index(m["loai"]), tuple(-x for x in _ngay_so(m["ngay_ban_hanh"]))))
+    bay_gio = (bay_gio or datetime.now(VN)).astimezone(VN).replace(microsecond=0)
+    return {"cap_nhat": bay_gio.isoformat(), "van_ban": muc}
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("csv", help="bảng phân loại văn bản (.csv)")
+    p.add_argument("--ra", default=str(RA_MAC_DINH), help="tệp JSON ghi ra")
+    a = p.parse_args(argv)
+    d = xuat(a.csv)
+    if not d["van_ban"]:
+        print("Không có văn bản nào đạt điều kiện; giữ nguyên tệp cũ.", file=sys.stderr)
+        return 1
+    ra = Path(a.ra)
+    ra.parent.mkdir(parents=True, exist_ok=True)
+    ra.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Đã xuất {len(d['van_ban'])} văn bản -> {ra.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

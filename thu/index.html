@@ -31,7 +31,7 @@
   <header class="dau" id="dau">
     <div class="dau-band">
       <img class="dau-logo" src="../logo-pccc-180.png" width="144" height="180" alt="Biểu trưng lực lượng Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ">
-      <p class="dau-ten"><span class="dau-tren">PHÒNG CẢNH SÁT PCCC VÀ CNCH</span><span class="dau-duoi"><span>ĐỘI CHỮA CHÁY VÀ CỨU NẠN,</span> <span>CỨU HỘ KHU VỰC 24</span></span><span class="dau-thu">Trang thử nghiệm tra cứu quy định PCCC — không phải cổng thông tin chính thức</span></p>
+      <p class="dau-ten"><span class="dau-tren">PHÒNG CẢNH SÁT PCCC VÀ CNCH</span><span class="dau-duoi"><span>ĐỘI CHỮA CHÁY VÀ CỨU NẠN,</span> <span>CỨU HỘ KHU VỰC 24</span></span><span class="dau-thu">(trang trong giai đoạn hoạt động thử nghiệm)</span></p>
     </div>
     <nav class="menu" aria-label="Mục chính">
       <button type="button" class="menu-mo" id="menu-mo" aria-expanded="false" aria-controls="menu-ds">
@@ -40,7 +40,7 @@
       <ul class="menu-ds" id="menu-ds">
         <li><a href="#tro-ly" aria-current="page">Trợ lý tra cứu</a></li>
         <li><button type="button" data-muc="Tin tức PCCC" aria-controls="tin-pccc" aria-expanded="false">Tin tức PCCC</button></li>
-        <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="sap-co" aria-expanded="false">Văn bản pháp luật <span class="menu-sap">(sắp có)</span></button></li>
+        <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="van-ban" aria-expanded="false">Văn bản pháp luật</button></li>
         <li><button type="button" data-muc="Hướng dẫn an toàn" aria-controls="sap-co" aria-expanded="false">Hướng dẫn an toàn <span class="menu-sap">(sắp có)</span></button></li>
       </ul>
     </nav>
@@ -52,10 +52,21 @@
     <section class="ds-tin" id="tin-pccc" hidden aria-labelledby="tin-pccc-t">
       <div class="ds-tin-dau">
         <h2 class="ds-tin-t" id="tin-pccc-t" tabindex="-1">Tin tức PCCC</h2>
-              </div>
+        <p class="ds-tin-gio" id="tin-gio">Dữ liệu cập nhật gần nhất lúc: …</p>
+      </div>
       <p class="ds-tin-tt" id="tin-tt" role="status">Đang tải tin…</p>
       <ul class="ds-tin-ds" id="tin-ds"></ul>
       <div class="btn-row"><button type="button" class="btn" id="tin-them" hidden>Xem thêm tin</button><button type="button" class="btn" id="tin-dong">Đóng</button></div>
+    </section>
+    <section class="ds-tin ds-vb" id="van-ban" hidden aria-labelledby="van-ban-t">
+      <div class="ds-tin-dau">
+        <h2 class="ds-tin-t" id="van-ban-t" tabindex="-1">Văn bản pháp luật</h2>
+        <p class="ds-tin-s">Văn bản còn hiệu lực hoặc sắp có hiệu lực. Đề nghị đối chiếu văn bản gốc.</p>
+        <p class="ds-tin-gio" id="vb-gio">Dữ liệu cập nhật gần nhất lúc: …</p>
+      </div>
+      <p class="ds-tin-tt" id="vb-tt" role="status">Đang tải danh sách văn bản…</p>
+      <div class="vb-nhom" id="vb-ds"></div>
+      <div class="btn-row"><button type="button" class="btn" id="vb-dong">Đóng</button></div>
     </section>
     <div class="tin">
       <p class="tin-ngay"><time id="ngay"></time></p>
@@ -100,7 +111,7 @@
         <textarea id="cau-hoi" rows="2" maxlength="400" aria-describedby="nhan-mh goi-y rieng-tu dem" placeholder="Gõ câu hỏi bằng lời thường, như khi hỏi cán bộ…"></textarea>
         <button type="submit" class="send" id="gui">Gửi câu hỏi</button>
       </div>
-      <div class="ask-meta"><span id="rieng-tu">Không nhập họ tên, số CCCD, địa chỉ, số điện thoại.</span><span class="cnt" id="dem">0/400 ký tự</span></div>
+      <div class="ask-meta"><span id="rieng-tu">Không nhập các thông tin cá nhân, dữ liệu nhạy cảm.</span><span class="cnt" id="dem">0/400 ký tự</span></div>
       <p class="ask-err" id="loi-hoi" role="alert" hidden></p>
       <div class="fmatch" id="goi-y-faq"></div>
     </form>
@@ -172,8 +183,8 @@
     </section>
     <section class="mien-tru" aria-labelledby="mt-h">
       <h2 id="mt-h">Miễn trừ trách nhiệm</h2>
-      <p>Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 30 ngày để cải thiện chất lượng.</p>
-      <p class="dlcn-dong">Dữ liệu thu thập, kể cả địa chỉ IP, chỉ dùng để trả lời, nâng cấp trang và chống tấn công, lạm dụng. Địa chỉ IP chỉ lưu tạm trong 24 giờ rồi tự xoá. Chi tiết hiện khi anh/chị dùng Trợ lý AI.</p>
+      <p>Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 90 ngày để cải thiện chất lượng.</p>
+      <p class="dlcn-dong">Dữ liệu thu thập, kể cả địa chỉ IP, mã trình duyệt, chỉ dùng để trả lời, nâng cấp trang và chống tấn công mạng, chống lạm dụng. Địa chỉ IP, mã trình duyệt được lưu trữ nội bộ, tự động xoá sau 24 giờ. Chi tiết hiện khi anh/chị dùng Trợ lý AI.</p>
     </section>
     <p class="nguon-tin">Nguồn tin và ảnh: Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM (pccc-congan.hochiminhcity.gov.vn). <span id="tin-cap-nhat">Cập nhật tự động lúc …</span></p>
   </footer>
@@ -182,15 +193,14 @@
 
 <dialog class="dlg dlcn" id="dlcn" aria-modal="true" aria-labelledby="dlcn-t" aria-describedby="dlcn-dy">
   <div class="dlg-in">
-    <h2 class="dlg-t" id="dlcn-t" tabindex="-1">Thông báo về dữ liệu cá nhân</h2>
-    <p class="dlcn-p dlcn-canh"><b>Tuyệt đối không nhập thông tin cá nhân, bảo mật vào câu hỏi.</b></p>
+    <h2 class="dlg-t" id="dlcn-t" tabindex="-1">Thông báo Quy định về Bảo vệ dữ liệu</h2>
+    <p class="dlcn-p dlcn-cc">Căn cứ: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP; Luật An ninh dữ liệu 39/2026/QH16 (hiệu lực từ 01/7/2027) và các quy định liên quan về dữ liệu cá nhân, tổ chức.</p>
+    <p class="dlcn-p dlcn-canh"><b>Tuyệt đối không nhập thông tin nhạy cảm, dữ liệu cá nhân vào câu hỏi.</b></p>
     <ul class="dlcn-l">
-      <li>Câu hỏi (không chứa thông tin cá nhân, số căn cước, số điện thoại tự động che) được dịch vụ AI xử lý để soạn trả lời. Câu hỏi, góp ý lưu tối đa 30 ngày để kiểm tra, nâng cấp, không kèm địa chỉ IP.</li>
-      <li>Chỉ thu địa chỉ IP để chống tấn công, lạm dụng, đếm lượt; lưu nội bộ, không gửi cho AI, tự xoá sau 24 giờ.</li>
+      <li>Dữ liệu về câu hỏi, góp ý sẽ được dịch vụ AI xử lý để soạn câu trả lời, lưu tối đa 90 ngày để kiểm tra, nâng cấp.</li>
+      <li>Dữ liệu về IP, mã trình duyệt được lưu trữ nội bộ để chống tấn công mạng, chống lạm dụng, tự động xoá sau 24 giờ.</li>
     </ul>
     <p class="dlcn-p">Bên chịu trách nhiệm dữ liệu: nhóm vận hành thử nghiệm. Quyền được biết, rút lại đồng ý, xem, sửa, xoá: liên hệ <span id="dlcn-lh">(đang cập nhật)</span>.</p>
-    <p class="dlcn-p dlcn-cc">Căn cứ: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP; Luật An ninh dữ liệu 39/2026/QH16 (hiệu lực từ 01/7/2027) và các quy định liên quan về dữ liệu cá nhân, tổ chức.</p>
-    <p class="demo dlcn-mh">Minh hoạ: chưa gửi dữ liệu.</p>
     <div class="dlcn-chan">
       <p class="dlcn-dy" id="dlcn-dy">Bấm “Tôi đã hiểu” là đồng ý xử lý như trên. Không đồng ý: bấm “Đóng”, vẫn xem tin, văn bản, câu hỏi thường gặp.</p>
       <div class="btn-row dlcn-nut"><button type="button" class="btn" id="dlcn-hieu">Tôi đã hiểu</button><button type="button" class="btn" id="dlcn-dong">Đóng</button></div>

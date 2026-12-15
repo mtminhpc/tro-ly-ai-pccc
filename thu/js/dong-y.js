@@ -1,7 +1,7 @@
 // Hộp "Thông báo về dữ liệu cá nhân" (index.html, <dialog id="dlcn">) cho tính năng Trợ lý AI.
 // - Chỉ hiện khi người dân bấm gửi câu hỏi (trang.js gọi truocKhiGui() trong gui()); không hiện khi
 //   mở trang, xem tin, văn bản, số 114. Chưa bấm "Tôi đã hiểu" thì không gửi gì.
-// - Đồng ý ghi ở trình duyệt (localStorage KHOA_DLCN = {ban, luc}), chỉ để khỏi hỏi lại. Đổi nội dung hộp
+// - Đồng ý ghi ở trình duyệt (localStorage KHOA_DLCN = {ban, luc}), chỉ để khỏi hỏi lại trong ngày. Đổi nội dung hộp
 //   thì tăng PHIEN_BAN_DLCN để hỏi lại; văn bản từng bản nằm trong lịch sử Git (kho công khai).
 // - Giai đoạn 2 (khi gọi AI thật) PHẢI ghi đồng ý ở MÁY CHỦ: Nghị định 356/2025/NĐ-CP Điều 6 khoản 1–2
 //   bắt bên kiểm soát lưu và chứng minh được ai đồng ý, lúc nào, nội dung bản thông báo nào. Yêu cầu AI
@@ -10,9 +10,19 @@
 //   Turnstile và gọi Worker SAU khi đã đồng ý. Bản này chưa làm vì là bản trình diễn, không gọi AI thật,
 //   không gửi dữ liệu đi đâu.
 
-export const PHIEN_BAN_DLCN = 'DLCN-v3';
+// - Board 15/12 (DLCN-v4): thông báo 1 LẦN MỖI NGÀY theo giờ Việt Nam (UTC+7): đã bấm "Tôi đã hiểu" thì
+//   trong cùng ngày không hỏi; sang ngày mới hoặc đổi phiên bản thì hỏi lại.
+
+export const PHIEN_BAN_DLCN = 'DLCN-v4';
 export const KHOA_DLCN = 'dong_y_dlcn';
 const CHUA_CO_LIEN_HE = '(đang cập nhật)';
+const LECH_VN = 7 * 3600000; // UTC+7, Việt Nam không đổi giờ mùa hè
+
+/** Ngày theo giờ Việt Nam 'YYYY-MM-DD' (không phụ thuộc múi giờ máy người dân); sai thì ''. */
+function ngayVN(t) {
+  const ms = t instanceof Date ? t.getTime() : Date.parse(t);
+  return Number.isFinite(ms) ? new Date(ms + LECH_VN).toISOString().slice(0, 10) : '';
+}
 
 function docDongY(luu) {
   try {
@@ -27,12 +37,14 @@ function ghiDongY(luu, ban, luc) {
   try { luu?.setItem(KHOA_DLCN, JSON.stringify({ ban, luc: luc.toISOString() })); } catch { /* không nhớ được thì lần sau hỏi lại */ }
 }
 
-/** Cổng trước khi gửi câu hỏi tới AI: đã đồng ý đúng bản thì cho qua; chưa thì mở hộp, chờ người dân chọn. */
+/** Cổng trước khi gửi câu hỏi tới AI: đã đồng ý đúng bản trong hôm nay (giờ VN) thì cho qua; chưa thì mở hộp. */
 export function taoCongAI({ luu, moHop, ban = PHIEN_BAN_DLCN, bayGio = () => new Date() }) {
   let dangHoi = null; // hộp đang mở: bấm gửi dồn dập chỉ mở một hộp
   return {
     truocKhiGui() {
-      if (docDongY(luu)?.ban === ban) return Promise.resolve(true);
+      const d = docDongY(luu);
+      const homNay = ngayVN(bayGio());
+      if (d?.ban === ban && homNay && ngayVN(d.luc) === homNay) return Promise.resolve(true);
       if (!dangHoi) {
         dangHoi = Promise.resolve(moHop()).then((ok) => {
           dangHoi = null;
