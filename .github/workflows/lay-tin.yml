@@ -1,0 +1,49 @@
+# Lấy tin Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM cho trang thử (thu/).
+# 4 lần/ngày: 06:00, 10:00, 14:00, 18:00 giờ Việt Nam (UTC+7) và chạy tay được.
+# Lỗi (0 tin, sai khuôn) thì lay_tin.py thoát mã khác 0: workflow báo đỏ, tin.json cũ giữ nguyên.
+name: Lay tin PC07
+
+on:
+  schedule:
+    - cron: "0 23,3,7,11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lay-tin
+  cancel-in-progress: false
+
+jobs:
+  lay-tin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cai thu vien
+        run: python -m pip install -r tools/requirements.txt
+
+      - name: Kiem tra
+        run: python -m pytest -q
+
+      - name: Lay tin
+        run: python tools/lay_tin.py
+
+      - name: Commit neu co thay doi
+        run: |
+          git add thu/du-lieu/tin.json thu/anh/tin
+          if git diff --cached --quiet; then
+            echo "Khong co tin moi"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Tin PC07: cap nhat tu dong"
+          git pull --rebase
+          git push
