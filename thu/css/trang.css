@@ -98,7 +98,7 @@ button:disabled{cursor:not-allowed}
 .qa-s{margin:4px 0 0;font-size:17px;color:var(--ink2)}
 .qa-note{margin:2px 0 0;font:italic 400 16px/1.45 var(--serif);color:var(--ink2)}
 .status{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:16px 0 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:16.5px}
-.st-b{display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border:1.5px solid var(--pri);border-radius:4px;font-weight:700;color:var(--pri)}
+.st-b{display:inline-flex;align-items:center;font-weight:700;color:var(--pri)}
 .is-paused .st-b{border-color:var(--sos-d);color:var(--sos-d)}
 .st-h{color:var(--ink2)}
 
@@ -213,7 +213,7 @@ button:disabled{cursor:not-allowed}
 .card.flat{background:none;border:0;border-radius:0;padding:2px 0 18px}
 
 /* Ô góp ý */
-.gy{margin-top:12px;padding:16px;background:#fff;border:1px solid var(--rule2);border-radius:6px}
+.gy{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule2)}
 .gy label{display:block;font:600 16.5px/1.35 var(--serif)}
 .gy textarea,.gy input[type="email"]{display:block;width:100%;margin-top:6px;background:#fff;border:1.5px solid #7D8F89;border-radius:6px;padding:10px 12px;font:17px/1.5 var(--serif)}
 .gy textarea{min-height:96px;resize:vertical}
@@ -368,3 +368,4 @@ button:disabled{cursor:not-allowed}
   .stage,.tag,.bars i,.matrix i,.chev,.ask-tip,.faq-list summary::after{transition:none}
   .steps li.now .s-n{animation:none}
 }
+.dlg-114{display:block;margin:0 0 14px;text-align:center}.dlg-l{margin:10px 0 0;padding-left:1.2em;font-size:17px;line-height:1.5}.dlg-l li{margin:4px 0}.dlg-day{margin-top:14px;font-size:16px}

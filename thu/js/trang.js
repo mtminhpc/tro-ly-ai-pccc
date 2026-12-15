@@ -62,6 +62,8 @@ let faqMau = false;
 let faqDaTai = false;
 let mh = [];
 let mhDaTai = false;
+let mhMau = false;
+let henDoc = 0;
 let tt = docTrangThai(null);
 let chuDe = '';
 let hud = null;
@@ -133,7 +135,7 @@ function apDungTrangThai() {
 }
 function datNhanTrangThai() {
   const c = el.khung.classList;
-  el.vState.textContent = tt.tamDung ? 'tạm ngưng' : c.contains('is-search') ? 'đang tra cứu' : c.contains('is-answer') ? 'đã trả lời' : 'sẵn sàng';
+  el.vState.textContent = tt.tamDung ? 'tạm ngưng' : c.contains('is-search') ? 'đang tra cứu' : c.contains('is-answer') ? 'đã trả lời' : 'minh hoạ';
 }
 function datPha(p) {
   for (const x of ['idle', 'search', 'answer']) el.khung.classList.toggle('is-' + x, x === p);
@@ -200,6 +202,8 @@ function veFaq() {
   }
   el.dsFaq.innerHTML = h;
   el.demFaq.textContent = q ? `Tìm thấy ${ds.length} câu` : chuDe ? `${ds.length} câu về “${TEN_CD[chuDe]}”` : `Tất cả ${ds.length} câu`;
+  clearTimeout(henDoc);
+  henDoc = setTimeout(() => { $('#dem-faq-doc').textContent = el.demFaq.textContent; }, 700);
   el.xemHet.hidden = !q && !chuDe;
   el.faqTrong.hidden = !(q && ds.length === 0);
   el.faqTrong.querySelector('span').textContent = q;
@@ -302,9 +306,8 @@ function gui(e) {
   sau(2500, () => xongHoi(q));
   // máy tính: đưa khung chờ vào màn; điện thoại: đưa dải phân tích lên đầu
   const ben = window.innerWidth > 760;
-  const dich = ben ? el.cho : $('.bar');
-  const r = dich.getBoundingClientRect();
-  if (ben ? (r.top > window.innerHeight * 0.85 || r.bottom < 60) : (r.top < 40 || r.top > 120)) dich.scrollIntoView({ behavior: muot(), block: ben ? 'center' : 'start' });
+  const r = el.cho.getBoundingClientRect();
+  if (r.top < 60 || r.bottom > window.innerHeight) el.cho.scrollIntoView({ behavior: muot(), block: ben ? 'center' : 'start' });
 }
 function xongHoi(q) {
   dangHoi = false;
@@ -341,7 +344,7 @@ function xongHoi(q) {
 function theTraLoiHTML({ kq, q, ma, gio }) {
   canCuTheo.delete('kq');
   let h = '<article class="card" aria-labelledby="kq-h">';
-  h += `<div class="c-top"><p class="c-meta"><span>${esc(gio)}</span><span>Mã câu <b>${esc(ma)}</b></span></p>`;
+  h += `<div class="c-top"><p class="c-meta"><span>${esc(gio)}</span><span>Mã câu <b>${esc(ma)}</b></span>${mhMau ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : ''}</p>`;
   h += `<p class="c-q"><span class="c-ql">Câu bạn hỏi</span>${esc(q)}</p>`;
   h += `<p class="c-q"><span class="c-ql">Câu minh hoạ gần nhất</span>${esc(kq.hoi)}</p></div>`;
   h += `<h2 class="c-h" id="kq-h" tabindex="-1">Căn cứ</h2>${chipsHTML(kq.can_cu, 'kq')}`;
@@ -608,7 +611,7 @@ async function khoiDong() {
     el.dsFaq.innerHTML = '<p class="f-load">Đang tải câu hỏi thường gặp…</p>';
     try {
       nhanFaq(await taiFaq());
-      if (!mhDaTai) { try { mh = (await taiMinhHoa()).cau; mhDaTai = true; } catch { /* vẫn dùng được câu hỏi thường gặp */ } }
+      if (!mhDaTai) { try { const d = await taiMinhHoa(); mh = d.cau; mhMau = d.mau === true; mhDaTai = true; } catch { /* vẫn dùng được câu hỏi thường gặp */ } }
       el.vVb.textContent = String(dsVanBan().length);
     } catch { hienLoiFaq(); }
     el.thuLai.disabled = false;
@@ -624,7 +627,7 @@ async function khoiDong() {
   const [rf, rm, rt] = await Promise.allSettled([taiFaq(), taiMinhHoa(), taiJson('../trang-thai.json')]);
   tt = docTrangThai(rt.status === 'fulfilled' ? rt.value : null);
   apDungTrangThai();
-  if (rm.status === 'fulfilled') { mh = rm.value.cau; mhDaTai = true; }
+  if (rm.status === 'fulfilled') { mh = rm.value.cau; mhMau = rm.value.mau === true; mhDaTai = true; }
   if (rf.status === 'fulfilled') nhanFaq(rf.value); else hienLoiFaq();
   const ds = dsVanBan();
   el.vVb.textContent = String(ds.length);
