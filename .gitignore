@@ -4,3 +4,4 @@ __pycache__/
 chu-sach/
 .claude/
 .superpowers/
+.pytest_tmp/

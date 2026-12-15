@@ -1,0 +1,258 @@
+"""Test tools/lay_tin.py — không cần mạng: HTML mẫu trong tests/mau/, ảnh giả tạo bằng Pillow."""
+import io
+import json
+import random
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+KHO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(KHO / "tools"))
+import lay_tin  # noqa: E402
+
+MAU = KHO / "tests" / "mau"
+GOC = "https://pccc-congan.hochiminhcity.gov.vn/"
+VN = timezone(timedelta(hours=7))
+
+
+def doc_mau(ten):
+    return (MAU / ten).read_text(encoding="utf-8")
+
+
+# ---------- Bước 1: phân tích, làm sạch, lọc liên kết, chọn 30 ----------
+
+def test_phan_tich_trang_luc_luong_canh_sat():
+    ds = lay_tin.phan_tich(doc_mau("luc-luong-canh-sat.html"))
+    assert len(ds) == 8
+    t = ds[0]
+    assert t["tieu_de"] == 'Tôi luyện bản lĩnh" nơi tuyến đầu năng lượng'
+    assert t["ngay"] == "2026-12-14T10:03:00+07:00"
+    assert t["don_vi"] == "Đội Chữa cháy và CNCH Khu vực 23"
+    assert t["lien_ket"] == GOC + "w/toi-luyen-ban-linh-noi-tuyen-dau-nang-luong-2612141005"
+    assert t["anh_goc"] == GOC + "image/journal/article?img_id=438416&t=1797294896991"
+    assert t["tom_tat"].startswith("Trong nhịp đập hối hả")
+    assert len(t["tom_tat"]) <= 160
+    assert t["khu_vuc_24"] is False
+    assert len(t["ma"]) == 12 and t["ma"].isalnum()
+
+
+def test_phan_tich_khu_vuc_24_va_thieu_don_vi():
+    ds = lay_tin.phan_tich(doc_mau("co-so.html"))
+    kv24 = [t for t in ds if t["khu_vuc_24"]]
+    assert len(kv24) == 1 and "Khu vực 24" in kv24[0]["don_vi"]
+    thieu = [t for t in ds if t["don_vi"] == ""]
+    assert len(thieu) == 1 and thieu[0]["khu_vuc_24"] is False
+
+
+def test_phan_tich_ngay_kieu_gio_truoc():
+    ds = lay_tin.phan_tich(doc_mau("huong-dan-cong-dong.html"))
+    assert len(ds) == 8
+    assert ds[0]["ngay"] == "2026-12-05T08:21:00+07:00"
+    assert ds[0]["tom_tat"].startswith("Nhằm chủ động phòng ngừa")
+
+
+def test_lam_sach_bo_the_giai_ma_cat_do_dai():
+    assert lay_tin.lam_sach("<b>A</b>  &amp;\n B") == "A & B"
+    assert lay_tin.lam_sach("&lt;script&gt;x&lt;/script&gt;Y") == "xY"
+    assert lay_tin.lam_sach("PCCC&amp;amp;CNCH") == "PCCC&CNCH"
+    s = lay_tin.lam_sach("chữ " * 100, toi_da=160)
+    assert len(s) <= 160 and s.endswith("…")
+    assert lay_tin.lam_sach("a\x00b​c") == "abc"
+
+
+def test_chi_nhan_lien_ket_pc07():
+    f = lay_tin.chi_nhan_lien_ket_pc07
+    assert f("/w/abc?redirect=%2Ftin-tuc") == GOC + "w/abc"
+    assert f(GOC + "w/abc#x") == GOC + "w/abc"
+    assert f("https://trang-la.example.com/w/x") is None
+    assert f("javascript:alert(1)") is None
+    assert f("http://pccc-congan.hochiminhcity.gov.vn/w/x") is None
+    assert f("https://pccc-congan.hochiminhcity.gov.vn.example.com/w/x") is None
+    assert f("//trang-la.example.com/anh.jpg") is None
+    assert f("") is None and f(None) is None
+    # ảnh: giữ tham số img_id
+    assert f("/image/journal/article?img_id=1&amp;t=2", giu_tham_so=True) == GOC + "image/journal/article?img_id=1&t=2"
+
+
+def test_phan_tich_mau_doc_hai():
+    ds = lay_tin.phan_tich(doc_mau("doc-hai.html"))
+    assert len(ds) == 1, [t["tieu_de"] for t in ds]
+    t = ds[0]
+    assert t["lien_ket"] == GOC + "w/tin-tuong-doi-hop-le-2612130900"
+    assert t["anh_goc"] == ""  # ảnh ngoài trang PC07 bị bỏ
+    assert "<" not in t["tieu_de"] and ">" not in t["tieu_de"]
+    assert t["tieu_de"] == 'alert(1)Tiêu đề "có ngoặc" & ký tự'
+    assert t["don_vi"] == "Đội Chữa cháy và CNCH Khu vực 24" and t["khu_vuc_24"] is True
+    assert len(t["tom_tat"]) <= 160 and "<" not in t["tom_tat"]
+
+
+def test_chon_30_moi_bo_trung_xep_moi_truoc():
+    goc = datetime(2026, 12, 1, 8, 0, tzinfo=VN)
+    ds = [{"lien_ket": GOC + f"w/t{i}", "ngay": (goc + timedelta(hours=i)).isoformat()} for i in range(40)]
+    ds += [dict(ds[39])]  # trùng
+    kq = lay_tin.chon_30_moi(ds)
+    assert len(kq) == 30
+    assert kq[0]["lien_ket"] == GOC + "w/t39"
+    assert kq[-1]["lien_ket"] == GOC + "w/t10"
+    assert len({t["lien_ket"] for t in kq}) == 30
+
+
+# ---------- Bước 2: ảnh ----------
+
+def anh_gia(rong=1600, cao=1100):
+    # nhiễu ngẫu nhiên: trường hợp xấu nhất cho cỡ tệp nén
+    im = Image.frombytes("RGB", (rong, cao), random.Random(7).randbytes(rong * cao * 3))
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=95)
+    return b.getvalue()
+
+
+def test_xu_ly_anh_webp_480_duoi_60kb():
+    ra = lay_tin.xu_ly_anh(anh_gia())
+    assert len(ra) <= 60 * 1024
+    im = Image.open(io.BytesIO(ra))
+    assert im.format == "WEBP"
+    assert im.width == 480
+
+
+def test_xu_ly_anh_hong_thi_bao_loi():
+    with pytest.raises(lay_tin.LoiAnh):
+        lay_tin.xu_ly_anh(b"khong phai anh")
+
+
+# ---------- Bước 2-3: chạy cả luồng với hàm tải giả ----------
+
+def tai_trang_mau(url):
+    ten = {
+        GOC + "luc-luong-canh-sat-pccc-va-cnch": "luc-luong-canh-sat.html",
+        GOC + "huong-dan-cong-dong": "huong-dan-cong-dong.html",
+        GOC + "luc-luong-pccc-va-cnch-co-so": "co-so.html",
+    }.get(url)
+    if ten is None:
+        raise OSError("không có mẫu")
+    return doc_mau(ten)
+
+
+def tai_anh_gia(url):
+    assert url.startswith(GOC + "image/")
+    return anh_gia(800, 600)
+
+
+def lam_kho(tmp_path):
+    (tmp_path / "thu" / "du-lieu").mkdir(parents=True)
+    (tmp_path / "thu" / "anh" / "tin").mkdir(parents=True)
+    return tmp_path
+
+
+BAY_GIO = datetime(2026, 12, 15, 14, 0, tzinfo=VN)
+
+
+def test_chay_ghi_tin_json_dung_luoc_do(tmp_path):
+    kho = lam_kho(tmp_path)
+    cu = kho / "thu" / "anh" / "tin" / "cu000000000.webp"
+    cu.write_bytes(b"x")
+    ma = lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0)
+    assert ma == 0
+    d = json.loads((kho / "thu" / "du-lieu" / "tin.json").read_text(encoding="utf-8"))
+    assert lay_tin.kiem_khuon(d) == []
+    assert d["cap_nhat"] == "2026-12-15T14:00:00+07:00"
+    assert d["nguon"] == {"ten": "Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM", "trang": GOC}
+    assert 1 <= len(d["tin"]) <= 30
+    for t in d["tin"]:
+        assert set(t) == {"ma", "tieu_de", "ngay", "don_vi", "tom_tat", "lien_ket", "anh", "khu_vuc_24"}
+        assert t["lien_ket"].startswith(GOC)
+        assert t["anh"] == f"anh/tin/{t['ma']}.webp"
+        f = kho / "thu" / t["anh"]
+        assert f.exists() and f.stat().st_size <= 60 * 1024
+    ngay = [t["ngay"] for t in d["tin"]]
+    assert ngay == sorted(ngay, reverse=True)
+    assert not cu.exists(), "ảnh ngoài 30 tin mới nhất phải xoá"
+
+
+def test_chay_khong_tai_lai_anh_da_co(tmp_path):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    dem = []
+
+    def tai_anh_dem(url):
+        dem.append(url)
+        return anh_gia(800, 600)
+
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_dem, bay_gio=BAY_GIO + timedelta(hours=4), nghi=0) == 0
+    assert dem == []
+
+
+def test_chay_khong_doi_thi_khong_ghi_lai(tmp_path):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    f = kho / "thu" / "du-lieu" / "tin.json"
+    truoc = f.read_bytes()
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO + timedelta(hours=4), nghi=0) == 0
+    assert f.read_bytes() == truoc
+
+
+def test_anh_loi_thi_tin_van_giu_anh_rong(tmp_path):
+    kho = lam_kho(tmp_path)
+
+    def tai_anh_hong(url):
+        raise OSError("mất mạng")
+
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_hong, bay_gio=BAY_GIO, nghi=0) == 0
+    d = json.loads((kho / "thu" / "du-lieu" / "tin.json").read_text(encoding="utf-8"))
+    assert all(t["anh"] == "" for t in d["tin"])
+    assert lay_tin.kiem_khuon(d) == []
+
+
+def test_ra_0_tin_thi_giu_tep_cu_va_bao_loi(tmp_path):
+    kho = lam_kho(tmp_path)
+    f = kho / "thu" / "du-lieu" / "tin.json"
+    f.write_text('{"cu": true}', encoding="utf-8")
+    (kho / "thu" / "anh" / "tin" / "giu00000000.webp").write_bytes(b"x")
+
+    def tai_trang_rong(url):
+        return "<html><body>Trang đổi khuôn</body></html>"
+
+    ma = lay_tin.chay(kho, tai_trang_rong, tai_anh_gia, bay_gio=BAY_GIO, nghi=0)
+    assert ma != 0
+    assert f.read_text(encoding="utf-8") == '{"cu": true}'
+    assert (kho / "thu" / "anh" / "tin" / "giu00000000.webp").exists()
+
+
+def test_mat_mang_toan_bo_thi_giu_tep_cu(tmp_path):
+    kho = lam_kho(tmp_path)
+    f = kho / "thu" / "du-lieu" / "tin.json"
+    f.write_text('{"cu": true}', encoding="utf-8")
+
+    def tai_trang_hong(url):
+        raise OSError("mất mạng")
+
+    assert lay_tin.chay(kho, tai_trang_hong, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) != 0
+    assert f.read_text(encoding="utf-8") == '{"cu": true}'
+
+
+def test_kiem_khuon_bat_loi():
+    tot = {
+        "cap_nhat": "2026-12-15T14:00:00+07:00",
+        "nguon": {"ten": "x", "trang": GOC},
+        "tin": [{"ma": "abcdef012345", "tieu_de": "T", "ngay": "2026-12-14T10:03:00+07:00", "don_vi": "",
+                 "tom_tat": "", "lien_ket": GOC + "w/a", "anh": "", "khu_vuc_24": False}],
+    }
+    assert lay_tin.kiem_khuon(tot) == []
+    xau = json.loads(json.dumps(tot))
+    xau["tin"][0]["lien_ket"] = "https://trang-la.example.com/w/a"
+    assert lay_tin.kiem_khuon(xau)
+    xau = json.loads(json.dumps(tot))
+    xau["tin"][0]["anh"] = "https://trang-la.example.com/a.webp"
+    assert lay_tin.kiem_khuon(xau)
+    xau = json.loads(json.dumps(tot))
+    xau["tin"][0]["tom_tat"] = "a" * 161
+    assert lay_tin.kiem_khuon(xau)
+    xau = json.loads(json.dumps(tot))
+    xau["tin"] = []
+    assert lay_tin.kiem_khuon(xau)
+    xau = json.loads(json.dumps(tot))
+    xau["tin"] = xau["tin"] * 31
+    assert lay_tin.kiem_khuon(xau)
