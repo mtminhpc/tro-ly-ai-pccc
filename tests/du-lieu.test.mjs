@@ -31,8 +31,10 @@ test('minh-hoa.json đúng khuôn, có gợi ý', () => {
 
 test('trang-thai.json đủ trường', () => {
   const t = doc('../trang-thai.json');
-  for (const k of ['tam_dung', 'gio_mo', 'thong_bao', 'dien_thoai_doi', 'dia_chi_doi', 'kho_cap_nhat_den']) assert.ok(k in t, k);
+  for (const k of ['tam_dung', 'gio_mo', 'thong_bao', 'dien_thoai_doi', 'dia_chi_doi', 'kho_cap_nhat_den', 'lien_he_du_lieu']) assert.ok(k in t, k);
   assert.equal(typeof t.tam_dung, 'boolean');
+  // kênh nhận yêu cầu xem/sửa/xoá dữ liệu cá nhân: chưa có thì để chuỗi rỗng (hộp ghi "(đang cập nhật)")
+  assert.equal(typeof t.lien_he_du_lieu, 'string');
 });
 
 test('chu-chay.json đúng khuôn', () => {

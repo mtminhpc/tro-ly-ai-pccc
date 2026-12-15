@@ -367,6 +367,20 @@ button:disabled{cursor:not-allowed}
 .dlg-in{background:#fff;border-radius:8px;padding:20px;max-height:90vh;overflow:auto}
 .dlg-t{margin:0 0 10px;font:700 21px/1.3 var(--sans)}
 .dlg-p{margin:10px 0 14px;font-size:16.5px;line-height:1.6}
+/* Hộp "Thông báo về dữ liệu cá nhân": hai nút ngang hàng, cùng cỡ, không tô nổi; hàng nút dính đáy khi phải cuộn */
+.dlcn .dlg-in{padding-bottom:0;font:16.5px/1.55 var(--sans)}
+.dlcn-l{margin:0 0 10px;padding-left:22px}
+.dlcn-l li{margin:0 0 6px}
+.dlcn-p{margin:0 0 10px}
+.dlcn-cc{font-size:16px;color:var(--ink2)}
+.dlcn .dlcn-mh{margin:0 0 4px}
+/* câu "bấm là đồng ý" luôn thấy ngay trên hai nút, kể cả màn hẹp phải cuộn */
+.dlcn-chan{position:sticky;bottom:0;margin:10px -20px 0;padding:10px 20px 16px;background:#fff;border-top:1px solid var(--rule2)}
+.dlcn-dy{margin:0 0 10px;font-weight:600}
+.dlcn-nut{flex-wrap:nowrap}
+.dlcn-nut .btn{flex:1 1 0;justify-content:center;text-align:center}
+.c-dlcn{margin-top:6px}
+.foot .dlcn-dong{margin-top:6px}
 .anh-xem{display:block;width:100%;height:auto;border:1px solid #C7CFC9;border-radius:6px;background:#FCFCFA}
 
 :focus-visible{outline:3px solid #1D5FBF;outline-offset:2px}
@@ -476,6 +490,8 @@ button:disabled{cursor:not-allowed}
   .help{padding:22px 16px 24px}
   .foot{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 16px 20px}
   .dlg-in{padding:16px}
+  .dlcn-chan{margin:10px -16px 0;padding:8px 16px 14px}
+  .dlcn-dy{font-size:16px;line-height:1.45;margin-bottom:8px}
 }
 @media (prefers-reduced-motion: reduce){
   .stage,.tag,.chev,.ask-tip,.faq-list summary::after{transition:none}

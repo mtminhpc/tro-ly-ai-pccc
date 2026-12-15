@@ -174,11 +174,30 @@
     <section class="mien-tru" aria-labelledby="mt-h">
       <h2 id="mt-h">Miễn trừ trách nhiệm</h2>
       <p>Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 30 ngày để cải thiện chất lượng.</p>
+      <p class="dlcn-dong">Dữ liệu thu thập, kể cả địa chỉ IP, chỉ dùng để trả lời, nâng cấp trang và chống tấn công, lạm dụng. Địa chỉ IP chỉ lưu tạm trong 24 giờ rồi tự xoá. Chi tiết hiện khi anh/chị dùng Trợ lý AI.</p>
     </section>
     <p class="nguon-tin">Nguồn tin và ảnh: Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM (pccc-congan.hochiminhcity.gov.vn). <span id="tin-cap-nhat">Cập nhật tự động lúc …</span></p>
   </footer>
 </div>
 </div>
+
+<dialog class="dlg dlcn" id="dlcn" aria-modal="true" aria-labelledby="dlcn-t" aria-describedby="dlcn-dy">
+  <div class="dlg-in">
+    <h2 class="dlg-t" id="dlcn-t" tabindex="-1">Thông báo về dữ liệu cá nhân</h2>
+    <ul class="dlcn-l">
+      <li>Câu hỏi (số căn cước, số điện thoại tự động che) gửi tới dịch vụ AI Anthropic (Hoa Kỳ) để soạn trả lời. Câu hỏi, góp ý lưu tối đa 30 ngày để kiểm tra, nâng cấp, không kèm địa chỉ IP.</li>
+      <li>Địa chỉ IP, mã trình duyệt xử lý qua Cloudflare (Hoa Kỳ) để chống tấn công, lạm dụng, đếm lượt; tự xoá sau 24 giờ.</li>
+    </ul>
+    <p class="dlcn-p">Không quảng cáo, không bán dữ liệu.</p>
+    <p class="dlcn-p">Bên chịu trách nhiệm dữ liệu: nhóm vận hành thử nghiệm. Quyền được biết, rút lại đồng ý, xem, sửa, xoá: liên hệ <span id="dlcn-lh">(đang cập nhật)</span>.</p>
+    <p class="dlcn-p dlcn-cc">Căn cứ: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP; Luật An ninh dữ liệu 39/2026/QH16 (hiệu lực từ 01/7/2027) và các quy định liên quan về dữ liệu cá nhân, tổ chức.</p>
+    <p class="demo dlcn-mh">Minh hoạ: chưa gửi dữ liệu.</p>
+    <div class="dlcn-chan">
+      <p class="dlcn-dy" id="dlcn-dy">Bấm “Tôi đã hiểu” là đồng ý xử lý như trên. Không đồng ý: bấm “Đóng”, vẫn xem tin, văn bản, câu hỏi thường gặp.</p>
+      <div class="btn-row dlcn-nut"><button type="button" class="btn" id="dlcn-hieu">Tôi đã hiểu</button><button type="button" class="btn" id="dlcn-dong">Đóng</button></div>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="dlg" id="anh" aria-labelledby="anh-t">
   <div class="dlg-in">

@@ -68,5 +68,6 @@ export function docTrangThai(raw) {
     dienThoai: chu(r.dien_thoai_doi),
     diaChi: chu(r.dia_chi_doi),
     khoCapNhatDen: chu(r.kho_cap_nhat_den),
+    lienHeDuLieu: chu(r.lien_he_du_lieu), // kênh nhận yêu cầu xem/sửa/xoá dữ liệu cá nhân; null = đang cập nhật
   };
 }

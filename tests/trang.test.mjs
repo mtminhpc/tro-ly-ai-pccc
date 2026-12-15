@@ -39,7 +39,10 @@ test('trang thử: chân trang ghi nguồn tin và giờ cập nhật', () => {
 });
 
 test('trang thử: không có hộp "Trước khi dùng", dải 114 đúng chữ', () => {
-  assert.ok(!html.includes('id="lan-dau"') && !html.includes('Tôi đã hiểu'), 'đã bỏ hộp lần đầu');
+  assert.ok(!html.includes('id="lan-dau"'), 'đã bỏ hộp lần đầu');
+  // "Tôi đã hiểu" chỉ còn trong hộp dữ liệu cá nhân (hiện khi dùng Trợ lý AI), không phải hộp mở trang
+  const hop = html.slice(html.indexOf('<dialog class="dlg dlcn"'), html.indexOf('</dialog>', html.indexOf('id="dlcn"')));
+  assert.equal(html.split('Tôi đã hiểu').length, hop.split('Tôi đã hiểu').length, '"Tôi đã hiểu" chỉ trong hộp dlcn');
   assert.match(html, /<a class="sos" href="tel:114">[\s\S]*?Khi có cháy, nổ, CNCH, hãy gọi ngay <b>114<\/b>/);
   assert.ok(html.includes('<meta name="robots" content="noindex">'), 'noindex');
 });

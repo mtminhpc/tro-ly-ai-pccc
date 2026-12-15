@@ -1,6 +1,7 @@
 // Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (chế độ minh hoạ), góp ý, lưu ảnh.
 import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai } from './loi.js';
 import { taoHud } from './hud.js';
+import { taoCongAI, ganHopDLCN, datLienHe } from './dong-y.js';
 
 const CHU_DE = [
   ['nha-tro', 'Nhà trọ'],
@@ -29,6 +30,8 @@ const NHAN_MH = 'Chế độ minh hoạ, AI chưa mở cho người dân';
 const ORG = 'PHÒNG CẢNH SÁT PCCC VÀ CNCH - ĐỘI CHỮA CHÁY VÀ CỨU NẠN, CỨU HỘ KHU VỰC 24';
 const DONG_DUOI = 'Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan';
 const DISC_NGAN = 'Nội dung do hệ thống trí tuệ nhân tạo tổng hợp từ văn bản quy phạm pháp luật, chỉ có giá trị tham khảo, không phải ý kiến trả lời hay hướng dẫn chính thức của cơ quan nhà nước. Đề nghị đối chiếu văn bản gốc.';
+// Dòng ngắn về dữ liệu cá nhân (bản nháp (a), Cách 1 Board chốt 15/12), dưới miễn trừ; chi tiết ở hộp #dlcn
+const DONG_DLCN = 'Dữ liệu thu thập, kể cả địa chỉ IP, chỉ dùng để trả lời, nâng cấp trang và chống tấn công, lạm dụng. Địa chỉ IP chỉ lưu tạm trong 24 giờ rồi tự xoá. Chi tiết hiện khi anh/chị dùng Trợ lý AI.';
 const BAO_KHONG_KHOP = 'Trợ lý AI đang thử nghiệm, mời xem câu hỏi thường gặp';
 const CAM_ON_GY = 'Cảm ơn. Chế độ minh hoạ: góp ý chưa được ghi nhận.';
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.8 3.8 7.2-8.3"/></svg>';
@@ -52,6 +55,7 @@ const el = {
   dsFaq: $('#ds-faq'), faqLoi: $('#faq-loi'), thuLai: $('#thu-lai'), faqTrong: $('#faq-trong'), hoiCauNay: $('#hoi-cau-nay'),
   chDoi: $('#ch-doi'), denFaq: $('#den-faq'),
   anh: $('#anh'), anhXem: $('#anh-xem'), anhTai: $('#anh-tai'), anhDong: $('#anh-dong'),
+  dlcn: $('#dlcn'),
 };
 
 let faq = [];
@@ -65,6 +69,12 @@ let tt = docTrangThai(null);
 let chuDe = '';
 let hud = null;
 let dangHoi = false;
+let choDongY = false;
+// Hộp dữ liệu cá nhân chỉ mở khi gửi câu hỏi (xem js/dong-y.js); trình duyệt chặn localStorage thì hỏi mỗi lần
+const congAI = taoCongAI({
+  luu: (() => { try { return window.localStorage; } catch { return null; } })(),
+  moHop: ganHopDLCN(el.dlcn),
+});
 let hen = [];
 let traLoi = null; // { kq, q, ma, gio }
 let anhUrl = '';
@@ -127,6 +137,7 @@ function apDungTrangThai() {
   el.tamNgung.hidden = !tt.tamDung;
   el.tnT.textContent = tt.thongBao || 'Tạm ngưng';
   if (tt.tamDung) el.moTa.hidden = true;
+  datLienHe(el.dlcn, tt.lienHeDuLieu);
 }
 function datPha(p) {
   for (const x of ['idle', 'search', 'answer']) el.khung.classList.toggle('is-' + x, x === p);
@@ -266,12 +277,19 @@ function maCau(stt) {
     gio: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`,
   };
 }
-function gui(e) {
+async function gui(e) {
   if (e) e.preventDefault();
-  if (tt.tamDung || dangHoi) return;
+  if (tt.tamDung || dangHoi || choDongY) return;
   const q = lamSach(el.ta.value).trim();
   if (!q) { baoLoi('Hãy gõ câu hỏi, hoặc chọn một hoàn cảnh bên dưới để xem câu hỏi thường gặp.'); el.ta.focus(); return; }
   if (coSoCaNhan(q)) { baoLoi('Câu hỏi có dãy số giống số CCCD hoặc số điện thoại. Hãy xoá dãy số đó rồi gửi; trợ lý không cần thông tin cá nhân.'); el.ta.focus(); return; }
+  // Lần đầu (hoặc hộp đổi phiên bản): hiện "Thông báo về dữ liệu cá nhân"; chưa bấm "Tôi đã hiểu" thì không gửi gì,
+  // câu hỏi vẫn nằm trong ô.
+  choDongY = true;
+  let dongY = false;
+  try { dongY = await congAI.truocKhiGui(); } finally { choDongY = false; }
+  if (!dongY) { el.ta.focus(); return; }
+  if (tt.tamDung || dangHoi) return;
   dangHoi = true;
   el.gui.disabled = true;
   el.gui.textContent = 'Đang trả lời…';
@@ -352,7 +370,7 @@ function theTraLoiHTML({ kq, q, ma, gio }) {
   h += `<h2 class="c-h" id="kq-h" tabindex="-1">Căn cứ</h2>${chipsHTML(kq.can_cu, 'kq')}`;
   h += `<h2 class="c-h">Nội dung</h2><p class="c-body">${esc(kq.tra_loi)}</p>`;
   if (kq.luu_y) h += `<div class="c-note"><h2 class="c-h">Lưu ý</h2><p>${esc(kq.luu_y)}</p></div>`;
-  h += `<div class="c-foot"><p class="demo">${NHAN_MH}</p><p class="c-disc">${DISC_NGAN}</p></div>`;
+  h += `<div class="c-foot"><p class="demo">${NHAN_MH}</p><p class="c-disc">${DISC_NGAN}</p><p class="c-disc c-dlcn">${DONG_DLCN}</p></div>`;
   h += '<div class="c-act">' +
     '<button type="button" data-act="anh">Lưu ảnh</button>' +
     '<button type="button" data-act="chep">Sao chép</button>' +

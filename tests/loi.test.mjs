@@ -61,6 +61,7 @@ test('docTrangThai dữ liệu hỏng thì mặc định', () => {
 });
 
 test('docTrangThai giữ giá trị đúng', () => {
-  const t = docTrangThai({ tam_dung: true, dien_thoai_doi: '028 0000', dia_chi_doi: 'A', gio_mo: 'T2–CN', thong_bao: 'b', kho_cap_nhat_den: '2026-12-15' });
-  assert.deepEqual(t, { tamDung: true, gioMo: 'T2–CN', thongBao: 'b', dienThoai: '028 0000', diaChi: 'A', khoCapNhatDen: '2026-12-15' });
+  const t = docTrangThai({ tam_dung: true, dien_thoai_doi: '028 0000', dia_chi_doi: 'A', gio_mo: 'T2–CN', thong_bao: 'b', kho_cap_nhat_den: '2026-12-15', lien_he_du_lieu: 'L' });
+  assert.deepEqual(t, { tamDung: true, gioMo: 'T2–CN', thongBao: 'b', dienThoai: '028 0000', diaChi: 'A', khoCapNhatDen: '2026-12-15', lienHeDuLieu: 'L' });
+  assert.equal(docTrangThai({ lien_he_du_lieu: '' }).lienHeDuLieu, null, 'rỗng = chưa có kênh');
 });
