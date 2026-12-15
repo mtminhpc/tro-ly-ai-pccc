@@ -44,6 +44,9 @@ CHUYEN_MUC = [
 SO_TIN = 30
 RONG_ANH, CAO_ANH = 480, 320
 ANH_TOI_DA = 60 * 1024
+DINH_DANG_ANH = ("JPEG", "PNG", "WEBP", "GIF")
+ANH_DIEM_TOI_DA = 40_000_000
+Image.MAX_IMAGE_PIXELS = ANH_DIEM_TOI_DA
 TIEU_DE_TOI_DA, DON_VI_TOI_DA, TOM_TAT_TOI_DA = 200, 120, 160
 NGUOI_DUNG = "tro-ly-ai-pccc-lay-tin (trang thu nghiem cong dong; 4 lan/ngay)"
 VN = timezone(timedelta(hours=7))
@@ -185,12 +188,17 @@ def chon_30_moi(ds, so=SO_TIN):
 # ---------- Ảnh ----------
 
 def xu_ly_anh(du_lieu):
-    """Ảnh gốc (bytes) -> WebP 480×320 (cắt khung 3:2 như ô hiển thị), ≤ 60KB."""
+    """Ảnh gốc (bytes) -> WebP 480×320 (cắt khung 3:2 như ô hiển thị), ≤ 60KB.
+
+    Chỉ nhận DINH_DANG_ANH (không EPS: Pillow gọi Ghostscript); quá ANH_DIEM_TOI_DA điểm ảnh là lỗi
+    (Pillow mặc định chỉ cảnh báo từ ~89 triệu, tới ~179 triệu mới dừng)."""
     try:
-        im = Image.open(io.BytesIO(du_lieu))
-        im.load()
-        im = ImageOps.exif_transpose(im).convert("RGB")
-        im = ImageOps.fit(im, (RONG_ANH, CAO_ANH), Image.Resampling.LANCZOS)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            im = Image.open(io.BytesIO(du_lieu), formats=DINH_DANG_ANH)
+            im.load()
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            im = ImageOps.fit(im, (RONG_ANH, CAO_ANH), Image.Resampling.LANCZOS)
     except Exception as e:  # ảnh hỏng, quá lớn (DecompressionBomb), định dạng lạ
         raise LoiAnh(str(e)) from e
     for chat_luong in (80, 70, 60, 50, 40, 30):

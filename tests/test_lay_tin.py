@@ -123,6 +123,24 @@ def test_xu_ly_anh_hong_thi_bao_loi():
         lay_tin.xu_ly_anh(b"khong phai anh")
 
 
+def test_xu_ly_anh_tu_choi_dinh_dang_ngoai_danh_sach():
+    # EPS (Pillow sẽ gọi Ghostscript nếu máy có), BMP, TIFF: không nhận
+    with pytest.raises(lay_tin.LoiAnh):
+        lay_tin.xu_ly_anh(b"%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 10 10\nshowpage\n")
+    for dang in ("BMP", "TIFF"):
+        b = io.BytesIO()
+        Image.new("RGB", (40, 30), "red").save(b, dang)
+        with pytest.raises(lay_tin.LoiAnh):
+            lay_tin.xu_ly_anh(b.getvalue())
+
+
+def test_xu_ly_anh_bom_tren_40_trieu_diem_anh_thi_bao_loi():
+    b = io.BytesIO()
+    Image.new("1", (7000, 6000)).save(b, "PNG")  # 42 triệu điểm ảnh, tệp nén rất nhỏ
+    with pytest.raises(lay_tin.LoiAnh):
+        lay_tin.xu_ly_anh(b.getvalue())
+
+
 # ---------- Bước 2-3: chạy cả luồng với hàm tải giả ----------
 
 def tai_trang_mau(url):
