@@ -157,9 +157,9 @@ test('kênh liên hệ dữ liệu: rỗng thì "(đang cập nhật)", có thì
 const hopHtml = html.slice(html.indexOf('<dialog class="dlg dlcn"'), html.indexOf('</dialog>', html.indexOf('id="dlcn"')));
 const chu = hopHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-test('hộp: dưới 180 chữ, đủ nội dung Board chốt (Cách 1, nhóm vận hành thử nghiệm), căn cứ kèm ngày hiệu lực', () => {
+test('hộp: dưới 190 chữ (bản 2 thêm câu dặn Board 15/12), đủ nội dung Board chốt (Cách 1, nhóm vận hành thử nghiệm), căn cứ kèm ngày hiệu lực', () => {
   const soChu = chu.split(' ').filter((w) => /[\p{L}\d]/u.test(w)).length;
-  assert.ok(soChu < 180, `hộp có ${soChu} chữ`);
+  assert.ok(soChu < 190, `hộp có ${soChu} chữ`);
   for (const s of [
     'Thông báo về dữ liệu cá nhân',
     'Anthropic (Hoa Kỳ)', 'Cloudflare (Hoa Kỳ)',
@@ -203,5 +203,12 @@ test('mã: ghi chú Giai đoạn 2 phải ghi đồng ý ở máy chủ (NĐ 356
   assert.match(s, /Giai đoạn 2/);
   assert.match(s, /Nghị định 356|NĐ 356/);
   assert.match(s, /Điều 6/);
-  assert.equal(PHIEN_BAN_DLCN, 'DLCN-v1');
+  assert.equal(PHIEN_BAN_DLCN, 'DLCN-v2');
+});
+
+test('hộp DLCN bản 2: dặn tuyệt đối không nhập thông tin cá nhân, liên hệ email Board', () => {
+  const h = doc('../thu/index.html');
+  assert.match(h, /Tuyệt đối không nhập thông tin cá nhân, bảo mật vào câu hỏi\./);
+  const t = JSON.parse(doc('../trang-thai.json'));
+  assert.equal(t.lien_he_du_lieu, 'mtminhpc@gmail.com');
 });

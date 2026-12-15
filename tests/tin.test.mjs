@@ -139,3 +139,28 @@ test('tin.json trong kho: đọc được đủ tin, liên kết đúng nguồn,
     assert.ok(t.tom_tat.length <= 160);
   }
 });
+
+test('veDanhSach: mỗi tin ghi "Nguồn: <liên kết bài>, <đơn vị>", không có đơn vị thì ghi tên trang nguồn', () => {
+  taoDomGia();
+  const ul = document.createElement('ul'), nut = document.createElement('button');
+  const NGUON = 'Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM';
+  veDanhSach(ul, nut, [
+    tin({ ma: 'n00000000001', lien_ket: GOC + 'w/mot', don_vi: 'Đội Chữa cháy và CNCH Khu vực 23' }),
+    tin({ ma: 'n00000000002', lien_ket: GOC + 'w/hai', don_vi: '' }),
+  ], NGUON);
+  const [a, b] = ul.children.map((li) => li.querySelector('.tt-nguon'));
+  for (const [p, lk, dv] of [[a, GOC + 'w/mot', 'Đội Chữa cháy và CNCH Khu vực 23'], [b, GOC + 'w/hai', NGUON]]) {
+    assert.ok(p, 'có dòng nguồn');
+    assert.equal(p.children[0].textContent, 'Nguồn: ');
+    const l = p.querySelector('a');
+    assert.equal(l.href, lk);
+    assert.equal(l.textContent, lk);
+    assert.equal(l.rel, 'noopener noreferrer');
+    assert.equal(p.children[2].textContent, `, ${dv}`);
+  }
+});
+
+test('index.html: bỏ dòng "Tin và ảnh lấy tự động…" ở đầu danh sách tin', () => {
+  const h = readFileSync(new URL('../thu/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(h, /lấy tự động từ trang/);
+});

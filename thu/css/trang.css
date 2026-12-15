@@ -499,3 +499,7 @@ button:disabled{cursor:not-allowed}
   .tin-ray,.nk-k li.moi{animation:none!important}
 }
 
+.tt-nguon{margin:0;font-size:14px;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere}
+.tt-nguon a{color:inherit}
+.dlcn-canh{color:#B91C1C}
+@media (max-width:767px){.tt-nguon{grid-column:1/-1}}

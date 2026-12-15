@@ -15,7 +15,7 @@ const rutGon = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s
 /** Đọc và lọc tin.json; sai khuôn thì trả danh sách rỗng. */
 export function docTin(d) {
   const trang = chuoi(d?.nguon?.trang);
-  const kq = { capNhat: chuoi(d?.cap_nhat), tin: [] };
+  const kq = { capNhat: chuoi(d?.cap_nhat), tenNguon: rutGon(chuoi(d?.nguon?.ten), 120), tin: [] };
   if (!/^https:\/\/[^/\s]+\/$/.test(trang) || !Array.isArray(d?.tin)) return kq;
   for (const t of d.tin.slice(0, 30)) {
     const tieuDe = chuoi(t?.tieu_de);
@@ -76,7 +76,7 @@ function oTrong() {
 }
 
 let soTieuDe = 0;
-function theTin(t) {
+function theTin(t, tenNguon) {
   const li = tao('li', 'tt');
   const bai = tao('article', 'tt-in');
   if (t.anh) {
@@ -112,18 +112,28 @@ function theTin(t) {
   a.setAttribute('aria-describedby', h.id); // 30 nút cùng tên: trình đọc màn hình đọc kèm tiêu đề tin
   a.appendChild(tao('span', 'sr', ' (mở tab mới)'));
   noi.appendChild(a);
+  // Nguồn từng tin: liên kết bài gốc + đơn vị đăng (không có thì tên trang nguồn trong tin.json)
+  const ng = tao('p', 'tt-nguon');
+  ng.appendChild(tao('span', '', 'Nguồn: '));
+  const l = tao('a', '', t.lien_ket);
+  l.href = t.lien_ket;
+  l.target = '_blank';
+  l.rel = 'noopener noreferrer';
+  ng.appendChild(l);
+  ng.appendChild(tao('span', '', `, ${t.don_vi || tenNguon}`));
+  noi.appendChild(ng);
   bai.appendChild(noi);
   li.appendChild(bai);
   return li;
 }
 
 /** Vẽ danh sách vào ul; nút "Xem thêm" hiện tiếp MOI_LAN tin. */
-export function veDanhSach(ul, nutThem, ds) {
+export function veDanhSach(ul, nutThem, ds, tenNguon = '') {
   const xep = sapXepTin(ds);
   let da = 0;
   const them = () => {
     const tiep = xep.slice(da, da + MOI_LAN);
-    tiep.forEach((t) => ul.appendChild(theTin(t)));
+    tiep.forEach((t) => ul.appendChild(theTin(t, tenNguon)));
     da += tiep.length;
     nutThem.hidden = da >= xep.length;
     if (!nutThem.hidden) nutThem.textContent = `Xem thêm tin (còn ${xep.length - da})`;

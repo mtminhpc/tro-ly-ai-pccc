@@ -172,7 +172,7 @@ function moTin() {
   taiTin().then((d) => {
     if (!d.tin.length) { tt.textContent = 'Chưa có tin. Mời xem lại sau.'; return; }
     tt.hidden = true;
-    veDanhSach(ul, them, d.tin);
+    veDanhSach(ul, them, d.tin, d.tenNguon);
     daVeTin = true;
   }, () => { tt.textContent = 'Chưa tải được tin. Kiểm tra mạng rồi mở lại mục này.'; });
 }
