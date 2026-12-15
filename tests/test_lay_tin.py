@@ -251,6 +251,40 @@ def test_mat_mang_toan_bo_thi_giu_tep_cu(tmp_path):
     assert f.read_text(encoding="utf-8") == '{"cu": true}'
 
 
+def test_chuyen_muc_hong_hoac_0_tin_thi_in_canh_bao_github(tmp_path, capsys):
+    kho = lam_kho(tmp_path)
+
+    def tai(url):
+        if url.endswith("huong-dan-cong-dong"):
+            return "<html><body>đổi khuôn</body></html>"  # 0 tin
+        return tai_trang_mau(url)  # chuyên-ngành, tin-tuc: lỗi tải
+
+    assert lay_tin.chay(kho, tai, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    ra = capsys.readouterr().out
+    assert "::warning::huong-dan-cong-dong" in ra
+    assert "::warning::luc-luong-pccc-va-cnch-chuyen-nganh" in ra
+    assert "::warning::tin-tuc" in ra
+    assert "::warning::luc-luong-canh-sat-pccc-va-cnch" not in ra
+
+
+def test_kv24_do_them_tieu_de_tom_tat_khi_don_vi_rong():
+    f = lay_tin.la_kv24
+    assert f("Đội Chữa cháy và CNCH Khu vực 24", "", "") is True
+    assert f("", "Đội KV24 diễn tập tại chung cư", "") is True
+    assert f("", "Tin", "Cán bộ Khu vực 24 tuyên truyền") is True
+    assert f("", "Khu vực 245 diễn tập", "") is False
+    assert f("", "Tin chung", "Khu vực 2 và 4") is False
+    # đơn vị có ghi (khác KV24) thì không dò tiêu đề
+    assert f("Đội Chữa cháy và CNCH Khu vực 23", "Phối hợp với Khu vực 24", "") is False
+    html_ = """<div class="card"><h3 class="title-clamp"><a href="/w/kv24-dien-tap">Đội KV24 diễn tập</a></h3>
+    <small>14/12/2026 10:03</small><div class="desc-clamp">Tóm tắt</div></div>"""
+    (t,) = lay_tin.phan_tich(html_)
+    assert t["don_vi"] == "" and t["khu_vuc_24"] is True
+    d = {"cap_nhat": "2026-12-15T14:00:00+07:00", "nguon": {"ten": "x", "trang": GOC},
+         "tin": [{k: (t[k] if k != "anh" else "") for k in lay_tin.TRUONG}]}
+    assert lay_tin.kiem_khuon(d) == []
+
+
 def test_kiem_khuon_bat_loi():
     tot = {
         "cap_nhat": "2026-12-15T14:00:00+07:00",

@@ -59,6 +59,7 @@ _GIO_TRUOC = re.compile(r"(\d{1,2}):(\d{2})\s+(\d{1,2})/(\d{1,2})/(\d{4})")
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+07:00$")
 _MA = re.compile(r"^[0-9a-f]{12}$")
 _KV24 = re.compile(r"Khu vực 24(?!\d)")
+_KV24_CHU = re.compile(r"Khu vực 24(?!\d)|(?<![0-9A-Za-z])KV24(?!\d)")
 
 
 class LoiAnh(Exception):
@@ -67,6 +68,11 @@ class LoiAnh(Exception):
 
 def log(*a):
     print(*a, file=sys.stderr, flush=True)
+
+
+def canh_bao(chu):
+    """Dòng ::warning:: để GitHub Actions gắn cảnh báo vàng (lượt chạy vẫn xanh)."""
+    print(f"::warning::{chu}", flush=True)
 
 
 # ---------- Làm sạch, lọc ----------
@@ -128,6 +134,13 @@ def doc_ngay(s):
         return None
 
 
+def la_kv24(don_vi, tieu_de, tom_tat):
+    """Tin của Khu vực 24: theo ô đơn vị; ô đơn vị rỗng thì dò "Khu vực 24"/"KV24" trong tiêu đề, tóm tắt."""
+    if don_vi:
+        return bool(_KV24.search(don_vi))
+    return bool(_KV24_CHU.search(f"{tieu_de} {tom_tat}"))
+
+
 def ma_tin(lien_ket):
     return hashlib.sha1(lien_ket.encode("utf-8")).hexdigest()[:12]
 
@@ -161,16 +174,17 @@ def phan_tich(html_trang):
             if u and u.startswith(GOC + "image/"):
                 anh_goc = u
         mo_ta = the.select_one(".desc-clamp")
+        tom_tat = lam_sach(mo_ta.get_text(" ") if mo_ta else "", TOM_TAT_TOI_DA)
         da_co.add(lien_ket)
         ds.append({
             "ma": ma_tin(lien_ket),
             "tieu_de": tieu_de,
             "ngay": ngay.isoformat(),
             "don_vi": don_vi,
-            "tom_tat": lam_sach(mo_ta.get_text(" ") if mo_ta else "", TOM_TAT_TOI_DA),
+            "tom_tat": tom_tat,
             "lien_ket": lien_ket,
             "anh_goc": anh_goc,
-            "khu_vuc_24": bool(_KV24.search(don_vi)),
+            "khu_vuc_24": la_kv24(don_vi, tieu_de, tom_tat),
         })
     return ds
 
@@ -246,7 +260,7 @@ def kiem_khuon(d):
             loi.append(f"tin[{i}]: lien_ket")
         if t["anh"] not in ("", f"anh/tin/{t['ma']}.webp"):
             loi.append(f"tin[{i}]: anh")
-        if t["khu_vuc_24"] != bool(_KV24.search(t["don_vi"])):
+        if t["khu_vuc_24"] != la_kv24(t["don_vi"], t["tieu_de"], t["tom_tat"]):
             loi.append(f"tin[{i}]: khu_vuc_24")
     return loi
 
@@ -274,9 +288,12 @@ def chay(kho, tai_trang, tai_anh, bay_gio=None, nghi=2.0):
         try:
             moi = phan_tich(tai_trang(GOC + cm))
             log(f"{cm}: {len(moi)} tin")
+            if not moi:
+                canh_bao(f"{cm}: ra 0 tin (trang PC07 đổi khuôn?)")
             ds += moi
         except Exception as e:
             log(f"{cm}: lỗi tải/đọc: {e}")
+            canh_bao(f"{cm}: lỗi tải/đọc")
     chon = chon_30_moi(ds)
     if not chon:
         log("LỖI: ra 0 tin (trang PC07 đổi khuôn hoặc mất mạng) — giữ nguyên tin.json cũ")
