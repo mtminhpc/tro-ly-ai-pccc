@@ -87,3 +87,16 @@ test('mã JS: không chứa đường dẫn trang PC07, phần tin không dùng 
   const t = readFileSync(new URL('tin.js', thu), 'utf8');
   assert.ok(t.includes("'noopener noreferrer'") && t.includes("'_blank'"), 'nút đọc trên trang gốc');
 });
+
+test('tin.json trong kho: đọc được đủ tin, liên kết đúng nguồn, ảnh trong kho', () => {
+  const raw = JSON.parse(readFileSync(new URL('../thu/du-lieu/tin.json', import.meta.url), 'utf8'));
+  assert.equal(raw.nguon.trang, GOC);
+  const d = docTin(raw);
+  assert.ok(d.tin.length >= 1 && d.tin.length <= 30);
+  assert.equal(d.tin.length, raw.tin.length, 'không tin nào bị lọc bỏ');
+  for (const t of d.tin) {
+    assert.ok(t.lien_ket.startsWith(GOC + 'w/'));
+    assert.ok(t.anh === '' || /^anh\/tin\/[0-9a-f]{12}\.webp$/.test(t.anh));
+    assert.ok(t.tom_tat.length <= 160);
+  }
+});

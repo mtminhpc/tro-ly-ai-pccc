@@ -256,3 +256,16 @@ def test_kiem_khuon_bat_loi():
     xau = json.loads(json.dumps(tot))
     xau["tin"] = xau["tin"] * 31
     assert lay_tin.kiem_khuon(xau)
+
+
+def test_tin_json_trong_kho_dung_khuon():
+    """Tệp thật trong kho (lần chạy đầu trên máy, sau đó do workflow ghi)."""
+    d = json.loads((KHO / "thu" / "du-lieu" / "tin.json").read_text(encoding="utf-8"))
+    assert lay_tin.kiem_khuon(d) == []
+    anh = {t["anh"].split("/")[-1] for t in d["tin"] if t["anh"]}
+    for ten in anh:
+        f = KHO / "thu" / "anh" / "tin" / ten
+        assert f.exists() and f.stat().st_size <= 60 * 1024
+        assert Image.open(f).size == (480, 320)
+    thua = {f.name for f in (KHO / "thu" / "anh" / "tin").glob("*")} - anh
+    assert not thua, f"ảnh thừa: {thua}"
