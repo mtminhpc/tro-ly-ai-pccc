@@ -7,6 +7,7 @@ const ANH = /^anh\/tin\/([0-9a-f]{12})\.webp$/;
 const ISO = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/;
 const TOM_TAT = 160;
 const MOI_LAN = 8; // số tin hiện mỗi lần (vừa 4 cột máy tính, 2 cột máy tính bảng), bấm "Xem thêm" hiện tiếp
+const TIN_MOI_NGAY = 7; // chữ chạy chỉ ghi "Tin mới" cho tin đăng trong 7 ngày
 
 const chuoi = (x) => (typeof x === 'string' ? x.replace(/\s+/g, ' ').trim() : '');
 const rutGon = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
@@ -43,9 +44,11 @@ export function sapXepTin(ds) {
   return [...ds].sort((a, b) => (b.khu_vuc_24 - a.khu_vuc_24) || moiTruoc(a, b));
 }
 
-/** n tiêu đề tin mới nhất cho chữ chạy. */
-export function dongChuChay(ds, n) {
-  return [...ds].sort(moiTruoc).slice(0, Math.max(0, n | 0)).map((t) => ({ chu: `Tin mới: ${t.tieu_de}`, nguon: 'PC07' }));
+/** n tiêu đề tin mới nhất cho chữ chạy; chỉ tin đăng trong TIN_MOI_NGAY ngày (tin cũ hơn không gọi là "Tin mới"). */
+export function dongChuChay(ds, n, bayGio = new Date()) {
+  const moc = bayGio.getTime() - TIN_MOI_NGAY * 86400000;
+  return [...ds].filter((t) => Date.parse(t.ngay) >= moc).sort(moiTruoc).slice(0, Math.max(0, n | 0))
+    .map((t) => ({ chu: `Tin mới: ${t.tieu_de}`, nguon: 'PC07' }));
 }
 
 export function ngayGio(s) {
@@ -66,11 +69,20 @@ function tao(the, lop, chu) {
   return e;
 }
 
+function oTrong() {
+  const o = tao('div', 'tt-anh trong');
+  o.setAttribute('aria-hidden', 'true');
+  return o;
+}
+
+let soTieuDe = 0;
 function theTin(t) {
   const li = tao('li', 'tt');
   const bai = tao('article', 'tt-in');
   if (t.anh) {
     const img = tao('img', 'tt-anh');
+    // ảnh lỗi tải (vd. tin.json cũ còn trong bộ đệm trỏ tới ảnh đã xoá): thay bằng ô trống, không hiện ảnh vỡ
+    img.onerror = () => { img.onerror = null; img.replaceWith(oTrong()); };
     img.src = t.anh;
     img.alt = '';
     img.width = 480;
@@ -79,13 +91,13 @@ function theTin(t) {
     img.decoding = 'async';
     bai.appendChild(img);
   } else {
-    const o = tao('div', 'tt-anh trong');
-    o.setAttribute('aria-hidden', 'true');
-    bai.appendChild(o);
+    bai.appendChild(oTrong());
   }
   const noi = tao('div', 'tt-noi');
   if (t.khu_vuc_24) noi.appendChild(tao('p', 'tt-nhan', 'Khu vực 24'));
-  noi.appendChild(tao('h3', 'tt-t', t.tieu_de));
+  const h = tao('h3', 'tt-t', t.tieu_de);
+  h.id = `tt-t-${++soTieuDe}`;
+  noi.appendChild(h);
   const meta = tao('p', 'tt-meta');
   const gio = tao('time', '', ngayGio(t.ngay));
   gio.dateTime = t.ngay;
@@ -97,6 +109,7 @@ function theTin(t) {
   a.href = t.lien_ket;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
+  a.setAttribute('aria-describedby', h.id); // 30 nút cùng tên: trình đọc màn hình đọc kèm tiêu đề tin
   a.appendChild(tao('span', 'sr', ' (mở tab mới)'));
   noi.appendChild(a);
   bai.appendChild(noi);

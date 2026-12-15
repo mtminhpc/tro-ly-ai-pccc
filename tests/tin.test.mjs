@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { docTin, sapXepTin, dongChuChay, ngayGio, gioCapNhat } from '../thu/js/tin.js';
+import { docTin, sapXepTin, dongChuChay, ngayGio, gioCapNhat, veDanhSach } from '../thu/js/tin.js';
+import { taoDomGia } from './gia-dom.mjs';
 
 const GOC = 'https://pccc-congan.hochiminhcity.gov.vn/';
 const tin = (o) => ({
@@ -62,10 +63,48 @@ test('sapXepTin: Khu vực 24 trước, rồi mới nhất trước', () => {
 });
 
 test('dongChuChay: tiêu đề tin mới nhất (không theo Khu vực 24)', () => {
-  const ds = [tin({ ma: 'e1', tieu_de: 'Cũ', ngay: '2026-12-01T10:00:00+07:00', khu_vuc_24: true }), tin({ ma: 'e2', tieu_de: 'Mới', ngay: '2026-12-14T10:00:00+07:00' })];
-  assert.deepEqual(dongChuChay(ds, 1), [{ chu: 'Tin mới: Mới', nguon: 'PC07' }]);
-  assert.deepEqual(dongChuChay(ds, 0), []);
-  assert.equal(dongChuChay(ds, 5).length, 2);
+  const nay = new Date('2026-12-15T12:00:00+07:00');
+  const ds = [tin({ ma: 'e1', tieu_de: 'Cũ', ngay: '2026-12-09T10:00:00+07:00', khu_vuc_24: true }), tin({ ma: 'e2', tieu_de: 'Mới', ngay: '2026-12-14T10:00:00+07:00' })];
+  assert.deepEqual(dongChuChay(ds, 1, nay), [{ chu: 'Tin mới: Mới', nguon: 'PC07' }]);
+  assert.deepEqual(dongChuChay(ds, 0, nay), []);
+  assert.equal(dongChuChay(ds, 5, nay).length, 2);
+});
+
+test('dongChuChay: chỉ đưa tin đăng trong 7 ngày vào chữ chạy "Tin mới"', () => {
+  const nay = new Date('2026-12-15T12:00:00+07:00');
+  const ds = [
+    tin({ ma: 'g1', tieu_de: 'Tám ngày', ngay: '2026-12-07T11:00:00+07:00' }),
+    tin({ ma: 'g2', tieu_de: 'Bảy ngày', ngay: '2026-12-08T12:00:00+07:00' }),
+  ];
+  assert.deepEqual(dongChuChay(ds, 3, nay).map((x) => x.chu), ['Tin mới: Bảy ngày']);
+  assert.deepEqual(dongChuChay([ds[0]], 3, nay), []);
+});
+
+test('veDanhSach: nút "Đọc trên trang gốc" gắn aria-describedby tới tiêu đề tin', () => {
+  taoDomGia();
+  const ul = document.createElement('ul'), nut = document.createElement('button');
+  veDanhSach(ul, nut, [tin({ ma: 'h00000000001', tieu_de: 'Một' }), tin({ ma: 'h00000000002', tieu_de: 'Hai' })]);
+  const ids = new Set();
+  for (const li of ul.children) {
+    const h = li.querySelector('h3'), a = li.querySelector('a');
+    assert.ok(h.id, 'tiêu đề có id');
+    assert.equal(a.getAttribute('aria-describedby'), h.id);
+    ids.add(h.id);
+  }
+  assert.equal(ids.size, 2, 'id không trùng');
+});
+
+test('veDanhSach: ảnh tin lỗi tải thì thay bằng ô trống (không hiện ảnh vỡ)', () => {
+  taoDomGia();
+  const ul = document.createElement('ul'), nut = document.createElement('button');
+  veDanhSach(ul, nut, [tin({ ma: 'k00000000001', anh: 'anh/tin/k00000000001.webp' })]);
+  const img = ul.querySelector('img');
+  assert.ok(img && typeof img.onerror === 'function', 'có xử lý lỗi ảnh');
+  img.onerror();
+  assert.equal(ul.querySelector('img'), null);
+  const o = ul.querySelector('.tt-anh');
+  assert.ok(o.className.includes('trong'));
+  assert.equal(o.getAttribute('aria-hidden'), 'true');
 });
 
 test('ngayGio, gioCapNhat: đọc chuỗi ISO giờ Việt Nam, không đổi múi giờ', () => {
