@@ -31,6 +31,15 @@ test('trang thử: menu Tin tức mở danh sách tin, Văn bản pháp luật m
   assert.match(html, /<section class="ds-tin ds-vb" id="van-ban" hidden aria-labelledby="van-ban-t">/);
 });
 
+test('Board 15/12: bước tra cứu ghi "Lọc bỏ dữ liệu nhạy cảm" (không còn "Lọc số cá nhân") ở mọi chỗ hiển thị', () => {
+  const doc = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const hud = doc('../thu/js/hud.js');
+  assert.match(hud, /\['loc', 'Lọc bỏ dữ liệu nhạy cảm'\]/);
+  for (const f of ['../thu/index.html', '../thu/js/hud.js', '../thu/js/trang.js', '../thu/js/dau-trang.js']) {
+    assert.ok(!doc(f).includes('Lọc số cá nhân'), f);
+  }
+});
+
 test('Board 15/12: "Hướng dẫn an toàn" đổi thành "Hướng dẫn cộng đồng", bỏ "(sắp có)", mở danh sách từ huong-dan.json', () => {
   const nut = (ten) => html.match(new RegExp(`<button[^>]*data-muc="${ten}"[^>]*>[\\s\\S]*?</button>`))?.[0] || '';
   assert.ok(!html.includes('Hướng dẫn an toàn'), 'bỏ tên cũ');

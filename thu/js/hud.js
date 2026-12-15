@@ -313,7 +313,7 @@ export function taoHud(canvas, dsVanBan) {
   const BUOC_NK = [
     ['nhan', 'Nhận câu hỏi'],
     ['bodau', 'Bỏ dấu, chuẩn hoá chữ'],
-    ['loc', 'Lọc số cá nhân'],
+    ['loc', 'Lọc bỏ dữ liệu nhạy cảm'],
     ['tim', 'Tìm trong văn bản'],
     ['khop', 'Khớp đoạn'],
     ['soan', 'Soạn trả lời'],
