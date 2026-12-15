@@ -15,6 +15,17 @@ class PhanTu {
     this.open = false;
     this.dataset = {};
   }
+  // classList tối thiểu (contains, add, remove, toggle) dựa trên className
+  get classList() {
+    const ds = () => this.className.split(/\s+/).filter(Boolean);
+    const ghi = (a) => { this.className = a.join(' '); };
+    return {
+      contains: (c) => ds().includes(c),
+      add: (c) => { if (!ds().includes(c)) ghi([...ds(), c]); },
+      remove: (c) => ghi(ds().filter((x) => x !== c)),
+      toggle: (c, bat) => { const co = bat === undefined ? !ds().includes(c) : !!bat; if (co) { if (!ds().includes(c)) ghi([...ds(), c]); } else ghi(ds().filter((x) => x !== c)); return co; },
+    };
+  }
   appendChild(c) { if (c.parentNode) c.remove(); c.parentNode = this; this.children.push(c); return c; }
   insertBefore(c, truoc) {
     if (!truoc) return this.appendChild(c);

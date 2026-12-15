@@ -43,7 +43,7 @@ test('Board 15/12: bước tra cứu ghi "Lọc bỏ dữ liệu nhạy cảm" (
 test('Board 15/12: "Hướng dẫn an toàn" đổi thành "Hướng dẫn cộng đồng", bỏ "(sắp có)", mở danh sách từ huong-dan.json', () => {
   const nut = (ten) => html.match(new RegExp(`<button[^>]*data-muc="${ten}"[^>]*>[\\s\\S]*?</button>`))?.[0] || '';
   assert.ok(!html.includes('Hướng dẫn an toàn'), 'bỏ tên cũ');
-  assert.match(nut('Hướng dẫn cộng đồng'), /aria-controls="huong-dan"[^>]*>Hướng dẫn cộng đồng<\/button>/);
+  assert.match(nut('Hướng dẫn cộng đồng'), /aria-controls="huong-dan"[^>]*><span>Hướng dẫn<\/span> <span>cộng đồng<\/span><\/button>/);
   assert.ok(!html.includes('(sắp có)'), 'không còn mục "(sắp có)"');
   const muc = html.slice(html.indexOf('id="huong-dan"'), html.indexOf('</section>', html.indexOf('id="huong-dan"')));
   assert.match(html, /<section class="ds-tin" id="huong-dan" hidden aria-labelledby="huong-dan-t">/);
@@ -61,8 +61,9 @@ test('Board 15/12: Tin tức và Văn bản ghi "Dữ liệu cập nhật gần 
   assert.match(muc('van-ban'), /<p class="ds-tin-gio" id="vb-gio">Dữ liệu cập nhật gần nhất lúc: …<\/p>/);
 });
 
-test('Board 15/12: đầu trang chỉ ghi "(trang trong giai đoạn hoạt động thử nghiệm)" chữ nghiêng, nhỏ', () => {
-  assert.ok(html.includes('<span class="dau-thu">(trang trong giai đoạn hoạt động thử nghiệm)</span>'));
+test('Board 15/12: đầu trang chỉ ghi "(Trang trong giai đoạn hoạt động thử nghiệm)" (viết hoa T) chữ nghiêng, nhỏ', () => {
+  assert.ok(html.includes('<span class="dau-thu">(Trang trong giai đoạn hoạt động thử nghiệm)</span>'));
+  assert.ok(!html.includes('(trang trong giai đoạn'), 'đã viết hoa T');
   assert.ok(!html.includes('Trang thử nghiệm tra cứu quy định PCCC'), 'bỏ câu cũ');
   assert.ok(!html.includes('không phải cổng thông tin chính thức'), 'không lặp câu to (chân trang đã có miễn trừ)');
   const css = readFileSync(new URL('../thu/css/trang.css', import.meta.url), 'utf8');
@@ -138,4 +139,86 @@ test('Tin tức và Hướng dẫn: mỗi mục có khung đọc bài (ẩn), da
     assert.match(s, new RegExp(`<div class="ds-khoi" id="${tien}-khoi">`));
     assert.match(s, new RegExp(`<article class="bai" id="${tien}-bai" hidden aria-live="polite"></article>`));
   }
+});
+
+/* ---------- Board 15/12: mẫu điện thoại gọn v2 (duyệt "Được, sửa trang thật") ---------- */
+const docF = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+const cssAll = docF('../thu/css/trang.css');
+const cssDt = cssAll.slice(cssAll.indexOf('@media (max-width:760px){'), cssAll.indexOf('@media (prefers-reduced-motion'));
+
+test('mẫu gọn v2: không còn chữ "minh hoạ" ở chỗ hiển thị (trang, khung trình diễn, chữ chạy, thẻ trả lời)', () => {
+  for (const f of ['../thu/index.html', '../thu/js/hud.js', '../thu/js/trang.js', '../thu/js/bo-tri.js', '../thu/du-lieu/chu-chay.json', '../thu/du-lieu/minh-hoa.json', '../thu/du-lieu/faq.json']) {
+    assert.doesNotMatch(docF(f), /minh ho[aạ]/i, f);
+  }
+  const js = docF('../thu/js/trang.js');
+  assert.ok(js.includes('Câu mẫu gần nhất') && !js.includes('Câu minh'), '"Câu mẫu gần nhất"');
+  assert.ok(!html.includes('id="nhan-mh"'), 'bỏ khối vàng cũ');
+});
+
+test('mẫu gọn v2: nói thật AI chưa mở bằng dòng trạng thái + nhãn nhỏ "dữ liệu mẫu" trong khung', () => {
+  const st = html.slice(html.indexOf('<p class="status">'), html.indexOf('</p>', html.indexOf('<p class="status">')));
+  assert.match(st, /<span class="st-b" id="st-nhan">[^<]*<\/span>\s*<span class="st-mau" id="st-mau">AI chưa mở, đang dùng dữ liệu mẫu<\/span>/);
+  assert.match(html, /<textarea id="cau-hoi"[^>]*aria-describedby="st-mau goi-y rieng-tu dem"/, 'máy đọc màn hình đọc được dòng trạng thái');
+  assert.match(html, /<p class="nk-h"><span>Nhật ký tra cứu<\/span><span class="mau-nhan">dữ liệu mẫu<\/span><\/p>/);
+  assert.match(docF('../thu/js/trang.js'), /const NHAN_MH = 'AI chưa mở, đang dùng dữ liệu mẫu';/);
+});
+
+test('mẫu gọn v2: nhật ký không khẳng định đã kiểm trích dẫn khi chưa kiểm thật', () => {
+  const js = docF('../thu/js/trang.js');
+  assert.match(js, /const KIEM_MAU = 'dữ liệu mẫu, chưa kiểm';/);
+  assert.match(js, /nk\?\.buoc\('kiem', du \? KIEM_MAU : 'bỏ qua'/);
+  assert.ok(!js.includes('khớp nguyên văn`'), 'bỏ "n/n khớp nguyên văn"');
+});
+
+test('mẫu gọn v2: khung trình diễn chuyển động nhẹ khi nghỉ; chữ bước bên phải trên điện thoại không cắt 12 ký tự', () => {
+  const hud = docF('../thu/js/hud.js');
+  assert.match(hud, /const needsAnim = \(\) => true;/);
+  assert.match(hud, /labL = L\.slice\(0, nL\)\.map\(\(s\) => ngan\(s, mob \? 20 : 22\)\)/);
+  assert.match(hud, /labR = R\.slice\(0, nR\)\.map\(\(s\) => ngan\(s, mob \? 20 : 22\)\)/);
+  assert.match(hud, /'Chờ câu hỏi\. Kho có ' \+ vb\.length \+ ' văn bản \(dữ liệu mẫu\)\.'/);
+});
+
+test('cột trái hẹp: dòng "Đang tra / Đoạn tìm thấy" xuống dòng được, không cắt chữ', () => {
+  const luat = cssAll.match(/\n\.ro dd\{[^}]*\}/)?.[0] || '';
+  assert.ok(luat && !/nowrap|ellipsis/.test(luat), luat);
+});
+
+test('mẫu gọn v2 (điện thoại): Danh mục hiện thẳng 4 mục, mỗi mục 2 dòng; hàng riêng ngày + chữ chạy', () => {
+  const ds = html.slice(html.indexOf('<ul class="menu-ds"'), html.indexOf('</ul>', html.indexOf('<ul class="menu-ds"')));
+  for (const [a, b] of [['Trợ lý', 'tra cứu'], ['Tin tức', 'PCCC'], ['Văn bản', 'pháp luật'], ['Hướng dẫn', 'cộng đồng']]) {
+    assert.ok(ds.includes(`<span>${a}</span> <span>${b}</span>`), a);
+  }
+  assert.match(cssDt, /\n  \.menu-mo\{display:none\}/);
+  assert.match(cssDt, /\n  \.menu-ds\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}/);
+  assert.match(cssDt, /\n  \.dau\{display:grid;grid-template-columns:minmax\(0,1fr\);grid-template-areas:"band" "menu" "tin" "sap" "dstin"\}/);
+  assert.match(cssAll, /\n\.menu-ds a > span \+ span,\.menu-ds button > span \+ span\{margin-left:\.3em\}/, 'máy tính: tên mục vẫn 1 dòng có cách');
+  const dau = docF('../thu/js/dau-trang.js');
+  assert.match(dau, /const dungYen = \(\) => RM\.matches;/, 'điện thoại cũng chạy ngang; chỉ đứng yên khi giảm chuyển động');
+});
+
+test('mẫu gọn v2 (điện thoại): tiêu đề 15,5px; ô hỏi gọn, gợi ý vào chữ mờ; nút gửi 40px cạnh dòng riêng tư; bộ đếm chỉ hiện khi gõ', () => {
+  assert.match(cssDt, /\n  \.qa-t\{font-size:15\.5px;/);
+  assert.match(cssDt, /\n  \.qa-s,\.qa-note,\.status \.st-h\{display:none\}/);
+  assert.match(cssDt, /\n  \.ask-tip\{display:none\}/);
+  const send = cssDt.match(/\n  \.send\{[^}]*\}/)?.[0] || '';
+  assert.match(send, /min-height:40px/);
+  assert.match(send, /grid-column:2;grid-row:2/);
+  assert.ok(!/width:100%/.test(send), 'không còn nút rộng hết hàng');
+  assert.match(cssDt, /\n  #rieng-tu\{grid-column:1;grid-row:2;/);
+  assert.match(cssDt, /\n  \.cnt\.trong\{visibility:hidden\}/);
+  const js = docF('../thu/js/trang.js');
+  assert.match(js, /el\.dem\.classList\.toggle\('trong', s\.length === 0\)/);
+  assert.match(js, /const GOI_Y_DT = 'Hỏi bằng lời thường, nói rõ loại nhà và quy mô\. Ví dụ: nhà trọ 3 tầng, 10 phòng…';/);
+  assert.match(html, /<button type="submit" class="send" id="gui"><svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span id="gui-chu">Gửi câu hỏi<\/span><\/button>/);
+});
+
+test('mẫu gọn v2 (điện thoại): lịch hoạt động xuống "Cần hỏi ngay?", "Công cụ tham khảo…" xuống chân trang', () => {
+  const help = html.slice(html.indexOf('<section class="help"'), html.indexOf('</section>', html.indexOf('<section class="help"')));
+  assert.match(help, /<li class="chi-dt" id="ch-lich"><span class="off-k">Trợ lý AI<\/span><span class="off-v" id="ch-lich-v">/);
+  const mt = html.slice(html.indexOf('<section class="mien-tru"'), html.indexOf('</section>', html.indexOf('<section class="mien-tru"')));
+  assert.ok(mt.includes('<p class="chi-dt">Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan.</p>'));
+  assert.match(cssAll, /\n\.chi-dt\{display:none\}/, 'máy tính: không lặp');
+  assert.match(cssDt, /\n  \.help li\.chi-dt\{display:grid\}/);
+  assert.match(cssDt, /\n  \.foot p\.chi-dt\{display:block\}/);
+  assert.match(docF('../thu/js/trang.js'), /el\.chLich\.textContent = dongLich\(tt\);/);
 });

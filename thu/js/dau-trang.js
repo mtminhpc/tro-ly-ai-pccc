@@ -1,7 +1,8 @@
 // Đầu trang kiểu cơ quan: ngày tháng, thanh mục, dòng chữ chạy.
 // Chữ chạy đọc du-lieu/chu-chay.json: {"cap_nhat":"YYYY-MM-DD","dong":[{"chu":"…","nguon":"…"}]}
 //   - dừng khi rê chuột, khi chạm, khi có tiêu điểm bàn phím (vùng chữ chạy tabindex=0) — WCAG 2.2.2
-//   - prefers-reduced-motion hoặc màn hẹp (điện thoại): đứng yên, hiện lần lượt từng dòng
+//   - prefers-reduced-motion: đứng yên, hiện lần lượt từng dòng. Điện thoại cũng chạy ngang (Board 15/12, mẫu gọn v2:
+//     hàng mỏng ngày + chữ chạy, mờ hai mép)
 //   - trường nguon giữ trong dữ liệu, không hiện ra
 //   - bước nhảy 30 khung hình/giây; trình duyệt tự dừng khi tab ẩn
 //   - tin_moi: nối thêm tiêu đề tin PC07 mới nhất (du-lieu/tin.json)
@@ -141,7 +142,7 @@ function chayChu(dong) {
     clearInterval(henDoi);
     if (li.length > 1) henDoi = setInterval(() => { if (dung || dangGiu() || document.hidden) return; thu = (thu + 1) % li.length; hien(); }, DOI_DONG);
   }
-  const dungYen = () => RM.matches || HEP.matches;
+  const dungYen = () => RM.matches;
   const dangGiu = () => vung.matches(':focus-within') || (HOVER.matches && vung.matches(':hover'));
   const apDung = () => { clearInterval(henDoi); if (dungYen()) batTinh(); else batChay(); };
 

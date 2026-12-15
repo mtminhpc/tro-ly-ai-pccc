@@ -75,7 +75,7 @@ export function taoHud(canvas, dsVanBan) {
   }
   const T = {
     idx: tag('chỉ mục', `${vb.length} văn bản`, { minor: true }),
-    guard: tag('bộ lọc lạc đề', 'chế độ minh hoạ'),
+    guard: tag('bộ lọc lạc đề', 'đang chờ'),
     hub: tag('hợp nhất', 'đang đối chiếu', { minor: true }),
   };
   const docTags = docs.map((d, i) => ({ i, t: tag(ngan(d.nhan, 28), 'căn cứ', { ma: d.ma }) }));
@@ -93,8 +93,8 @@ export function taoHud(canvas, dsVanBan) {
     const few = h < 170;
     nL = Math.min(L.length, mob ? (few ? 6 : 8) : 14);
     nR = Math.min(R.length, mob ? (few ? 6 : 8) : 10);
-    labL = L.slice(0, nL).map((s) => ngan(s, mob ? 12 : 22));
-    labR = R.slice(0, nR).map((s) => ngan(s, mob ? 12 : 22));
+    labL = L.slice(0, nL).map((s) => ngan(s, mob ? 20 : 22)); // khung hẹp: đủ chữ "câu hỏi thường gặp", "bộ lọc lạc đề"
+    labR = R.slice(0, nR).map((s) => ngan(s, mob ? 20 : 22)); // điện thoại: đủ chữ bước (12 ký tự thì bị cắt)
     ctx.font = fs + 'px ' + MONO;
     let wl = 0, wr = 0;
     labL.forEach((s) => { wl = Math.max(wl, ctx.measureText(s).width); });
@@ -201,7 +201,7 @@ export function taoHud(canvas, dsVanBan) {
     T.idx.on = st === 'idle' || (st === 'search' && P.st < 1.4); T.idx.ax = cx; T.idx.ay = cy - 4; T.idx.ox = -40; T.idx.oy = -118;
     T.hub.on = st === 'search' && P.st > 0.8; T.hub.ax = cx; T.hub.ay = cy; T.hub.ox = 28; T.hub.oy = 40;
     T.guard.on = nL > GUARD; T.guard.ax = x0 - 5; T.guard.ay = yL[Math.min(GUARD, nL - 1)] || cy; T.guard.ox = 22; T.guard.oy = 12;
-    T.guard.set('bộ lọc lạc đề', st === 'search' ? 'đang kiểm' : 'chế độ minh hoạ');
+    T.guard.set('bộ lọc lạc đề', st === 'search' ? 'đang kiểm' : 'đang chờ');
     for (const { i, t } of docTags) {
       t.on = i < nL && st === 'answer' && hotDocs.has(docs[i].ma);
       t.ax = x0 - 2; t.ay = yL[Math.min(i, nL - 1)] || cy; t.ox = 18; t.oy = -26;
@@ -236,8 +236,9 @@ export function taoHud(canvas, dsVanBan) {
     if (P.state === 'answer') return [0.24, hotDocs.size ? 1 : 0, 0.25];
     return [0.38, 0, 0.35];
   }
-  // Rảnh thì đứng yên: chỉ chạy khi đang tìm, đang chuyển trạng thái hoặc vừa chiếu sáng
-  const needsAnim = () => P.state === 'search' || P.st < 1.8 || performance.now() < pingUntil;
+  // Board 15/12: khung không để trống, khi nghỉ vẫn chuyển động chậm. Vòng vẽ tự dừng khi khung khuất khỏi màn,
+  // tab ẩn, hoặc máy bật "giảm chuyển động" (khi đó vẽ một hình tĩnh).
+  const needsAnim = () => true;
 
   function frame(dt, snap) {
     if (!W || !H) return;
@@ -387,7 +388,7 @@ export function taoHud(canvas, dsVanBan) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { W = 0; resize(); });
 
   // Lúc đầu: một khối chờ cho biết các bước sẽ chạy khi có câu hỏi
-  khoi = taoKhoi('Chờ câu hỏi. Kho minh hoạ có ' + vb.length + ' văn bản; AI chưa mở cho người dân.', true);
+  khoi = taoKhoi('Chờ câu hỏi. Kho có ' + vb.length + ' văn bản (dữ liệu mẫu).', true);
   setStrip('idle');
   resize();
 

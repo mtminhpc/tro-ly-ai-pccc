@@ -31,17 +31,17 @@
   <header class="dau" id="dau">
     <div class="dau-band">
       <img class="dau-logo" src="../logo-pccc-180.png" width="144" height="180" alt="Biểu trưng lực lượng Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ">
-      <p class="dau-ten"><span class="dau-tren">PHÒNG CẢNH SÁT PCCC VÀ CNCH</span><span class="dau-duoi"><span>ĐỘI CHỮA CHÁY VÀ CỨU NẠN,</span> <span>CỨU HỘ KHU VỰC 24</span></span><span class="dau-thu">(trang trong giai đoạn hoạt động thử nghiệm)</span></p>
+      <p class="dau-ten"><span class="dau-tren">PHÒNG CẢNH SÁT PCCC VÀ CNCH</span><span class="dau-duoi"><span>ĐỘI CHỮA CHÁY VÀ CỨU NẠN,</span> <span>CỨU HỘ KHU VỰC 24</span></span><span class="dau-thu">(Trang trong giai đoạn hoạt động thử nghiệm)</span></p>
     </div>
     <nav class="menu" aria-label="Mục chính">
       <button type="button" class="menu-mo" id="menu-mo" aria-expanded="false" aria-controls="menu-ds">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Danh mục</span>
       </button>
       <ul class="menu-ds" id="menu-ds">
-        <li><a href="#tro-ly" aria-current="page">Trợ lý tra cứu</a></li>
-        <li><button type="button" data-muc="Tin tức PCCC" aria-controls="tin-pccc" aria-expanded="false">Tin tức PCCC</button></li>
-        <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="van-ban" aria-expanded="false">Văn bản pháp luật</button></li>
-        <li><button type="button" data-muc="Hướng dẫn cộng đồng" aria-controls="huong-dan" aria-expanded="false">Hướng dẫn cộng đồng</button></li>
+        <li><a href="#tro-ly" aria-current="page"><span>Trợ lý</span> <span>tra cứu</span></a></li>
+        <li><button type="button" data-muc="Tin tức PCCC" aria-controls="tin-pccc" aria-expanded="false"><span>Tin tức</span> <span>PCCC</span></button></li>
+        <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="van-ban" aria-expanded="false"><span>Văn bản</span> <span>pháp luật</span></button></li>
+        <li><button type="button" data-muc="Hướng dẫn cộng đồng" aria-controls="huong-dan" aria-expanded="false"><span>Hướng dẫn</span> <span>cộng đồng</span></button></li>
       </ul>
     </nav>
     <div class="sap-co" id="sap-co" hidden>
@@ -104,8 +104,8 @@
       <div class="ro"><dt>Đang tra</dt><dd data-ro="vb">chưa có câu hỏi</dd></div>
       <div class="ro"><dt>Đoạn tìm thấy</dt><dd data-ro="doan">chưa có</dd></div>
     </dl>
-    <div class="nk"><p class="nk-h">Nhật ký tra cứu (minh hoạ)</p><div class="log"></div></div>
-    <p class="an-cap">Hình minh hoạ cách hệ thống sẽ tra văn bản. Chỉ để xem, không cần bấm.</p>
+    <div class="nk"><p class="nk-h"><span>Nhật ký tra cứu</span><span class="mau-nhan">dữ liệu mẫu</span></p><div class="log"></div></div>
+    <p class="an-cap">Khung này cho thấy các bước tra văn bản. Chỉ để xem, không cần bấm.</p>
   </div></div>
 
   <main class="qa" id="tro-ly" aria-labelledby="tieu-de"><div class="qa-in">
@@ -115,6 +115,7 @@
       <p class="qa-note">Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan</p>
       <p class="status">
         <span class="st-b" id="st-nhan">Thử nghiệm</span>
+        <span class="st-mau" id="st-mau">AI chưa mở, đang dùng dữ liệu mẫu</span>
         <span class="st-h" id="st-lich">Lịch hoạt động dự kiến: hằng ngày, giờ sẽ thông báo</span>
         <span class="st-h" id="st-kho" hidden></span>
       </p>
@@ -127,11 +128,10 @@
 
     <form class="ask" id="o-hoi" novalidate autocomplete="off">
       <label class="ask-l" for="cau-hoi">Bạn muốn hỏi gì?</label>
-      <p class="demo" id="nhan-mh">Chế độ minh hoạ, AI chưa mở cho người dân</p>
       <p class="ask-tip" id="goi-y">Nói rõ loại nhà và quy mô, ví dụ: nhà trọ 3 tầng, 10 phòng.</p>
       <div class="ask-box">
-        <textarea id="cau-hoi" rows="2" maxlength="400" aria-describedby="nhan-mh goi-y rieng-tu dem" placeholder="Gõ câu hỏi bằng lời thường, như khi hỏi cán bộ…"></textarea>
-        <button type="submit" class="send" id="gui">Gửi câu hỏi</button>
+        <textarea id="cau-hoi" rows="2" maxlength="400" aria-describedby="st-mau goi-y rieng-tu dem" placeholder="Gõ câu hỏi bằng lời thường, như khi hỏi cán bộ…"></textarea>
+        <button type="submit" class="send" id="gui"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span id="gui-chu">Gửi câu hỏi</span></button>
       </div>
       <div class="ask-meta"><span id="rieng-tu">Không nhập các thông tin cá nhân, dữ liệu nhạy cảm.</span><span class="cnt" id="dem">0/400 ký tự</span></div>
       <p class="ask-err" id="loi-hoi" role="alert" hidden></p>
@@ -140,7 +140,7 @@
 
     <!-- Điện thoại (≤760px): khung phân tích gọn ngay dưới ô hỏi; js/bo-tri.js chuyển HUD (.an) vào đây -->
     <div class="an-dt" id="an-dt" hidden>
-      <button type="button" class="an-dt-nut" id="an-dt-nut" aria-expanded="false" aria-controls="an-dt-than"><span class="an-dt-t">Quá trình tra cứu (minh hoạ)</span><span class="an-dt-tom" id="an-dt-tom"></span></button>
+      <button type="button" class="an-dt-nut" id="an-dt-nut" aria-expanded="false" aria-controls="an-dt-than"><span class="an-dt-t">Quá trình tra cứu</span><span class="an-dt-tom" id="an-dt-tom"></span><span class="mau-nhan">dữ liệu mẫu</span></button>
       <div class="an-dt-than" id="an-dt-than"></div>
     </div>
 
@@ -199,6 +199,7 @@
     <h2 id="ch-h">Cần hỏi ngay?</h2>
     <ul class="off-l">
       <li><span class="off-k">Xem câu trả lời sẵn theo hoàn cảnh</span><span><button type="button" class="btn" id="den-faq">Xem câu hỏi thường gặp</button></span></li>
+      <li class="chi-dt" id="ch-lich"><span class="off-k">Trợ lý AI</span><span class="off-v" id="ch-lich-v">Lịch hoạt động dự kiến: hằng ngày, giờ sẽ thông báo</span></li>
       <li id="ch-doi"><span class="off-k">Đội Chữa cháy và Cứu nạn, cứu hộ Khu vực 24</span><span class="off-v">Liên hệ trực tiếp tại trụ sở Đội</span></li>
       <li><span class="off-k">Đang có cháy</span><a class="off-114" href="tel:114">Gọi 114</a></li>
     </ul>
@@ -211,6 +212,7 @@
     </section>
     <section class="mien-tru" aria-labelledby="mt-h">
       <h2 id="mt-h">Miễn trừ trách nhiệm</h2>
+      <p class="chi-dt">Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan.</p>
       <p>Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 90 ngày để cải thiện chất lượng.</p>
       <p class="dlcn-dong">Dữ liệu thu thập, kể cả địa chỉ IP, mã trình duyệt, chỉ dùng để trả lời, nâng cấp trang và chống tấn công mạng, chống lạm dụng. Địa chỉ IP, mã trình duyệt được lưu trữ nội bộ, tự động xoá sau 24 giờ. Chi tiết hiện khi anh/chị dùng Trợ lý AI.</p>
     </section>

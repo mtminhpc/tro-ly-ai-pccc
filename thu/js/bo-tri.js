@@ -1,17 +1,18 @@
-// Bố trí khung phân tích (HUD) trên điện thoại (Board 15/12 khuya, thiết kế 5.7):
-// - màn ≤760px: chuyển phần tử .an (HUD, aria-hidden) vào khung gọn #an-dt ngay dưới ô hỏi; màn rộng ra thì trả về
+// Bố trí khung phân tích (HUD) trên điện thoại (Board 15/12, mẫu điện thoại gọn v2):
+// - màn ≤760px: chuyển phần tử .an (HUD, aria-hidden) vào khung #an-dt ngay dưới ô hỏi; màn rộng ra thì trả về
 //   chỗ cũ (cột trái máy tính). Không nhân đôi HUD.
-// - chưa hỏi: khung ẩn (không chen trên ô hỏi); đang tra: mở; trả lời xong: tự thu gọn thành thanh có tóm tắt,
-//   chạm để mở/đóng; người dùng đã tự mở/đóng thì giữ tới câu hỏi sau.
+// - khung luôn hiện (kể cả khi chưa hỏi, khoảng 1/2 dưới màn đầu). Chưa hỏi, đang tra: mở đủ (hình + nhật ký).
+//   Trả lời xong: tự thu thành dải (hình thấp + một hàng căn cứ, ẩn nhật ký), thanh tiêu đề bấm được để mở/đóng
+//   nhật ký; người dùng đã tự mở/đóng thì giữ tới câu hỏi sau. Chưa hỏi, đang tra: thanh tiêu đề không bấm được.
 
-/** Trạng thái khung theo pha ('idle' | 'search' | 'answer') và lựa chọn của người dùng (null = chưa chọn). */
+/** Trạng thái khung theo pha ('idle' | 'search' | 'answer') và lựa chọn của người dùng (null = chưa chọn).
+ *  hien: khung hiện; mo: đủ nhật ký (false = dải gọn); bam: thanh tiêu đề bấm được. */
 export function trangThaiHudDt(pha, nguoiChon) {
-  if (pha === 'search') return { hien: true, mo: true };
-  if (pha === 'answer') return { hien: true, mo: nguoiChon === true };
-  return { hien: false, mo: false };
+  if (pha === 'answer') return { hien: true, mo: nguoiChon === true, bam: true };
+  return { hien: true, mo: true, bam: false };
 }
 
-/** an: phần tử HUD; khung: #an-dt; nut: thanh mở/đóng; tom: chỗ ghi tóm tắt; than: chỗ đặt HUD; hep: MediaQueryList. */
+/** an: phần tử HUD; khung: #an-dt; nut: thanh tiêu đề; tom: chỗ ghi tóm tắt; than: chỗ đặt HUD; hep: MediaQueryList. */
 export function taoBoTriHud({ an, khung, nut, tom, than, hep }) {
   const cha = an.parentNode;
   const sau = an.nextSibling;
@@ -19,12 +20,13 @@ export function taoBoTriHud({ an, khung, nut, tom, than, hep }) {
   let nguoiChon = null;
 
   const datMo = (mo) => {
-    than.hidden = !mo;
+    khung.classList.toggle('gon', !mo);
     nut.setAttribute('aria-expanded', String(mo));
   };
   const apDung = () => {
     const s = trangThaiHudDt(pha, nguoiChon);
     khung.hidden = !s.hien;
+    nut.disabled = !s.bam;
     datMo(s.mo);
   };
   const datCho = () => {
@@ -33,7 +35,8 @@ export function taoBoTriHud({ an, khung, nut, tom, than, hep }) {
   };
 
   nut.addEventListener('click', () => {
-    nguoiChon = than.hidden; // đang đóng thì mở, đang mở thì đóng
+    if (pha !== 'answer') return;
+    nguoiChon = khung.classList.contains('gon'); // đang gọn thì mở, đang mở thì thu
     datMo(nguoiChon);
   });
   if (hep.addEventListener) hep.addEventListener('change', datCho);
@@ -41,11 +44,12 @@ export function taoBoTriHud({ an, khung, nut, tom, than, hep }) {
   apDung();
 
   return {
-    /** p: pha mới; chu: tóm tắt trên thanh (bỏ trống thì giữ chữ cũ). */
+    /** p: pha mới; chu: tóm tắt trên thanh (bỏ trống thì giữ chữ cũ; chưa hỏi thì xoá). */
     datPha(p, chu) {
       if (p === 'search' || p === 'idle') nguoiChon = null;
       pha = p;
       if (chu != null) tom.textContent = chu;
+      else if (p === 'idle') tom.textContent = '';
       apDung();
     },
   };

@@ -489,6 +489,12 @@ def test_tin_json_trong_kho_dung_khuon():
         if f.exists():
             assert f.stat().st_size <= 60 * 1024
             assert Image.open(f).size == (480, 320)
+    # ảnh trong thân bài (du-lieu/tin|huong-dan/<mã>.json, khối "anh": anh/tin/<mã>-<n>.webp) cũng là ảnh đang dùng
+    for thu_muc in ("tin", "huong-dan"):
+        for tep in (KHO / "thu" / "du-lieu" / thu_muc).glob("*.json"):
+            for k in json.loads(tep.read_text(encoding="utf-8")).get("khoi", []):
+                if k.get("loai") == "anh" and k.get("anh"):
+                    anh.add(k["anh"].split("/")[-1])
     thua = {f.name for f in (KHO / "thu" / "anh" / "tin").glob("*")} - anh
     assert not thua, f"ảnh thừa: {thua}"
 
