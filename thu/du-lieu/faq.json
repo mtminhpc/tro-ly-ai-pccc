@@ -1,0 +1,5 @@
+{"phien_ban": "TL1", "cap_nhat": "2026-12-15", "mau": true, "cau": [
+ {"ma": "F01", "chu_de": "nha-tro", "hoi": "[MẪU] Nhà trọ có phải trang bị bình chữa cháy không?", "tra_loi": "[MẪU] Câu trả lời giữ chỗ, chưa duyệt.", "can_cu": [{"ma_van_ban": "mau", "van_ban": "Văn bản mẫu", "vi_tri": "Điều 1", "trich": "giữ chỗ"}], "luu_y": "Dữ liệu mẫu để dựng giao diện."},
+ {"ma": "F02", "chu_de": "tham-duyet", "hoi": "[MẪU] Khi nào phải thẩm định thiết kế về PCCC?", "tra_loi": "[MẪU] Câu trả lời giữ chỗ, chưa duyệt.", "can_cu": [{"ma_van_ban": "mau", "van_ban": "Văn bản mẫu", "vi_tri": "Điều 2", "trich": "giữ chỗ"}], "luu_y": "Dữ liệu mẫu để dựng giao diện."},
+ {"ma": "F03", "chu_de": "xu-phat", "hoi": "[MẪU] Không trang bị bình chữa cháy bị phạt bao nhiêu?", "tra_loi": "[MẪU] Câu trả lời giữ chỗ, chưa duyệt.", "can_cu": [{"ma_van_ban": "mau", "van_ban": "Văn bản mẫu", "vi_tri": "Điều 3", "trich": "giữ chỗ"}], "luu_y": "Dữ liệu mẫu để dựng giao diện."}
+]}
