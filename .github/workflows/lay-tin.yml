@@ -1,11 +1,13 @@
 # Lấy tin Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM cho trang thử (thu/).
-# 4 lần/ngày: 06:00, 10:00, 14:00, 18:00 giờ Việt Nam (UTC+7) và chạy tay được.
+# 4 lần/ngày: 06:17, 10:17, 14:17, 18:17 giờ Việt Nam (UTC+7) và chạy tay được.
+# Phút 17 (không phải phút 0): giờ chẵn GitHub đông, lịch hay trễ hoặc bị bỏ.
+# Mã thông báo KHÔNG lưu khi checkout (persist-credentials: false); chỉ bước đẩy cuối cùng nhận mã.
 # Lỗi (0 tin, sai khuôn) thì lay_tin.py thoát mã khác 0: workflow báo đỏ, tin.json cũ giữ nguyên.
 name: Lay tin PC07
 
 on:
   schedule:
-    - cron: "0 23,3,7,11 * * *"
+    - cron: "17 23,3,7,11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -36,6 +40,8 @@ jobs:
         run: python tools/lay_tin.py
 
       - name: Commit neu co thay doi
+        env:
+          MA_DAY: ${{ github.token }}
         run: |
           git add thu/du-lieu/tin.json thu/anh/tin
           if git diff --cached --quiet; then
@@ -45,5 +51,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
           git commit -m "Tin PC07: cap nhat tu dong"
-          git pull --rebase
-          git push
+          kho="https://x-access-token:${MA_DAY}@github.com/${GITHUB_REPOSITORY}.git"
+          git pull --rebase "$kho" "$GITHUB_REF_NAME"
+          git push "$kho" "HEAD:$GITHUB_REF_NAME"
