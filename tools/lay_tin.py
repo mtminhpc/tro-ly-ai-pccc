@@ -21,7 +21,9 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
+import warnings
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
@@ -315,11 +317,27 @@ def chay(kho, tai_trang, tai_anh, bay_gio=None, nghi=2.0):
 
 # ---------- Tải thật (lịch sự: 1 yêu cầu một lúc, nghỉ giữa các yêu cầu, giới hạn cỡ) ----------
 
+def tao_bo_mo(goc=GOC):
+    """Bộ mở URL từ chối chuyển hướng ra ngoài gốc TRƯỚC khi gửi yêu cầu tới đích mới
+    (urlopen mặc định tự đi theo chuyển hướng sang mọi host, kể cả http://, địa chỉ nội bộ)."""
+
+    class ChanChuyenHuong(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            if not newurl.startswith(goc):
+                raise urllib.error.HTTPError(newurl, code, "chuyển hướng ra ngoài trang PC07", headers, fp)
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    return urllib.request.build_opener(ChanChuyenHuong)
+
+
+_BO_MO = tao_bo_mo()
+
+
 def _tai(url, loai, toi_da):
     if not url.startswith(GOC):
         raise ValueError("chỉ tải từ trang PC07")
     rq = urllib.request.Request(url, headers={"User-Agent": NGUOI_DUNG, "Accept": loai + ",*/*;q=0.1"})
-    with urllib.request.urlopen(rq, timeout=30) as r:
+    with _BO_MO.open(rq, timeout=30) as r:
         if r.status != 200:
             raise OSError(f"HTTP {r.status}")
         if not r.geturl().startswith(GOC):

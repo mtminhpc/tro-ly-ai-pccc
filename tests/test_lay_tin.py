@@ -258,6 +258,65 @@ def test_kiem_khuon_bat_loi():
     assert lay_tin.kiem_khuon(xau)
 
 
+# ---------- An toàn tải: không đi theo chuyển hướng ra ngoài gốc ----------
+
+class _May:
+    """Máy chủ HTTP nội bộ đếm số yêu cầu; /di-ngoai chuyển hướng sang máy khác, /di-trong sang /dich."""
+
+    def __init__(self, ngoai=None):
+        import http.server
+        import threading
+
+        may = self
+        self.dem = []
+
+        class XuLy(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                may.dem.append(self.path)
+                if self.path == "/di-ngoai":
+                    self.send_response(302)
+                    self.send_header("Location", ngoai)
+                    self.end_headers()
+                elif self.path == "/di-trong":
+                    self.send_response(302)
+                    self.send_header("Location", "/dich")
+                    self.end_headers()
+                else:
+                    b = b"<html>ok</html>"
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(b)))
+                    self.end_headers()
+                    self.wfile.write(b)
+
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), XuLy)
+        self.goc = f"http://127.0.0.1:{self.srv.server_address[1]}/"
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def dong(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+
+
+def test_khong_di_theo_chuyen_huong_ra_ngoai_goc():
+    la = _May()
+    goc = _May(ngoai=la.goc + "bi-mat")
+    try:
+        mo = lay_tin.tao_bo_mo(goc.goc)
+        with pytest.raises(Exception):
+            mo.open(goc.goc + "di-ngoai", timeout=5)
+        assert la.dem == [], "yêu cầu đã đi tới máy ngoài gốc"
+        # chuyển hướng trong gốc vẫn đi theo
+        with mo.open(goc.goc + "di-trong", timeout=5) as r:
+            assert r.geturl() == goc.goc + "dich"
+    finally:
+        la.dong()
+        goc.dong()
+
+
 def test_tin_json_trong_kho_dung_khuon():
     """Tệp thật trong kho (lần chạy đầu trên máy, sau đó do workflow ghi)."""
     d = json.loads((KHO / "thu" / "du-lieu" / "tin.json").read_text(encoding="utf-8"))
