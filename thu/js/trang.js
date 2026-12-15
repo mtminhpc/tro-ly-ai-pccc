@@ -1,0 +1,634 @@
+// Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (chế độ minh hoạ), góp ý, lưu ảnh.
+import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai } from './loi.js';
+import { taoHud } from './hud.js';
+
+const CHU_DE = [
+  ['nha-tro', 'Nhà trọ'],
+  ['quan-an', 'Quán ăn'],
+  ['cua-hang', 'Cửa hàng'],
+  ['chung-cu', 'Chung cư'],
+  ['kho-xuong', 'Kho, xưởng'],
+  ['tham-duyet', 'Thẩm duyệt, hồ sơ'],
+  ['xu-phat', 'Xử phạt'],
+  ['thiet-bi', 'Thiết bị PCCC'],
+  ['khac', 'Khác'],
+];
+const TEN_CD = Object.fromEntries(CHU_DE);
+const ICON = {
+  'nha-tro': '<path d="M10 42V9h28v33"/><path d="M5 42h38"/><path d="M16 15h4M28 15h4M16 22h4M28 22h4M16 29h4M28 29h4"/><path d="M21 42v-7h6v7"/>',
+  'quan-an': '<path d="M7 25h34c0 9-7.5 15-17 15S7 34 7 25z"/><path d="M17 19c-2-3 2-5 0-8M24 19c-2-3 2-5 0-8M31 19c-2-3 2-5 0-8"/>',
+  'cua-hang': '<path d="M9 22v20h30V22"/><path d="M5 22l5-13h28l5 13z"/><path d="M20 42V31h8v11"/>',
+  'chung-cu': '<path d="M14 42V6h20v36"/><path d="M6 42h36"/><path d="M19 12h3M26 12h3M19 18h3M26 18h3M19 24h3M26 24h3M19 30h3M26 30h3"/><path d="M22 42v-6h4v6"/>',
+  'kho-xuong': '<path d="M6 42V18l18-10 18 10v24"/><path d="M3 42h42"/><path d="M14 42V26h20v16"/><path d="M14 32h20M14 37h20"/>',
+  'tham-duyet': '<path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9"/><path d="M18 21h14M18 27h14M18 33h6"/><circle cx="32" cy="35" r="4.5"/>',
+  'xu-phat': '<path d="M17 9l10 10-6 6-10-10z"/><path d="M24 22l14 14"/><path d="M8 42h18"/>',
+  'thiet-bi': '<rect x="16" y="14" width="14" height="28" rx="4"/><path d="M20 14v-4h6v4"/><path d="M26 10h8l4 4"/><path d="M30 20h4"/>',
+  khac: '<circle cx="24" cy="24" r="17"/><path d="M19 19c0-3 2.3-5 5-5s5 2 5 4.6c0 3.8-5 4.4-5 8.4"/><path d="M24 33v1"/>',
+};
+const NHAN_MH = 'Chế độ minh hoạ, AI chưa mở cho người dân';
+const ORG = 'PHÒNG CẢNH SÁT PCCC VÀ CNCH - ĐỘI CHỮA CHÁY VÀ CỨU NẠN, CỨU HỘ KHU VỰC 24';
+const DONG_DUOI = 'Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan';
+const DISC_NGAN = 'Nội dung do hệ thống trí tuệ nhân tạo tổng hợp từ văn bản quy phạm pháp luật, chỉ có giá trị tham khảo, không phải ý kiến trả lời hay hướng dẫn chính thức của cơ quan nhà nước. Đề nghị đối chiếu văn bản gốc.';
+const BAO_KHONG_KHOP = 'Trợ lý AI đang thử nghiệm, mời xem câu hỏi thường gặp';
+const CAM_ON_GY = 'Cảm ơn. Chế độ minh hoạ: góp ý chưa được ghi nhận.';
+const KHOA_DA_HIEU = 'tlpccc-da-hieu';
+const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.8 3.8 7.2-8.3"/></svg>';
+
+const $ = (s) => document.querySelector(s);
+const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const muot = () => (RM.matches ? 'auto' : 'smooth');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const pad = (n, k = 2) => String(n).padStart(k, '0');
+const icon = (cd, cls) => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${ICON[cd] || ICON.khac}</svg>`;
+
+const el = {
+  khung: $('#khung'),
+  canvas: $('.stage canvas'),
+  form: $('#o-hoi'), ta: $('#cau-hoi'), gui: $('#gui'), dem: $('#dem'), loi: $('#loi-hoi'), goiY: $('#goi-y-faq'),
+  cho: $('#cho'), choQ: $('#cho-q'), choT: $('#cho-t'), buoc: document.querySelectorAll('#cho .steps li'),
+  kq: $('#ket-qua'), moTa: $('#mo-ta'), sugg: $('#tinh-huong .sugg-g'),
+  tamNgung: $('#tam-ngung'), tnT: $('#tn-t'),
+  stNhan: $('#st-nhan'), stLich: $('#st-lich'), stKho: $('#st-kho'),
+  vGio: $('[data-v="gio"]'), vVb: $('[data-v="vb"]'), vFaq: $('[data-v="faq"]'), vState: $('[data-v="state"]'),
+  faq: $('#faq'), faqSub: $('#faq-sub'), loc: $('#loc'), ftabs: $('.ftabs'), demFaq: $('#dem-faq'), xemHet: $('#xem-het'),
+  dsFaq: $('#ds-faq'), faqLoi: $('#faq-loi'), thuLai: $('#thu-lai'), faqTrong: $('#faq-trong'), hoiCauNay: $('#hoi-cau-nay'),
+  chDoi: $('#ch-doi'), denFaq: $('#den-faq'),
+  lanDau: $('#lan-dau'), daHieu: $('#da-hieu'),
+  anh: $('#anh'), anhXem: $('#anh-xem'), anhTai: $('#anh-tai'), anhDong: $('#anh-dong'),
+};
+
+let faq = [];
+let faqMau = false;
+let faqDaTai = false;
+let mh = [];
+let mhDaTai = false;
+let tt = docTrangThai(null);
+let chuDe = '';
+let hud = null;
+let dangHoi = false;
+let hen = [];
+let traLoi = null; // { kq, q, ma, gio }
+let anhUrl = '';
+const canCuTheo = new Map();
+let soThe = 0;
+
+/* ---------- Tải dữ liệu ---------- */
+async function taiJson(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function taiFaq() {
+  const d = await taiJson('du-lieu/faq.json');
+  if (!d || !Array.isArray(d.cau)) throw new Error('faq.json sai khuôn');
+  return d;
+}
+async function taiMinhHoa() {
+  const d = await taiJson('du-lieu/minh-hoa.json');
+  if (!d || !Array.isArray(d.cau)) throw new Error('minh-hoa.json sai khuôn');
+  return d;
+}
+
+function dsVanBan() {
+  const m = new Map();
+  for (const c of [...faq, ...mh]) {
+    for (const k of c.can_cu || []) {
+      if (k && k.ma_van_ban && !m.has(k.ma_van_ban)) m.set(k.ma_van_ban, { ma_van_ban: k.ma_van_ban, nhan: k.van_ban || k.ma_van_ban });
+    }
+  }
+  return [...m.values()];
+}
+
+/* ---------- Trạng thái ---------- */
+function ngayVN(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : s;
+}
+function apDungTrangThai() {
+  el.khung.classList.toggle('is-paused', tt.tamDung);
+  el.stNhan.textContent = tt.tamDung ? 'Tạm ngưng' : 'Thử nghiệm';
+  el.stLich.textContent = tt.gioMo ? `Lịch hoạt động: ${tt.gioMo}` : 'Lịch hoạt động: sẽ thông báo';
+  el.vGio.textContent = tt.gioMo || 'sẽ thông báo';
+  if (tt.khoCapNhatDen) { el.stKho.textContent = `Kho cập nhật đến ngày ${ngayVN(tt.khoCapNhatDen)}`; el.stKho.hidden = false; }
+  else el.stKho.hidden = true;
+  datNhanTrangThai();
+
+  // Khối "Cần hỏi ngay?": không có số, địa chỉ thì ghi đang cập nhật
+  const v = el.chDoi.querySelector('.off-v');
+  if (!tt.dienThoai && !tt.diaChi) {
+    v.textContent = 'Số điện thoại và địa chỉ Đội: đang cập nhật';
+  } else {
+    const so = tt.dienThoai
+      ? `Số điện thoại: <a href="tel:${esc(tt.dienThoai.replace(/[^\d+]/g, ''))}">${esc(tt.dienThoai)}</a>`
+      : 'Số điện thoại Đội: đang cập nhật';
+    const dc = tt.diaChi ? `Địa chỉ: ${esc(tt.diaChi)}` : 'Địa chỉ Đội: đang cập nhật';
+    v.innerHTML = `${so}<br>${dc}`;
+  }
+
+  // Tạm ngưng: ẩn ô hỏi, câu hỏi thường gặp vẫn dùng được
+  el.form.hidden = tt.tamDung;
+  el.tamNgung.hidden = !tt.tamDung;
+  el.tnT.textContent = tt.thongBao || 'Tạm ngưng';
+  if (tt.tamDung) el.moTa.hidden = true;
+}
+function datNhanTrangThai() {
+  const c = el.khung.classList;
+  el.vState.textContent = tt.tamDung ? 'tạm ngưng' : c.contains('is-search') ? 'đang tra cứu' : c.contains('is-answer') ? 'đã trả lời' : 'sẵn sàng';
+}
+function datPha(p) {
+  for (const x of ['idle', 'search', 'answer']) el.khung.classList.toggle('is-' + x, x === p);
+  datNhanTrangThai();
+}
+
+/* ---------- Nút tình huống và lưới chủ đề ---------- */
+function veTinhHuong() {
+  el.sugg.innerHTML = CHU_DE.map(([cd, ten]) =>
+    `<button type="button" class="sg" data-cd="${cd}" aria-pressed="false">${icon(cd, '')}<span>${esc(ten)}</span></button>`).join('');
+}
+function veTabs() {
+  const dem = (cd) => faq.filter((c) => c.chu_de === cd).length;
+  el.ftabs.innerHTML = `<button type="button" class="ft-all" data-cd="" aria-pressed="true"><span class="ft-l">Tất cả</span><span class="n">${faq.length} câu</span></button>` +
+    CHU_DE.map(([cd, ten]) => `<button type="button" data-cd="${cd}" aria-pressed="false">${icon(cd, 'ill')}<span class="ft-l">${esc(ten)}</span><span class="n">${dem(cd)} câu</span></button>`).join('');
+}
+function dongBoNut() {
+  document.querySelectorAll('.sg[data-cd]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cd === chuDe)));
+  el.ftabs.querySelectorAll('[data-cd]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cd === chuDe)));
+}
+function chonChuDe(cd, cuon) {
+  chuDe = cd;
+  el.loc.value = '';
+  veFaq();
+  if (cuon) el.faq.scrollIntoView({ behavior: muot(), block: 'start' });
+}
+
+/* ---------- Thẻ câu trả lời và câu hỏi thường gặp ---------- */
+function chipsHTML(canCu, uid) {
+  if (!canCu || !canCu.length) return '<p class="c-body">Chưa có căn cứ.</p>';
+  canCuTheo.set(uid, canCu);
+  return '<div class="chips">' + canCu.map((k, i) =>
+    `<button type="button" class="chip" data-uid="${uid}" data-k="${i}" aria-expanded="false" aria-controls="${uid}-ex">${esc(k.vi_tri)} · ${esc(k.van_ban)}<span class="chev" aria-hidden="true"></span></button>`
+  ).join('') + `</div><div class="excerpt" id="${uid}-ex" hidden></div>`;
+}
+function theFaqHTML(c) {
+  const uid = 'f' + (++soThe);
+  let h = '<div class="card flat">';
+  h += `<h4 class="c-h">Căn cứ</h4>${chipsHTML(c.can_cu, uid)}`;
+  h += `<h4 class="c-h">Nội dung</h4><p class="c-body">${esc(c.tra_loi)}</p>`;
+  if (c.luu_y) h += `<div class="c-note"><h4 class="c-h">Lưu ý</h4><p>${esc(c.luu_y)}</p></div>`;
+  h += `<p class="c-faqmeta">${faqMau ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : `<span class="badge">${CHECK}Đã duyệt</span>`}<span>Xem không cần gửi câu hỏi.</span></p>`;
+  return h + '</div>';
+}
+function cauHTML(c) {
+  return `<details data-ma="${esc(c.ma)}" id="faq-${esc(c.ma)}"><summary>${esc(c.hoi)}</summary>${theFaqHTML(c)}</details>`;
+}
+function veFaq() {
+  dongBoNut();
+  if (!faqDaTai) return;
+  const q = el.loc.value.trim();
+  const ds = locFaq(q, faq, chuDe || undefined);
+  for (const k of [...canCuTheo.keys()]) if (k !== 'kq') canCuTheo.delete(k);
+  let h = '';
+  if (q) {
+    h = ds.map(cauHTML).join('');
+  } else {
+    for (const [cd, ten] of CHU_DE) {
+      const nhom = ds.filter((c) => c.chu_de === cd);
+      if (!nhom.length) continue;
+      h += `<section class="fg"><h3>${icon(cd, 'ill-s')}${esc(ten)}</h3>${nhom.map(cauHTML).join('')}</section>`;
+    }
+    if (!ds.length && chuDe) h = '<p class="f-load">Chưa có câu hỏi thường gặp cho chủ đề này. Có thể gõ câu hỏi vào ô hỏi phía trên.</p>';
+  }
+  el.dsFaq.innerHTML = h;
+  el.demFaq.textContent = q ? `Tìm thấy ${ds.length} câu` : chuDe ? `${ds.length} câu về “${TEN_CD[chuDe]}”` : `Tất cả ${ds.length} câu`;
+  el.xemHet.hidden = !q && !chuDe;
+  el.faqTrong.hidden = !(q && ds.length === 0);
+  el.faqTrong.querySelector('span').textContent = q;
+}
+function moFaq(ma) {
+  chuDe = '';
+  el.loc.value = '';
+  veFaq();
+  const d = document.getElementById('faq-' + ma);
+  if (!d) return;
+  d.open = true;
+  d.scrollIntoView({ behavior: muot(), block: 'center' });
+  d.querySelector('summary').focus({ preventScroll: true });
+}
+function nhanFaq(d) {
+  faq = d.cau;
+  faqMau = d.mau === true;
+  faqDaTai = true;
+  el.faqLoi.hidden = true;
+  el.faqSub.innerHTML = (faqMau ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : `<span class="badge">${CHECK}Đã duyệt</span>`) + '<span>Trả lời sẵn, xem không cần gửi câu hỏi.</span>';
+  el.vFaq.textContent = String(faq.length);
+  veTabs();
+  veFaq();
+}
+function hienLoiFaq() {
+  faqDaTai = false;
+  el.dsFaq.innerHTML = '';
+  el.demFaq.textContent = '';
+  el.xemHet.hidden = true;
+  el.faqTrong.hidden = true;
+  el.faqLoi.hidden = false;
+}
+
+/* ---------- Ô hỏi ---------- */
+function baoLoi(msg) { el.loi.textContent = msg; el.loi.hidden = false; }
+function anLoi() { el.loi.hidden = true; }
+function khiGo() {
+  const v = el.ta.value;
+  const s = lamSach(v);
+  if (s !== v) el.ta.value = s;
+  el.dem.textContent = `${s.length}/400 ký tự`;
+  el.dem.classList.toggle('near', s.length >= 360);
+  el.ta.style.height = 'auto';
+  el.ta.style.height = Math.min(el.ta.scrollHeight + 3, 320) + 'px';
+  if (coSoCaNhan(s)) baoLoi('Câu hỏi có dãy số giống số CCCD hoặc số điện thoại. Hãy xoá dãy số đó rồi gửi; trợ lý không cần thông tin cá nhân.');
+  else anLoi();
+  // gợi ý câu hỏi thường gặp, xem không cần gửi
+  const goGon = s.replace(/\s+/g, '');
+  const m = goGon.length >= 3 && faqDaTai ? locFaq(s, faq).slice(0, 3) : [];
+  el.goiY.innerHTML = m.length
+    ? '<p class="fm-t">Đã có trả lời sẵn, xem không cần gửi:</p><ul class="fm-l">' + m.map((c) => `<li><button type="button" data-mo="${esc(c.ma)}">${esc(c.hoi)}</button></li>`).join('') + '</ul>'
+    : '';
+}
+function sau(ms, fn) { hen.push(setTimeout(fn, ms)); }
+function xoaHen() { hen.forEach(clearTimeout); hen = []; }
+function datBuoc(i, n) {
+  const chu = [`Đang tìm trong ${n} văn bản…`, 'Đang soạn câu trả lời dễ hiểu…', 'Đang đối chiếu câu trả lời với văn bản gốc…'];
+  el.buoc.forEach((li, j) => {
+    const st = j < i ? 'done' : j === i ? 'now' : '';
+    li.className = st;
+    if (st === 'now') li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    li.querySelector('.s-n').innerHTML = st === 'done' ? CHECK : String(j + 1);
+    li.querySelector('.s-st').textContent = st === 'done' ? ' (xong)' : st === 'now' ? ' (đang làm)' : ' (chưa tới)';
+  });
+  el.choT.textContent = chu[i];
+}
+function maCau(stt) {
+  const d = new Date();
+  return {
+    ma: `KV24-${pad(d.getDate())}${pad(d.getMonth() + 1)}${String(d.getFullYear()).slice(2)}-${pad(stt, 4)}`,
+    gio: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+  };
+}
+function gui(e) {
+  if (e) e.preventDefault();
+  if (tt.tamDung || dangHoi) return;
+  const q = lamSach(el.ta.value).trim();
+  if (!q) { baoLoi('Hãy gõ câu hỏi, hoặc chọn một hoàn cảnh bên dưới để xem câu hỏi thường gặp.'); el.ta.focus(); return; }
+  if (coSoCaNhan(q)) { baoLoi('Câu hỏi có dãy số giống số CCCD hoặc số điện thoại. Hãy xoá dãy số đó rồi gửi; trợ lý không cần thông tin cá nhân.'); el.ta.focus(); return; }
+  dangHoi = true;
+  el.gui.disabled = true;
+  el.gui.textContent = 'Đang trả lời…';
+  anLoi();
+  el.goiY.innerHTML = '';
+  el.ta.value = '';
+  khiGo();
+  xoaHen();
+  el.kq.hidden = true; el.kq.innerHTML = '';
+  el.moTa.hidden = true;
+  el.choQ.textContent = q;
+  el.cho.hidden = false;
+  datPha('search');
+  const n = dsVanBan().length;
+  datBuoc(0, n);
+  hud?.bat();
+  hud?.ghi(`nhận câu hỏi · ${q.length} ký tự`);
+  sau(400, () => hud?.ghi('kiểm số cá nhân · không có'));
+  sau(830, () => { datBuoc(1, n); hud?.ghi(`đối chiếu ${mh.length} câu minh hoạ`); });
+  sau(1660, () => { datBuoc(2, n); hud?.ghi('kiểm trích dẫn'); });
+  sau(2500, () => xongHoi(q));
+  // máy tính: đưa khung chờ vào màn; điện thoại: đưa dải phân tích lên đầu
+  const ben = window.innerWidth > 760;
+  const dich = ben ? el.cho : $('.bar');
+  const r = dich.getBoundingClientRect();
+  if (ben ? (r.top > window.innerHeight * 0.85 || r.bottom < 60) : (r.top < 40 || r.top > 120)) dich.scrollIntoView({ behavior: muot(), block: ben ? 'center' : 'start' });
+}
+function xongHoi(q) {
+  dangHoi = false;
+  el.gui.disabled = false;
+  el.gui.textContent = 'Gửi câu hỏi';
+  el.cho.hidden = true;
+  const kq = timMinhHoa(q, mh);
+  if (!kq) {
+    traLoi = null;
+    hud?.tat([]);
+    hud?.ghi('không khớp câu minh hoạ');
+    datPha('idle');
+    el.kq.innerHTML = `<div class="miss" role="status"><p>${esc(BAO_KHONG_KHOP)}</p><button type="button" class="btn pri" data-act="den-faq">Xem câu hỏi thường gặp</button></div>`;
+    el.kq.hidden = false;
+    sau(RM.matches ? 0 : 900, () => el.faq.scrollIntoView({ behavior: muot(), block: 'start' }));
+    return;
+  }
+  const { ma, gio } = maCau(mh.indexOf(kq) + 1);
+  traLoi = { kq, q, ma, gio };
+  const dsMa = (kq.can_cu || []).map((k) => k.ma_van_ban);
+  hud?.tat(dsMa);
+  hud?.ghi(`khớp câu minh hoạ ${kq.ma}`, true);
+  hud?.ghi('trả lời xong · hiện trọn một lần');
+  datPha('answer');
+  el.kq.innerHTML = theTraLoiHTML(traLoi);
+  el.kq.hidden = false;
+  const h = el.kq.querySelector('.c-h');
+  h.focus({ preventScroll: true });
+  sau(RM.matches ? 0 : 460, () => {
+    const rr = el.kq.getBoundingClientRect();
+    if (rr.top < 60 || rr.top > window.innerHeight * 0.7) el.kq.scrollIntoView({ behavior: muot(), block: 'start' });
+  });
+}
+function theTraLoiHTML({ kq, q, ma, gio }) {
+  canCuTheo.delete('kq');
+  let h = '<article class="card" aria-labelledby="kq-h">';
+  h += `<div class="c-top"><p class="c-meta"><span>${esc(gio)}</span><span>Mã câu <b>${esc(ma)}</b></span></p>`;
+  h += `<p class="c-q"><span class="c-ql">Câu bạn hỏi</span>${esc(q)}</p>`;
+  h += `<p class="c-q"><span class="c-ql">Câu minh hoạ gần nhất</span>${esc(kq.hoi)}</p></div>`;
+  h += `<h2 class="c-h" id="kq-h" tabindex="-1">Căn cứ</h2>${chipsHTML(kq.can_cu, 'kq')}`;
+  h += `<h2 class="c-h">Nội dung</h2><p class="c-body">${esc(kq.tra_loi)}</p>`;
+  if (kq.luu_y) h += `<div class="c-note"><h2 class="c-h">Lưu ý</h2><p>${esc(kq.luu_y)}</p></div>`;
+  h += `<div class="c-foot"><p class="demo">${NHAN_MH}</p><p class="c-disc">${DISC_NGAN}</p></div>`;
+  h += '<div class="c-act">' +
+    '<button type="button" data-act="anh">Lưu ảnh</button>' +
+    '<button type="button" data-act="chep">Sao chép</button>' +
+    '<span class="fbk" role="group" aria-label="Câu trả lời này có đúng không?"><button type="button" data-act="huu-ich" aria-pressed="false">Hữu ích</button><button type="button" data-act="chua-dung" aria-expanded="false" aria-controls="gop-y">Chưa đúng</button></span>' +
+    '<button type="button" data-act="hoi-tiep" class="c-more">Hỏi câu khác</button>' +
+    '</div><div id="gop-y"></div><p class="c-msg" role="status"></p>';
+  return h + '</article>';
+}
+
+/* ---------- Góp ý (minh hoạ, không gửi đi đâu) ---------- */
+function moGopY(nut) {
+  const o = $('#gop-y');
+  if (o.firstChild) { o.innerHTML = ''; nut.setAttribute('aria-expanded', 'false'); return; }
+  nut.setAttribute('aria-expanded', 'true');
+  o.innerHTML = '<form class="gy" novalidate>' +
+    '<label for="gy-nd">Chỗ nào chưa đúng? (bắt buộc)</label>' +
+    '<textarea id="gy-nd" maxlength="500" required aria-describedby="gy-dem"></textarea>' +
+    '<p class="gy-n" id="gy-dem">0/500 ký tự</p>' +
+    '<div class="gy-f"><label for="gy-em">Email để Đội phản hồi (không bắt buộc)</label>' +
+    '<input id="gy-em" type="email" inputmode="email" autocomplete="email" aria-describedby="gy-xoa">' +
+    '<label class="gy-ok"><input type="checkbox" id="gy-dy"><span>Tôi đồng ý cho Đội dùng email này để trả lời góp ý.</span></label>' +
+    '<p class="gy-n" id="gy-xoa">Email chỉ dùng để trả lời góp ý này, xoá sau 30 ngày. Muốn xoá sớm thì gửi góp ý mới kèm mã câu, ghi “xoá email”.</p></div>' +
+    '<p class="gy-e" role="alert" hidden></p>' +
+    '<div class="btn-row"><button type="submit" class="btn pri">Gửi góp ý</button><button type="button" class="btn" data-act="huy-gy">Huỷ</button></div>' +
+    '</form>';
+  const f = o.querySelector('form'), nd = f.querySelector('#gy-nd');
+  nd.addEventListener('input', () => {
+    const s = lamSach(nd.value).slice(0, 500);
+    if (s !== nd.value) nd.value = s;
+    f.querySelector('#gy-dem').textContent = `${s.length}/500 ký tự`;
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const loi = f.querySelector('.gy-e');
+    const noiDung = nd.value.trim();
+    const em = f.querySelector('#gy-em').value.trim();
+    const dongY = f.querySelector('#gy-dy').checked;
+    let m = '';
+    if (!noiDung) m = 'Hãy ghi chỗ nào chưa đúng.';
+    else if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) m = 'Email chưa đúng dạng. Sửa lại hoặc để trống.';
+    else if (em && !dongY) m = 'Muốn để lại email thì đánh dấu ô đồng ý, hoặc xoá email.';
+    if (m) { loi.textContent = m; loi.hidden = false; return; }
+    // Chế độ minh hoạ: không gửi đi đâu, không lưu
+    o.innerHTML = '';
+    nut.setAttribute('aria-expanded', 'false');
+    baoThe(CAM_ON_GY);
+  });
+  nd.focus();
+}
+function baoThe(msg) { const m = el.kq.querySelector('.c-msg'); if (m) m.textContent = msg; }
+
+/* ---------- Sao chép và Lưu ảnh ---------- */
+function chuThuong(t) {
+  const k = t.kq;
+  return `Tra cứu nhanh quy định PCCC\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\nCâu minh hoạ gần nhất: ${k.hoi}\n\n` +
+    `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”`).join('\n')}\n\nNội dung: ${k.tra_loi}\n` +
+    (k.luu_y ? `\nLưu ý: ${k.luu_y}\n` : '') + `\n${NHAN_MH}\n${DISC_NGAN}\nKhi có cháy, gọi ngay 114.`;
+}
+function chep(t) {
+  const txt = chuThuong(t);
+  const xong = () => baoThe('Đã sao chép câu trả lời, kèm mã câu và lời miễn trừ.');
+  const duPhong = () => {
+    const a = document.createElement('textarea');
+    a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); xong(); } catch { baoThe('Chưa sao chép được trên trình duyệt này.'); }
+    a.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(xong, duPhong);
+  else duPhong();
+}
+function xuongDong(ctx, chu, rong) {
+  const ra = [];
+  for (const doan of String(chu).split('\n')) {
+    let dong = '';
+    for (const tu of doan.split(/\s+/).filter(Boolean)) {
+      const thu = dong ? dong + ' ' + tu : tu;
+      if (ctx.measureText(thu).width <= rong) { dong = thu; continue; }
+      if (dong) ra.push(dong);
+      // từ quá dài: cắt theo ký tự
+      let w = tu;
+      while (ctx.measureText(w).width > rong && w.length > 1) {
+        let i = w.length - 1;
+        while (i > 1 && ctx.measureText(w.slice(0, i)).width > rong) i--;
+        ra.push(w.slice(0, i)); w = w.slice(i);
+      }
+      dong = w;
+    }
+    ra.push(dong);
+  }
+  return ra;
+}
+// Vẽ lại thẻ trả lời lên canvas (không dùng thư viện), nền sáng, ra PNG
+async function taoAnh(t) {
+  if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch { /* dùng phông dự phòng */ } }
+  const SERIF = "'Source Serif 4', Georgia, serif";
+  const RONG = 1080, LE = 64, ND = RONG - LE * 2;
+  const k = t.kq;
+  const khoi = [
+    { f: '600 24px', c: '#111816', t: ORG, lh: 34 },
+    { f: 'italic 400 24px', c: '#46534F', t: DONG_DUOI, lh: 34, sau: 18 },
+    { gach: true },
+    { f: '700 40px', c: '#111816', t: 'Tra cứu nhanh quy định PCCC', lh: 52 },
+    { f: '400 26px', c: '#46534F', t: 'trả lời tự động, có kiểm tra trích dẫn', lh: 36, sau: 14 },
+    { f: '400 24px', c: '#46534F', t: `${t.gio} · Mã câu ${t.ma}`, lh: 34, sau: 18 },
+    { gach: true },
+    { f: '600 24px', c: '#0B5550', t: 'Câu bạn hỏi', lh: 34 },
+    { f: '400 28px', c: '#111816', t: t.q, lh: 40, sau: 14 },
+    { f: '600 24px', c: '#0B5550', t: 'Câu minh hoạ gần nhất', lh: 34 },
+    { f: '400 28px', c: '#111816', t: k.hoi, lh: 40, sau: 22 },
+    { f: '600 26px', c: '#0B5550', t: 'Căn cứ', lh: 38 },
+  ];
+  for (const c of k.can_cu || []) {
+    khoi.push({ f: '600 26px', c: '#111816', t: `${c.vi_tri} · ${c.van_ban}`, lh: 38 });
+    khoi.push({ f: 'italic 400 25px', c: '#34413E', t: `“${c.trich}”`, lh: 38, lui: 24, sau: 10 });
+  }
+  khoi.push({ f: '600 26px', c: '#0B5550', t: 'Nội dung', lh: 38, truoc: 12 });
+  khoi.push({ f: '400 28px', c: '#111816', t: k.tra_loi, lh: 42, sau: 12 });
+  if (k.luu_y) {
+    khoi.push({ f: '600 26px', c: '#8A2E05', t: 'Lưu ý', lh: 38, truoc: 10 });
+    khoi.push({ f: '400 27px', c: '#111816', t: k.luu_y, lh: 40, sau: 12 });
+  }
+  khoi.push({ gach: true });
+  khoi.push({ f: '600 25px', c: '#6B4A0E', t: NHAN_MH, lh: 36, sau: 6 });
+  khoi.push({ f: 'italic 400 23px', c: '#46534F', t: DISC_NGAN, lh: 34, sau: 12 });
+  khoi.push({ f: '700 27px', c: '#8A2E05', t: 'Khi có cháy, gọi ngay 114.', lh: 38 });
+
+  const cv = document.createElement('canvas');
+  const ctx = cv.getContext('2d');
+  const chay = (ve) => {
+    let y = LE;
+    for (const b of khoi) {
+      if (b.gach) { if (ve) { ctx.fillStyle = '#C4CCC6'; ctx.fillRect(LE, y, ND, 2); } y += 22; continue; }
+      y += b.truoc || 0;
+      ctx.font = `${b.f} ${SERIF}`;
+      const lui = b.lui || 0;
+      for (const d of xuongDong(ctx, b.t, ND - lui)) {
+        if (ve) { ctx.fillStyle = b.c; ctx.fillText(d, LE + lui, y); }
+        y += b.lh;
+      }
+      y += b.sau || 0;
+    }
+    return y + LE - 20;
+  };
+  ctx.textBaseline = 'top';
+  const cao = Math.ceil(chay(false));
+  cv.width = RONG; cv.height = cao;
+  ctx.fillStyle = '#FCFCFA'; ctx.fillRect(0, 0, RONG, cao);
+  ctx.fillStyle = '#0B5550'; ctx.fillRect(0, 0, RONG, 8);
+  ctx.textBaseline = 'top';
+  chay(true);
+  return new Promise((res) => cv.toBlob(res, 'image/png'));
+}
+async function luuAnh(t, nut) {
+  nut.disabled = true;
+  try {
+    const blob = await taoAnh(t);
+    if (!blob) throw new Error('không tạo được ảnh');
+    if (anhUrl) URL.revokeObjectURL(anhUrl);
+    anhUrl = URL.createObjectURL(blob);
+    el.anhXem.src = anhUrl;
+    el.anhTai.href = anhUrl;
+    el.anhTai.download = `${t.ma}.png`;
+    el.anh.traVe = nut;
+    if (el.anh.showModal) el.anh.showModal(); else el.anh.setAttribute('open', '');
+  } catch {
+    baoThe('Chưa tạo được ảnh trên trình duyệt này. Có thể dùng nút Sao chép.');
+  } finally {
+    nut.disabled = false;
+  }
+}
+
+/* ---------- Bấm trong trang ---------- */
+function khiBam(e) {
+  const t = e.target;
+  const mo = t.closest('[data-mo]');
+  if (mo) { moFaq(mo.dataset.mo); return; }
+  const cdBtn = t.closest('[data-cd]');
+  if (cdBtn && (cdBtn.classList.contains('sg') || cdBtn.closest('.ftabs'))) {
+    const cd = cdBtn.dataset.cd;
+    const laSg = cdBtn.classList.contains('sg');
+    chonChuDe(laSg && chuDe === cd ? '' : cd, laSg);
+    return;
+  }
+  const chip = t.closest('.chip');
+  if (chip) {
+    const ds = canCuTheo.get(chip.dataset.uid) || [];
+    const k = ds[+chip.dataset.k];
+    const ex = document.getElementById(chip.dataset.uid + '-ex');
+    const dangMo = chip.getAttribute('aria-expanded') === 'true';
+    chip.parentNode.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-expanded', 'false'));
+    if (dangMo || !k || !ex) { if (ex) ex.hidden = true; return; }
+    chip.setAttribute('aria-expanded', 'true');
+    ex.innerHTML = `<p class="ex-n">${esc(k.van_ban)}</p><p class="ex-w">${esc(k.vi_tri)}</p><p class="ex-t">“${esc(k.trich)}”</p>`;
+    ex.hidden = false;
+    hud?.chieuSang(k.ma_van_ban);
+    return;
+  }
+  const b = t.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'den-faq') { el.faq.scrollIntoView({ behavior: muot(), block: 'start' }); el.loc.focus({ preventScroll: true }); return; }
+  if (!traLoi && act !== 'huy-gy') return;
+  if (act === 'anh') luuAnh(traLoi, b);
+  else if (act === 'chep') chep(traLoi);
+  else if (act === 'huu-ich') {
+    b.setAttribute('aria-pressed', 'true');
+    b.textContent = 'Cảm ơn';
+    const o = $('#gop-y'); if (o) o.innerHTML = '';
+    el.kq.querySelector('[data-act="chua-dung"]')?.setAttribute('aria-expanded', 'false');
+    baoThe(CAM_ON_GY);
+  } else if (act === 'chua-dung') moGopY(b);
+  else if (act === 'huy-gy') {
+    $('#gop-y').innerHTML = '';
+    const n = el.kq.querySelector('[data-act="chua-dung"]');
+    if (n) { n.setAttribute('aria-expanded', 'false'); n.focus(); }
+  } else if (act === 'hoi-tiep') {
+    traLoi = null;
+    el.kq.hidden = true; el.kq.innerHTML = '';
+    hud?.tat([]);
+    datPha('idle');
+    if (window.innerWidth > 760) el.moTa.hidden = false;
+    el.ta.scrollIntoView({ behavior: muot(), block: 'center' });
+    el.ta.focus({ preventScroll: true });
+  }
+}
+
+/* ---------- Hộp lần dùng đầu ---------- */
+function hopLanDau() {
+  let daHieu = false;
+  try { daHieu = localStorage.getItem(KHOA_DA_HIEU) === '1'; } catch { /* trình duyệt chặn lưu */ }
+  if (daHieu || !el.lanDau.showModal) return;
+  el.lanDau.showModal();
+  el.daHieu.addEventListener('click', () => {
+    try { localStorage.setItem(KHOA_DA_HIEU, '1'); } catch { /* bỏ qua */ }
+    el.lanDau.close();
+  });
+}
+
+/* ---------- Khởi động ---------- */
+async function khoiDong() {
+  veTinhHuong();
+  el.ta.addEventListener('input', khiGo);
+  el.ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) gui(e); });
+  el.form.addEventListener('submit', gui);
+  el.loc.addEventListener('input', veFaq);
+  el.xemHet.addEventListener('click', () => { chuDe = ''; el.loc.value = ''; veFaq(); });
+  el.hoiCauNay.addEventListener('click', () => {
+    if (tt.tamDung) return;
+    el.ta.value = el.loc.value; khiGo();
+    el.ta.scrollIntoView({ behavior: muot(), block: 'center' });
+    el.ta.focus({ preventScroll: true });
+  });
+  el.denFaq.addEventListener('click', () => { el.faq.scrollIntoView({ behavior: muot(), block: 'start' }); el.loc.focus({ preventScroll: true }); });
+  el.thuLai.addEventListener('click', async () => {
+    el.thuLai.disabled = true;
+    el.faqLoi.hidden = true;
+    el.dsFaq.innerHTML = '<p class="f-load">Đang tải câu hỏi thường gặp…</p>';
+    try {
+      nhanFaq(await taiFaq());
+      if (!mhDaTai) { try { mh = (await taiMinhHoa()).cau; mhDaTai = true; } catch { /* vẫn dùng được câu hỏi thường gặp */ } }
+      el.vVb.textContent = String(dsVanBan().length);
+    } catch { hienLoiFaq(); }
+    el.thuLai.disabled = false;
+  });
+  el.anhDong.addEventListener('click', () => el.anh.close());
+  el.anh.addEventListener('close', () => { if (el.anh.traVe) el.anh.traVe.focus(); });
+  document.addEventListener('click', khiBam);
+  apDungTrangThai();
+  datPha('idle');
+  khiGo();
+  hopLanDau();
+
+  const [rf, rm, rt] = await Promise.allSettled([taiFaq(), taiMinhHoa(), taiJson('../trang-thai.json')]);
+  tt = docTrangThai(rt.status === 'fulfilled' ? rt.value : null);
+  apDungTrangThai();
+  if (rm.status === 'fulfilled') { mh = rm.value.cau; mhDaTai = true; }
+  if (rf.status === 'fulfilled') nhanFaq(rf.value); else hienLoiFaq();
+  const ds = dsVanBan();
+  el.vVb.textContent = String(ds.length);
+  try { hud = taoHud(el.canvas, ds); } catch { hud = null; /* lớp trang trí, lỗi thì bỏ qua */ }
+}
+
+khoiDong();
