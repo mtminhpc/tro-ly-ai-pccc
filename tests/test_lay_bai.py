@@ -287,6 +287,22 @@ def test_bai_roi_khoi_danh_sach_thi_xoa_than_bai_va_anh(tmp_path):
     assert giu.exists(), "ảnh thân bài còn dùng thì giữ"
 
 
+def test_anh_than_bai_loi_lan_dau_lan_sau_ghi_lai_co(tmp_path):
+    kho = lam_kho(tmp_path)
+    t = TaiGia()
+
+    def anh_loi(url):
+        raise OSError("mạng ngắt")
+
+    assert lay_tin.chay(kho, t.tai_trang, anh_loi, bay_gio=BAY_GIO, nghi=0) == 0
+    tep = next((kho / "thu" / "du-lieu" / "tin").glob("*.json"))
+    a = next(k for k in json.loads(tep.read_text(encoding="utf-8"))["khoi"] if k["loai"] == "anh")
+    assert (a["rong"], a["cao"]) == (0, 0)
+    assert lay_tin.chay(kho, t.tai_trang, TaiGia().tai_anh, bay_gio=BAY_GIO, nghi=0) == 0
+    a = next(k for k in json.loads(tep.read_text(encoding="utf-8"))["khoi"] if k["loai"] == "anh")
+    assert (a["rong"], a["cao"]) == (960, 640), "tải được ảnh thì ghi lại cỡ"
+
+
 def test_chi_anh_tai_lai_anh_than_bai(tmp_path):
     kho = lam_kho(tmp_path)
     assert lay_tin.chay(kho, TaiGia().tai_trang, TaiGia().tai_anh, bay_gio=BAY_GIO, nghi=0) == 0

@@ -137,7 +137,8 @@ test('Tin tức và Hướng dẫn: mỗi mục có khung đọc bài (ẩn), da
   for (const [muc, tien] of [['tin-pccc', 'tin'], ['huong-dan', 'hd']]) {
     const s = html.slice(html.indexOf(`id="${muc}"`), html.indexOf('</section>', html.indexOf(`id="${muc}"`)));
     assert.match(s, new RegExp(`<div class="ds-khoi" id="${tien}-khoi">`));
-    assert.match(s, new RegExp(`<article class="bai" id="${tien}-bai" hidden aria-live="polite"></article>`));
+    assert.match(s, new RegExp(`<article class="bai" id="${tien}-bai" hidden aria-labelledby="${tien}-bai-t"></article>`));
+    assert.ok(!/<article class="bai"[^>]*aria-live/.test(s), "khung bài không aria-live (trình đọc không đọc liền cả bài)");
   }
 });
 

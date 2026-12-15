@@ -646,9 +646,17 @@ def chep_bai(kho, theo_muc, tai_trang, tai_anh, nghi, bay_gio):
                     _ghi_json(f, b)
                     log(f"Đã chép bài {muc}/{t['ma']}.json")
             else:  # bài đã có: chỉ tải ảnh còn thiếu (vd. bộ đệm ảnh của workflow trống)
+                doi = False
                 for k in b["khoi"]:
                     if k["loai"] == "anh":
-                        _anh_than_bai(thu_anh, k, tai_anh, nghi)
+                        co = _anh_than_bai(thu_anh, k, tai_anh, nghi)
+                        # lần chép đầu tải ảnh lỗi thì cỡ còn 0: tải được rồi thì ghi lại cỡ (tránh nhảy bố cục)
+                        if co and (k.get("rong"), k.get("cao")) != co and not (k.get("rong") or k.get("cao")):
+                            k["rong"], k["cao"] = co
+                            doi = True
+                if doi:
+                    _ghi_json(f, b)
+                    log(f"Đã ghi cỡ ảnh cho bài {muc}/{t['ma']}.json")
             if b is None:
                 continue
             da[t["ma"]] = b

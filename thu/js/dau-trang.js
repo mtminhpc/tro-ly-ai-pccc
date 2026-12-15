@@ -254,12 +254,15 @@ function moBai(muc, ma) {
   bai.replaceChildren();
   const cho = document.createElement('p');
   cho.className = 'ds-tin-tt';
+  cho.setAttribute('role', 'status'); // khung bài không còn aria-live: chỉ dòng trạng thái được đọc
+  cho.tabIndex = -1;
   cho.textContent = 'Đang tải bài…';
   bai.appendChild(cho);
   muc_.scrollIntoView({ block: 'start' });
   c.tai().then((d) => {
     const g = phan(muc, 'gio');
     if (g) g.textContent = gioDuLieu(d.capNhat);
+    if (phien !== phienDoc) return;
     const t = d.tin.find((x) => x.ma === ma);
     if (!t) {
       cho.textContent = 'Không thấy bài này (bài cũ đã rời danh sách). ';
@@ -267,6 +270,7 @@ function moBai(muc, ma) {
       a.href = `#${muc}`;
       a.textContent = 'Xem danh sách';
       cho.appendChild(a);
+      cho.focus({ preventScroll: true });
       return;
     }
     return fetch(duongBai(muc, ma), { cache: 'no-cache' })
@@ -308,10 +312,13 @@ function moVanBan() {
       if (!d.vanBan.length) { tt.textContent = 'Chưa có danh sách văn bản. Mời xem lại sau.'; return; }
       tt.hidden = true;
       let loai = '';
+      let hen = 0;
       const ve = () => {
         const n = veVanBan(khung, d.vanBan, { q: loc ? loc.value : '', loai });
         if (thanh) veThanhLoai(thanh, d.vanBan, loai);
-        if (dem) dem.textContent = n === d.vanBan.length ? `${n} văn bản` : `Đang hiện ${n}/${d.vanBan.length} văn bản`;
+        // #vb-dem là aria-live: chờ ngừng gõ ~300ms mới báo số, tránh trình đọc màn hình nói dồn mỗi phím
+        clearTimeout(hen);
+        if (dem) hen = setTimeout(() => { dem.textContent = n === d.vanBan.length ? `${n} văn bản` : `Đang hiện ${n}/${d.vanBan.length} văn bản`; }, 300);
       };
       if (cong) cong.hidden = false;
       loc?.addEventListener('input', ve);

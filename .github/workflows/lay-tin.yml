@@ -93,7 +93,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir _site
-          git ls-files -z -- . ':!:tests' ':!:tools' ':!:.github' | xargs -0 cp --parents -t _site --
+          git ls-files -z -- . ':!:tests' ':!:tools' ':!:.github' ':!:package.json' ':!:pytest.ini' ':!:.gitignore' | xargs -0 cp --parents -t _site --
           mkdir -p _site/thu/anh/tin
           find thu/anh/tin -maxdepth 1 -name '*.webp' -exec cp -t _site/thu/anh/tin {} +
           echo "Anh tin: $(ls _site/thu/anh/tin | wc -l)"
