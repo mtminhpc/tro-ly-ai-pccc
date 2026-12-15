@@ -49,7 +49,6 @@ const el = {
   kq: $('#ket-qua'), moTa: $('#mo-ta'), sugg: $('#tinh-huong .sugg-g'),
   tamNgung: $('#tam-ngung'), tnT: $('#tn-t'),
   stNhan: $('#st-nhan'), stLich: $('#st-lich'), stKho: $('#st-kho'),
-  vGio: $('[data-v="gio"]'), vVb: $('[data-v="vb"]'), vFaq: $('[data-v="faq"]'), vState: $('[data-v="state"]'),
   faq: $('#faq'), faqSub: $('#faq-sub'), loc: $('#loc'), ftabs: $('.ftabs'), demFaq: $('#dem-faq'), xemHet: $('#xem-het'),
   dsFaq: $('#ds-faq'), faqLoi: $('#faq-loi'), thuLai: $('#thu-lai'), faqTrong: $('#faq-trong'), hoiCauNay: $('#hoi-cau-nay'),
   chDoi: $('#ch-doi'), denFaq: $('#den-faq'),
@@ -110,10 +109,8 @@ function apDungTrangThai() {
   el.khung.classList.toggle('is-paused', tt.tamDung);
   el.stNhan.textContent = tt.tamDung ? 'Tạm ngưng' : 'Thử nghiệm';
   el.stLich.textContent = tt.gioMo ? `Lịch hoạt động: ${tt.gioMo}` : 'Lịch hoạt động: sẽ thông báo';
-  el.vGio.textContent = tt.gioMo || 'sẽ thông báo';
   if (tt.khoCapNhatDen) { el.stKho.textContent = `Kho cập nhật đến ngày ${ngayVN(tt.khoCapNhatDen)}`; el.stKho.hidden = false; }
   else el.stKho.hidden = true;
-  datNhanTrangThai();
 
   // Khối "Cần hỏi ngay?": không có số, địa chỉ thì ghi đang cập nhật
   const v = el.chDoi.querySelector('.off-v');
@@ -133,13 +130,8 @@ function apDungTrangThai() {
   el.tnT.textContent = tt.thongBao || 'Tạm ngưng';
   if (tt.tamDung) el.moTa.hidden = true;
 }
-function datNhanTrangThai() {
-  const c = el.khung.classList;
-  el.vState.textContent = tt.tamDung ? 'tạm ngưng' : c.contains('is-search') ? 'đang tra cứu' : c.contains('is-answer') ? 'đã trả lời' : 'minh hoạ';
-}
 function datPha(p) {
   for (const x of ['idle', 'search', 'answer']) el.khung.classList.toggle('is-' + x, x === p);
-  datNhanTrangThai();
 }
 
 /* ---------- Nút tình huống và lưới chủ đề ---------- */
@@ -224,7 +216,6 @@ function nhanFaq(d) {
   faqDaTai = true;
   el.faqLoi.hidden = true;
   el.faqSub.innerHTML = (faqMau ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : `<span class="badge">${CHECK}Đã duyệt</span>`) + '<span>Trả lời sẵn, xem không cần gửi câu hỏi.</span>';
-  el.vFaq.textContent = String(faq.length);
   veTabs();
   veFaq();
 }
@@ -299,10 +290,24 @@ function gui(e) {
   const n = dsVanBan().length;
   datBuoc(0, n);
   hud?.bat();
-  hud?.ghi(`nhận câu hỏi · ${q.length} ký tự`);
-  sau(400, () => hud?.ghi('kiểm số cá nhân · không có'));
-  sau(830, () => { datBuoc(1, n); hud?.ghi(`đối chiếu ${mh.length} câu minh hoạ`); });
-  sau(1660, () => { datBuoc(2, n); hud?.ghi('kiểm trích dẫn'); });
+  // Nhật ký (chỉ để xem): kể từng bước, từ trên xuống
+  const du = timMinhHoa(q, mh);
+  const soDoan = du ? (du.can_cu || []).length : 0;
+  const tenVb = du ? [...new Set((du.can_cu || []).map((k) => k.van_ban))].join(', ') : '';
+  const nk = hud?.nhatKy;
+  nk?.moi(q);
+  nk?.buoc('nhan', `${q.length} ký tự`);
+  sau(220, () => nk?.buoc('bodau'));
+  sau(440, () => nk?.buoc('loc', 'không có'));
+  sau(660, () => nk?.buoc('tim', `${n} văn bản`));
+  sau(830, () => {
+    datBuoc(1, n);
+    if (du) nk?.buoc('khop', `${soDoan} đoạn, ${tenVb}`, 'nong');
+    else nk?.buoc('khop', 'chưa thấy đoạn khớp', 'bo');
+  });
+  sau(1150, () => nk?.buoc('soan', du ? '' : 'bỏ qua', du ? '' : 'bo'));
+  sau(1660, () => datBuoc(2, n));
+  sau(2150, () => nk?.buoc('kiem', du ? `${soDoan}/${soDoan} khớp nguyên văn` : 'bỏ qua', du ? '' : 'bo'));
   sau(2500, () => xongHoi(q));
   // máy tính: đưa khung chờ vào màn; điện thoại: đưa dải phân tích lên đầu
   const ben = window.innerWidth > 760;
@@ -318,7 +323,7 @@ function xongHoi(q) {
   if (!kq) {
     traLoi = null;
     hud?.tat([]);
-    hud?.ghi('không khớp câu minh hoạ');
+    hud?.nhatKy.buoc('xong', 'mời xem câu hỏi thường gặp', 'bo');
     datPha('idle');
     el.kq.innerHTML = `<div class="miss" role="status"><p>${esc(BAO_KHONG_KHOP)}</p><button type="button" class="btn pri" data-act="den-faq">Xem câu hỏi thường gặp</button></div>`;
     el.kq.hidden = false;
@@ -329,8 +334,7 @@ function xongHoi(q) {
   traLoi = { kq, q, ma, gio };
   const dsMa = (kq.can_cu || []).map((k) => k.ma_van_ban);
   hud?.tat(dsMa);
-  hud?.ghi(`khớp câu minh hoạ ${kq.ma}`, true);
-  hud?.ghi('trả lời xong · hiện trọn một lần');
+  hud?.nhatKy.buoc('xong', `mã câu ${ma}`, 'nong');
   datPha('answer');
   el.kq.innerHTML = theTraLoiHTML(traLoi);
   el.kq.hidden = false;
@@ -612,7 +616,6 @@ async function khoiDong() {
     try {
       nhanFaq(await taiFaq());
       if (!mhDaTai) { try { const d = await taiMinhHoa(); mh = d.cau; mhMau = d.mau === true; mhDaTai = true; } catch { /* vẫn dùng được câu hỏi thường gặp */ } }
-      el.vVb.textContent = String(dsVanBan().length);
     } catch { hienLoiFaq(); }
     el.thuLai.disabled = false;
   });
@@ -630,7 +633,6 @@ async function khoiDong() {
   if (rm.status === 'fulfilled') { mh = rm.value.cau; mhMau = rm.value.mau === true; mhDaTai = true; }
   if (rf.status === 'fulfilled') nhanFaq(rf.value); else hienLoiFaq();
   const ds = dsVanBan();
-  el.vVb.textContent = String(ds.length);
   try { hud = taoHud(el.canvas, ds); } catch { hud = null; /* lớp trang trí, lỗi thì bỏ qua */ }
 }
 

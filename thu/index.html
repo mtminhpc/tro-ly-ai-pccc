@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex">
 <title>Tra cứu nhanh quy định PCCC</title>
 <link rel="icon" href="../favicon.png">
-<link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-serif-4-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/trang.css">
+<script type="module" src="js/dau-trang.js"></script>
 <script type="module" src="js/trang.js"></script>
 </head>
 <body>
@@ -26,28 +27,48 @@
     </div>
   </noscript>
 
-  <div class="bar" aria-hidden="true">
-    <div class="bar-id"><strong>Tra cứu nhanh quy định PCCC</strong><span>Bản thử nghiệm của Đội 24</span></div>
-    <div class="m"><span class="ml">giờ hoạt động</span><span class="mv" data-v="gio">sẽ thông báo</span></div>
-    <div class="m"><span class="ml">chế độ</span><span class="mv">minh hoạ</span></div>
-    <div class="m m-x"><span class="ml">văn bản đã nạp</span><span class="mv" data-v="vb">0</span></div>
-    <div class="m m-x"><span class="ml">câu thường gặp</span><span class="mv" data-v="faq">0</span></div>
-    <div class="m m-s"><span class="ml">trạng thái</span><span class="mv" data-v="state">minh hoạ</span></div>
-  </div>
+  <header class="dau" id="dau">
+    <div class="dau-band">
+      <img class="dau-logo" src="../logo-pccc-180.png" width="144" height="180" alt="Biểu trưng lực lượng Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ">
+      <p class="dau-ten"><span class="dau-tren">PHÒNG CẢNH SÁT PCCC VÀ CNCH</span><span class="dau-duoi"><span>ĐỘI CHỮA CHÁY VÀ CỨU NẠN,</span> <span>CỨU HỘ KHU VỰC 24</span></span></p>
+    </div>
+    <nav class="menu" aria-label="Mục chính">
+      <button type="button" class="menu-mo" id="menu-mo" aria-expanded="false" aria-controls="menu-ds">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Danh mục</span>
+      </button>
+      <ul class="menu-ds" id="menu-ds">
+        <li><a href="#tro-ly" aria-current="page">Trợ lý tra cứu</a></li>
+        <li><button type="button" data-muc="Tin tức PCCC" aria-controls="sap-co" aria-expanded="false">Tin tức PCCC</button></li>
+        <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="sap-co" aria-expanded="false">Văn bản pháp luật</button></li>
+        <li><button type="button" data-muc="Hướng dẫn an toàn" aria-controls="sap-co" aria-expanded="false">Hướng dẫn an toàn</button></li>
+      </ul>
+    </nav>
+    <div class="sap-co" id="sap-co" hidden>
+      <p class="sap-co-t" id="sap-co-t" tabindex="-1">Mục này sắp có.</p>
+      <p class="sap-co-s">Trong lúc chờ, bạn vẫn dùng được Trợ lý tra cứu ngay bên dưới hoặc xem câu hỏi thường gặp.</p>
+      <div class="btn-row"><button type="button" class="btn" data-act="den-faq">Xem câu hỏi thường gặp</button><button type="button" class="btn" id="sap-co-dong">Đóng</button></div>
+    </div>
+    <div class="tin">
+      <p class="tin-ngay"><time id="ngay"></time></p>
+      <div class="tin-chay" id="chu-chay" role="region" aria-label="Thông báo của Đội">
+        <div class="tin-vung"><div class="tin-ray"><ul class="tin-ds"><li>Khi có cháy, gọi ngay 114.</li></ul></div></div>
+        <button type="button" class="tin-dung" id="tin-dung" hidden>Dừng chữ chạy</button>
+      </div>
+    </div>
+  </header>
 
   <div class="an" aria-hidden="true"><div class="an-in">
     <div class="stage"><canvas></canvas><div class="tags"></div></div>
-    <div class="strip">
-      <div class="cell cell-log"><p class="ch"><span>nhật ký</span></p><ol class="log"></ol></div>
-      <div class="cell cell-bars"><p class="ch"><span>độ khớp</span></p><div class="bars"></div></div>
-      <div class="cell"><p class="ch"><span>đoạn đã quét</span></p><div class="matrix"></div></div>
-    </div>
+    <dl class="doc">
+      <div class="ro"><dt>Đang tra</dt><dd data-ro="vb">chưa có câu hỏi</dd></div>
+      <div class="ro"><dt>Đoạn tìm thấy</dt><dd data-ro="doan">chưa có</dd></div>
+    </dl>
+    <div class="nk"><p class="nk-h">Nhật ký tra cứu</p><div class="log"></div></div>
     <p class="an-cap">Hình minh hoạ cách hệ thống sẽ tra văn bản. Chỉ để xem, không cần bấm.</p>
   </div></div>
 
-  <main class="qa" aria-labelledby="tieu-de"><div class="qa-in">
+  <main class="qa" id="tro-ly" aria-labelledby="tieu-de"><div class="qa-in">
     <header class="qa-head">
-      <p class="org">PHÒNG CẢNH SÁT PCCC VÀ CNCH - ĐỘI CHỮA CHÁY VÀ CỨU NẠN, CỨU HỘ KHU VỰC 24</p>
       <h1 class="qa-t" id="tieu-de">Tra cứu nhanh quy định PCCC</h1>
       <p class="qa-s">trả lời tự động, có kiểm tra trích dẫn</p>
       <p class="qa-note">Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan</p>

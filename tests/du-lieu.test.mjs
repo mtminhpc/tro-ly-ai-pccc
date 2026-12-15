@@ -34,3 +34,14 @@ test('trang-thai.json đủ trường', () => {
   for (const k of ['tam_dung', 'gio_mo', 'thong_bao', 'dien_thoai_doi', 'dia_chi_doi', 'kho_cap_nhat_den']) assert.ok(k in t, k);
   assert.equal(typeof t.tam_dung, 'boolean');
 });
+
+test('chu-chay.json đúng khuôn', () => {
+  const d = doc('../thu/du-lieu/chu-chay.json');
+  assert.match(d.cap_nhat, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(Array.isArray(d.dong) && d.dong.length > 0, 'có dòng');
+  for (const x of d.dong) {
+    assert.ok(typeof x.chu === 'string' && x.chu.trim(), 'chu');
+    assert.ok(typeof x.nguon === 'string' && x.nguon.trim(), 'nguon');
+    assert.doesNotMatch(x.chu, /https?:\/\//, 'không có đường dẫn ngoài');
+  }
+});

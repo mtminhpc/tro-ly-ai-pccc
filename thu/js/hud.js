@@ -1,9 +1,11 @@
 // Lớp phân tích trang trí (canvas mạng sợi hội tụ). Chỉ để xem: khung chứa đặt aria-hidden.
-// taoHud(canvas, dsVanBan) -> { bat, tat, chieuSang, ghi }
+// taoHud(canvas, dsVanBan) -> { bat, tat, chieuSang, nhatKy }
 //   bat()             : vào trạng thái đang tìm (sợi sáng dần, hội tụ)
 //   tat(dsMa?)        : hết tìm; dsMa là các ma_van_ban làm căn cứ (sáng lên), bỏ trống thì về nghỉ
 //   chieuSang(ma)     : làm sáng văn bản có ma_van_ban tương ứng trong chốc lát
-//   ghi(chu, nong?)   : thêm một dòng vào ô nhật ký (nếu có)
+//   nhatKy.moi(cau)   : mở một lượt tra cứu mới trong nhật ký (các bước chờ, xếp từ trên xuống)
+//   nhatKy.buoc(khoa, chiTiet, kieu?) : đánh dấu một bước xong, có giờ; kieu 'nong' | 'bo'
+// Nhật ký và hai dòng "Đang tra", "Đoạn tìm thấy" nằm trong .an (aria-hidden), chỉ để xem.
 
 const TEAL = [95, 227, 208], FIRE = [255, 122, 26], WARM = [255, 214, 170], ICE = [215, 255, 247], TXT = [184, 210, 204], FIRE2 = [255, 168, 104];
 const MONO = "'JetBrains Mono', Consolas, monospace";
@@ -32,8 +34,8 @@ export function taoHud(canvas, dsVanBan) {
   let tagsEl = stage.querySelector('.tags');
   if (!tagsEl) { tagsEl = document.createElement('div'); tagsEl.className = 'tags'; stage.appendChild(tagsEl); }
   const logEl = an.querySelector('.log');
-  const barsEl = an.querySelector('.bars');
-  const matEl = an.querySelector('.matrix');
+  const roVb = an.querySelector('[data-ro="vb"]');
+  const roDoan = an.querySelector('[data-ro="doan"]');
 
   const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let Q = ((window.matchMedia && window.matchMedia('(max-width: 760px)').matches) || (navigator.hardwareConcurrency || 8) <= 4) ? 0.65 : 1;
@@ -77,13 +79,6 @@ export function taoHud(canvas, dsVanBan) {
     hub: tag('hợp nhất', 'đang đối chiếu', { minor: true }),
   };
   const docTags = docs.map((d, i) => ({ i, t: tag(ngan(d.nhan, 28), 'căn cứ', { ma: d.ma }) }));
-
-  // dải dưới: độ khớp và ô đã quét (trang trí)
-  const bars = [], cells = [];
-  if (barsEl) for (let i = 0; i < 14; i++) { const b = document.createElement('i'); barsEl.appendChild(b); bars.push(b); }
-  if (matEl) for (let i = 0; i < 40; i++) { const c = document.createElement('i'); matEl.appendChild(c); cells.push(c); }
-  const BARS_F = [0.41, 0.92, 0.22, 0.64, 0.88, 0.15, 0.36, 0.81, 0.28, 0.55, 0.19, 0.47, 0.12, 0.31];
-  const HOT_CELLS = [5, 17, 29];
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -283,40 +278,28 @@ export function taoHud(canvas, dsVanBan) {
     if (!running && !document.hidden) { running = true; requestAnimationFrame(loop); }
   }
 
+  // Hai dòng đọc: đang tra văn bản nào, tìm thấy bao nhiêu đoạn
+  let roT = 0;
+  function datRo(vbChu, doanChu) {
+    if (roVb && vbChu != null) roVb.textContent = vbChu;
+    if (roDoan && doanChu != null) roDoan.textContent = doanChu;
+  }
   function setStrip(mode) {
-    if (stripT) { clearInterval(stripT); stripT = 0; }
-    const r = rng(9);
+    if (roT) { clearInterval(roT); roT = 0; }
     if (mode === 'search') {
-      const tick = () => {
-        const p = clamp(P.st / 2.2, 0, 1);
-        bars.forEach((b, i) => {
-          const v = lerp(0.1 + Math.random() * 0.5, BARS_F[i], p) + (Math.random() - 0.5) * 0.12 * (1 - p);
-          b.style.height = (clamp(v, 0.03, 1) * 100).toFixed(1) + '%';
-          b.classList.toggle('hot', BARS_F[i] > 0.8 && P.heat > 0.5);
-        });
-        cells.forEach((c, i) => {
-          const hot = HOT_CELLS.includes(i) && P.heat > 0.5;
-          c.classList.toggle('hot', hot);
-          c.classList.toggle('on', !hot && Math.random() < 0.15 + p * 0.5);
-          c.classList.remove('dim');
-        });
-      };
-      tick();
-      if (!RM.matches) stripT = setInterval(() => { if (!document.hidden) tick(); }, 140);
+      datRo(vb.length ? vb[0].nhan : `${vb.length} văn bản`, 'đang tìm');
+      if (!RM.matches && vb.length > 1) {
+        let i = 0;
+        roT = setInterval(() => { if (document.hidden) return; i = (i + 1) % vb.length; datRo(vb[i].nhan, null); }, 380);
+      } else if (vb.length > 1) datRo(`${vb.length} văn bản`, null);
       return;
     }
-    const tl = mode === 'answer' && hotDocs.size > 0;
-    bars.forEach((b, i) => {
-      const v = tl ? BARS_F[i] : 0.05 + r() * 0.13;
-      b.style.height = (v * 100).toFixed(1) + '%';
-      b.classList.toggle('hot', tl && BARS_F[i] > 0.8);
-    });
-    cells.forEach((c, i) => {
-      const hot = tl && HOT_CELLS.includes(i), rv = r();
-      c.classList.toggle('hot', hot);
-      c.classList.toggle('dim', !hot && ((tl && rv < 0.6) || (!tl && rv < 0.14)));
-      c.classList.remove('on');
-    });
+    if (mode === 'answer') {
+      const ten = vb.filter((v) => hotDocs.has(v.ma)).map((v) => v.nhan);
+      datRo(ten.length ? ten.join(', ') : 'không thấy văn bản khớp', null);
+      return;
+    }
+    datRo('chưa có câu hỏi', 'chưa có');
   }
 
   function datTrangThai(s) {
@@ -326,17 +309,72 @@ export function taoHud(canvas, dsVanBan) {
     kick();
   }
 
-  function ghi(chu, nongLen) {
-    if (!logEl) return;
-    const li = document.createElement('li');
-    if (nongLen) li.className = 'hot';
-    const ts = document.createElement('span');
-    ts.className = 'ts'; ts.textContent = gio();
-    li.appendChild(ts);
-    li.appendChild(document.createTextNode(String(chu)));
-    logEl.appendChild(li);
-    while (logEl.children.length > 7) logEl.removeChild(logEl.firstChild);
+  // Nhật ký: mỗi lượt tra cứu là một khối, các bước xếp từ trên xuống, bước xong thì có giờ
+  const BUOC_NK = [
+    ['nhan', 'Nhận câu hỏi'],
+    ['bodau', 'Bỏ dấu, chuẩn hoá chữ'],
+    ['loc', 'Lọc số cá nhân'],
+    ['tim', 'Tìm trong văn bản'],
+    ['khop', 'Khớp đoạn'],
+    ['soan', 'Soạn trả lời'],
+    ['kiem', 'Kiểm trích dẫn'],
+    ['xong', 'Xong'],
+  ];
+  let khoi = null;
+  const cuonXuong = () => { if (logEl) logEl.scrollTop = logEl.scrollHeight; };
+  function taoKhoi(tieuDe, cho) {
+    if (!logEl) return null;
+    const k = document.createElement('section');
+    k.className = 'nk-k' + (cho ? ' cho' : '');
+    const h = document.createElement('p');
+    h.className = 'nk-q';
+    h.textContent = tieuDe;
+    k.appendChild(h);
+    const ol = document.createElement('ol');
+    const dong = {};
+    for (const [khoa, nhan] of BUOC_NK) {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="nk-ts">--:--:--</span><span class="nk-t"><b></b><span></span></span>';
+      li.querySelector('b').textContent = nhan;
+      ol.appendChild(li);
+      dong[khoa] = li;
+    }
+    k.appendChild(ol);
+    logEl.appendChild(k);
+    return { k, h, dong, tieuDe, ket: '' };
   }
+  function thuGon(x) {
+    // khối cũ thu về một dòng tóm tắt để khối mới có chỗ
+    const li = x.dong.xong;
+    const gioXong = li.querySelector('.nk-ts').textContent;
+    x.k.classList.add('gon');
+    x.k.replaceChildren();
+    const p = document.createElement('p');
+    p.className = 'nk-tom';
+    p.innerHTML = '<span class="nk-ts"></span><span class="nk-t"></span>';
+    p.firstChild.textContent = gioXong;
+    p.lastChild.textContent = `${x.tieuDe} (${x.ket || 'dừng'})`;
+    x.k.appendChild(p);
+    while (logEl.children.length > 12) logEl.removeChild(logEl.firstChild);
+  }
+  const nhatKy = {
+    moi(cau) {
+      if (!logEl) return;
+      if (khoi && khoi.k.classList.contains('cho')) { khoi.k.remove(); khoi = null; }
+      if (khoi) thuGon(khoi);
+      khoi = taoKhoi(`“${ngan(String(cau), 60)}”`, false);
+      cuonXuong();
+    },
+    buoc(khoa, chiTiet, kieu) {
+      if (!khoi || !khoi.dong[khoa]) return;
+      const li = khoi.dong[khoa];
+      li.className = 'xong' + (kieu ? ' ' + kieu : '') + (RM.matches ? '' : ' moi');
+      li.querySelector('.nk-ts').textContent = gio();
+      li.querySelector('.nk-t > span').textContent = chiTiet ? ': ' + chiTiet : '';
+      if (khoa === 'xong') khoi.ket = chiTiet || '';
+      cuonXuong();
+    },
+  };
 
   // theo dõi kích thước, tab ẩn, vùng nhìn
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
@@ -348,8 +386,8 @@ export function taoHud(canvas, dsVanBan) {
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { W = 0; resize(); });
 
-  ghi(`chỉ mục ${vb.length} văn bản · sẵn sàng`);
-  ghi('chế độ minh hoạ · AI chưa mở');
+  // Lúc đầu: một khối chờ cho biết các bước sẽ chạy khi có câu hỏi
+  khoi = taoKhoi('Chờ câu hỏi. Kho minh hoạ có ' + vb.length + ' văn bản; AI chưa mở cho người dân.', true);
   setStrip('idle');
   resize();
 
@@ -361,6 +399,7 @@ export function taoHud(canvas, dsVanBan) {
     tat(dsMa) {
       hotDocs = new Set((dsMa || []).filter((m) => daCo.has(m)));
       datTrangThai(hotDocs.size || (dsMa && dsMa.length) ? 'answer' : 'idle');
+      if (P.state === 'answer') datRo(null, `${dsMa.length} đoạn`);
     },
     chieuSang(maVanBan) {
       const until = performance.now() + 1800;
@@ -376,6 +415,6 @@ export function taoHud(canvas, dsVanBan) {
       kick();
       if (RM.matches) setTimeout(renderStatic, 1850);
     },
-    ghi,
+    nhatKy,
   };
 }
