@@ -10,7 +10,7 @@
 //   Turnstile và gọi Worker SAU khi đã đồng ý. Bản này chưa làm vì là bản trình diễn, không gọi AI thật,
 //   không gửi dữ liệu đi đâu.
 
-export const PHIEN_BAN_DLCN = 'DLCN-v2';
+export const PHIEN_BAN_DLCN = 'DLCN-v3';
 export const KHOA_DLCN = 'dong_y_dlcn';
 const CHUA_CO_LIEN_HE = '(đang cập nhật)';
 

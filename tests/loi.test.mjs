@@ -85,3 +85,9 @@ test('trang-thai.json: không công bố số điện thoại Đội, có tình 
   assert.ok(!t.dien_thoai_doi);
   assert.equal(t.tinh_trang, 'Đang nâng cấp');
 });
+
+test('trang-thai.json: giờ dự kiến Board 15/12', async () => {
+  const { dongLich } = await import('../thu/js/loi.js');
+  const t = JSON.parse(readFileSync(new URL('../trang-thai.json', import.meta.url), 'utf8'));
+  assert.equal(dongLich(docTrangThai(t)), 'Lịch hoạt động dự kiến: từ 8h00 đến 12h00 và 15h00 đến 17h00 hằng ngày');
+});

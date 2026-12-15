@@ -162,7 +162,7 @@ test('hộp: dưới 190 chữ (bản 2 thêm câu dặn Board 15/12), đủ n�
   assert.ok(soChu < 190, `hộp có ${soChu} chữ`);
   for (const s of [
     'Thông báo về dữ liệu cá nhân',
-    'Anthropic (Hoa Kỳ)', 'Cloudflare (Hoa Kỳ)',
+    'Chỉ thu địa chỉ IP', 'lưu nội bộ, không gửi cho AI', 'không chứa thông tin cá nhân',
     'lưu tối đa 30 ngày', 'không kèm địa chỉ IP', 'tự xoá sau 24 giờ',
     'Bên chịu trách nhiệm dữ liệu: nhóm vận hành thử nghiệm',
     'Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15', 'Nghị định 356/2025/NĐ-CP',
@@ -172,6 +172,7 @@ test('hộp: dưới 190 chữ (bản 2 thêm câu dặn Board 15/12), đủ n�
     '(đang cập nhật)',
   ]) assert.ok(chu.includes(s), s);
   assert.ok(!/Đội Chữa cháy|Đội CC/.test(chu), 'bên chịu trách nhiệm không phải Đội');
+  assert.ok(!/mã trình duyệt/.test(chu), 'Board 15/12: chỉ thu IP');
   assert.ok(!/<a[\s>]|https?:/.test(hopHtml), 'không liên kết ngoài');
 });
 
@@ -203,7 +204,7 @@ test('mã: ghi chú Giai đoạn 2 phải ghi đồng ý ở máy chủ (NĐ 356
   assert.match(s, /Giai đoạn 2/);
   assert.match(s, /Nghị định 356|NĐ 356/);
   assert.match(s, /Điều 6/);
-  assert.equal(PHIEN_BAN_DLCN, 'DLCN-v2');
+  assert.equal(PHIEN_BAN_DLCN, 'DLCN-v3');
 });
 
 test('hộp DLCN bản 2: dặn tuyệt đối không nhập thông tin cá nhân, liên hệ email Board', () => {
