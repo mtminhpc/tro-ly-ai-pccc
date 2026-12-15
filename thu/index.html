@@ -30,7 +30,7 @@
   <header class="dau" id="dau">
     <div class="dau-band">
       <img class="dau-logo" src="../logo-pccc-180.png" width="144" height="180" alt="Biểu trưng lực lượng Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ">
-      <p class="dau-ten"><span class="dau-tren">PHÒNG CẢNH SÁT PCCC VÀ CNCH</span><span class="dau-duoi"><span>ĐỘI CHỮA CHÁY VÀ CỨU NẠN,</span> <span>CỨU HỘ KHU VỰC 24</span></span></p>
+      <p class="dau-ten"><span class="dau-tren">PHÒNG CẢNH SÁT PCCC VÀ CNCH</span><span class="dau-duoi"><span>ĐỘI CHỮA CHÁY VÀ CỨU NẠN,</span> <span>CỨU HỘ KHU VỰC 24</span></span><span class="dau-thu">Trang thử nghiệm tra cứu quy định PCCC — không phải cổng thông tin chính thức</span></p>
     </div>
     <nav class="menu" aria-label="Mục chính">
       <button type="button" class="menu-mo" id="menu-mo" aria-expanded="false" aria-controls="menu-ds">
@@ -38,9 +38,9 @@
       </button>
       <ul class="menu-ds" id="menu-ds">
         <li><a href="#tro-ly" aria-current="page">Trợ lý tra cứu</a></li>
-        <li><button type="button" data-muc="Tin tức PCCC" aria-controls="sap-co" aria-expanded="false">Tin tức PCCC</button></li>
-        <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="sap-co" aria-expanded="false">Văn bản pháp luật</button></li>
-        <li><button type="button" data-muc="Hướng dẫn an toàn" aria-controls="sap-co" aria-expanded="false">Hướng dẫn an toàn</button></li>
+        <li><button type="button" data-muc="Tin tức PCCC" aria-controls="sap-co" aria-expanded="false">Tin tức PCCC <span class="menu-sap">(sắp có)</span></button></li>
+        <li><button type="button" data-muc="Văn bản pháp luật" aria-controls="sap-co" aria-expanded="false">Văn bản pháp luật <span class="menu-sap">(sắp có)</span></button></li>
+        <li><button type="button" data-muc="Hướng dẫn an toàn" aria-controls="sap-co" aria-expanded="false">Hướng dẫn an toàn <span class="menu-sap">(sắp có)</span></button></li>
       </ul>
     </nav>
     <div class="sap-co" id="sap-co" hidden>
@@ -50,8 +50,8 @@
     </div>
     <div class="tin">
       <p class="tin-ngay"><time id="ngay"></time></p>
-      <div class="tin-chay" id="chu-chay" role="region" aria-label="Thông báo của Đội">
-        <div class="tin-vung"><div class="tin-ray"><ul class="tin-ds"><li>Khi có cháy, gọi ngay 114.</li></ul></div></div>
+      <div class="tin-chay" id="chu-chay" role="region" aria-label="Nhắc an toàn">
+        <div class="tin-vung"><div class="tin-ray"><ul class="tin-ds"><li>Không để xe, hàng hoá chắn lối thoát nạn.</li></ul></div></div>
         <button type="button" class="tin-dung" id="tin-dung" hidden>Dừng chữ chạy</button>
       </div>
     </div>
@@ -63,7 +63,7 @@
       <div class="ro"><dt>Đang tra</dt><dd data-ro="vb">chưa có câu hỏi</dd></div>
       <div class="ro"><dt>Đoạn tìm thấy</dt><dd data-ro="doan">chưa có</dd></div>
     </dl>
-    <div class="nk"><p class="nk-h">Nhật ký tra cứu</p><div class="log"></div></div>
+    <div class="nk"><p class="nk-h">Nhật ký tra cứu (minh hoạ)</p><div class="log"></div></div>
     <p class="an-cap">Hình minh hoạ cách hệ thống sẽ tra văn bản. Chỉ để xem, không cần bấm.</p>
   </div></div>
 
@@ -89,7 +89,7 @@
       <p class="demo" id="nhan-mh">Chế độ minh hoạ, AI chưa mở cho người dân</p>
       <p class="ask-tip" id="goi-y">Nói rõ loại nhà và quy mô, ví dụ: nhà trọ 3 tầng, 10 phòng.</p>
       <div class="ask-box">
-        <textarea id="cau-hoi" rows="3" maxlength="400" aria-describedby="nhan-mh goi-y rieng-tu dem" placeholder="Gõ câu hỏi bằng lời thường, như khi hỏi cán bộ…"></textarea>
+        <textarea id="cau-hoi" rows="2" maxlength="400" aria-describedby="nhan-mh goi-y rieng-tu dem" placeholder="Gõ câu hỏi bằng lời thường, như khi hỏi cán bộ…"></textarea>
         <button type="submit" class="send" id="gui">Gửi câu hỏi</button>
       </div>
       <div class="ask-meta"><span id="rieng-tu">Không nhập họ tên, số CCCD, địa chỉ, số điện thoại.</span><span class="cnt" id="dem">0/400 ký tự</span></div>
@@ -169,6 +169,7 @@
     <a class="off-114 dlg-114" href="tel:114">Đang có cháy? Gọi 114</a>
     <h2 class="dlg-t" id="ld-t">Trước khi dùng</h2>
     <ul class="dlg-l">
+      <li>Đây không phải trang chính thức của cơ quan.</li>
       <li>AI chưa mở cho người dân, đây là chế độ minh hoạ.</li>
       <li>Chỉ để tham khảo, không phải văn bản trả lời của cơ quan.</li>
       <li>Không nhập họ tên, số CCCD, địa chỉ, số điện thoại.</li>

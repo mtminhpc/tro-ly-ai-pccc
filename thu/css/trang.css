@@ -63,6 +63,7 @@ button:disabled{cursor:not-allowed}
 .dau-ten{margin:0;display:flex;flex-direction:column;gap:3px;min-width:0}
 .dau-tren{font:600 17px/1.3 var(--sans);letter-spacing:.05em;color:#FFE3A1}
 .dau-duoi{font:700 28px/1.2 var(--sans);letter-spacing:.01em;color:#fff;text-wrap:balance}
+.dau-thu{margin-top:3px;font:400 16px/1.4 var(--sans);color:#FFF3F0}
 
 .menu{display:flex;align-items:stretch;background:var(--kem);border-bottom:1px solid var(--kem-d);padding:0 16px}
 .menu-mo{display:none}
@@ -71,6 +72,7 @@ button:disabled{cursor:not-allowed}
 .menu-ds a[aria-current="page"]{color:var(--do);border-bottom-color:var(--do)}
 .menu-ds a:hover,.menu-ds button:hover{color:var(--do)}
 .menu-ds button[aria-expanded="true"]{color:var(--do);background:#F5E2BA}
+.menu-sap{margin-left:6px;font:400 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink2)}
 .menu :focus-visible{outline-offset:-3px}
 
 .sap-co{padding:14px 24px 16px;background:#FFF8E8;border-bottom:1px solid var(--kem-d)}
@@ -85,7 +87,9 @@ button:disabled{cursor:not-allowed}
 .tin-ray{display:flex;width:max-content}
 .tin-chay.chay .tin-ray{animation:tin-chay var(--tg,40s) steps(var(--buoc,1200)) infinite}
 .tin-chay.chay .tin-vung{cursor:pointer}
-.tin-vung:hover .tin-ray,.tin-chay.dung .tin-ray{animation-play-state:paused}
+@media (hover:hover){.tin-vung:hover .tin-ray{animation-play-state:paused}}
+.tin-chay:focus-within .tin-ray,.tin-chay.dung .tin-ray{animation-play-state:paused}
+.tin-chay.chay-ep .tin-ray{animation-play-state:running}
 @keyframes tin-chay{to{transform:translateX(-50%)}}
 .tin-ds{display:flex;flex:none;list-style:none;margin:0;padding:0}
 .tin-ds li{display:flex;align-items:center;gap:10px;padding-right:56px;white-space:nowrap;font:500 16.5px/1.4 var(--sans);color:var(--ink)}
@@ -96,6 +100,7 @@ button:disabled{cursor:not-allowed}
 .tin-dung{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;margin:4px 12px 4px 4px;padding:0 14px;border:1.5px solid var(--edge2);border-radius:4px;background:#fff;font:600 16px/1.2 var(--sans);color:var(--ink)}
 .tin-dung svg{width:16px;height:16px;flex:none;fill:currentColor}
 .tin-dung:hover{border-color:var(--do);color:var(--do)}
+.tin-dung .nd-ngan{display:none}
 
 /* ===== Phần phân tích (vẻ HUD, cột trái) ===== */
 .an{grid-area:an;background:#000;color:var(--dk);min-width:0}
@@ -126,17 +131,17 @@ button:disabled{cursor:not-allowed}
 .nk-q{margin:0 0 4px;color:#DCEAE6}
 .nk-k ol{list-style:none;margin:0;padding:0}
 .nk-k li,.nk-tom{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;margin:0;padding:1px 0}
-.nk-ts{font:15px/1.5 var(--mono);color:#3F5651;font-variant-numeric:tabular-nums}
+.nk-ts{font:15px/1.5 var(--mono);color:#7FB3A9;font-variant-numeric:tabular-nums}
 .nk-t b{font-weight:500}
 .nk-k li.xong{color:#CFE3DE}
-.nk-k li.xong .nk-ts{color:#7FB3A9}
+.nk-k li.xong .nk-ts{color:#A9DCD2}
 .nk-k li.nong,.nk-k li.nong .nk-ts{color:var(--fire-t)}
 .nk-k li.bo{color:#93A6A2}
 .nk-k li.moi{animation:nk-vao .35s ease-out}
 @keyframes nk-vao{from{opacity:0;transform:translateY(-4px)}}
 .nk-k.gon{padding:3px 0}
 .nk-tom{color:#7F9A94}
-.nk-tom .nk-ts{color:#4E6A65}
+.nk-tom .nk-ts{color:#7FB3A9}
 .an-cap{flex:none;display:none;margin:0;padding:10px 14px 12px;border-top:1px solid var(--line);font:16px/1.5 var(--sans);color:#A9BDB8}
 
 /* ===== Khu hỏi (nền giấy) ===== */
@@ -369,8 +374,12 @@ button:disabled{cursor:not-allowed}
   .proto{box-shadow:none}
   .sos{font-size:16.5px;gap:10px}
   .sos b{font-size:21px}
-  .dau-band{justify-content:flex-start;gap:12px;padding:10px 16px 10px}
-  .dau-logo{width:40px;height:50px}
+  /* logo + tên Đội một khối; dòng "trang thử nghiệm" chạy hết bề ngang dải đỏ */
+  .dau-band{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:10px;row-gap:1px;align-items:start;padding:7px 12px 8px}
+  .dau-logo{grid-row:1/3;width:36px;height:45px;margin-top:3px}
+  .dau-ten{display:contents}
+  .dau-tren,.dau-duoi{grid-column:2}
+  .dau-thu{grid-column:1/-1;margin-top:3px;line-height:1.3}
   .dau-tren{font-size:16px;letter-spacing:.02em}
   .dau-duoi{font-size:16.5px;line-height:1.3}
   .dau-duoi > span{display:inline-block}
@@ -380,19 +389,27 @@ button:disabled{cursor:not-allowed}
   .sap-co{grid-area:sap}
   .tin{display:contents}
   .tin-ngay{grid-area:ngay;display:flex;align-items:center;justify-content:flex-end;padding:0 16px 0 8px;border-right:0;background:var(--kem);border-bottom:1px solid var(--kem-d)}
-  .tin-chay{grid-area:chay;background:#fff;border-bottom:1px solid var(--rule)}
+  .tin-chay{grid-area:chay;min-height:44px;background:#fff;border-bottom:1px solid var(--rule)}
+  .tin-chay.tinh{height:52px}
+  .tin-chay.tinh .tin-vung{-webkit-mask-image:none;mask-image:none}
+  .tin-chay.tinh .tin-ray{width:auto}
+  .tin-chay.tinh .tin-ds{flex:1 1 auto;min-width:0}
+  .tin-chay.tinh .tin-ds li.hien{font-size:16px;line-height:1.35;padding:2px 6px 2px 0}
+  .tin-chay.tinh .tin-ds li.hien{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-left:20px;position:relative}
+  .tin-chay.tinh .tin-ds li.hien::before{position:absolute;left:2px;top:9px}
   .menu{grid-area:menu;position:relative;padding:0}
-  .menu-mo{display:flex;align-items:center;gap:10px;min-height:48px;min-width:48px;padding:0 16px;background:none;border:0;font:600 16px/1.2 var(--sans);color:var(--ink)}
+  .menu-mo{display:flex;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 16px;background:none;border:0;font:600 16px/1.2 var(--sans);color:var(--ink)}
   .menu-mo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .menu-mo[aria-expanded="true"]{color:var(--do)}
   .menu-ds{display:none;position:absolute;left:0;width:100vw;top:100%;z-index:7;flex-direction:column;background:var(--kem);border-bottom:2px solid var(--kem-d);box-shadow:0 8px 16px rgba(0,0,0,.12)}
   .menu-ds.mo{display:flex}
-  .menu-ds a,.menu-ds button{width:100%;min-height:50px;padding:0 20px;border-bottom:1px solid var(--kem-d);border-left:4px solid transparent}
+  .menu-ds a,.menu-ds button{width:100%;min-height:48px;padding:0 20px;border-bottom:1px solid var(--kem-d);border-left:4px solid transparent}
   .menu-ds a[aria-current="page"]{border-bottom-color:var(--kem-d);border-left-color:var(--do)}
   .sap-co{padding:12px 16px 14px}
   .tin-vung{padding-left:16px}
-  .tin-dung{margin-right:8px;padding:0 12px}
-  .tin-dung span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tin-dung{margin:0 8px 0 4px;padding:0 10px;gap:6px}
+  .tin-dung .nd-dai{display:none}
+  .tin-dung .nd-ngan{display:inline}
   .tag{font-size:9.5px;padding:2px 5px 3px}
   .p1{grid-template-columns:minmax(0,1fr);grid-template-areas:"sos" "nojs" "dau" "an" "qa" "faq" "help" "foot"}
   .p1 .an{border-right:0}
@@ -403,10 +420,16 @@ button:disabled{cursor:not-allowed}
   .p1.is-search .nk{display:flex;max-height:118px;padding:6px 16px 4px}
   .p1.is-search .nk-h,.p1.is-search .nk-q{display:none}
   .p1 .an-cap{display:none}
-  .qa,.p1 .qa{padding:20px 16px 26px}
-  .qa-t{font-size:26px}
-  .status{gap:6px 14px;font-size:16px}
-  .ask textarea{min-height:112px}
+  .qa,.p1 .qa{padding:12px 16px 26px}
+  .qa-t{font-size:24px}
+  .qa-s,.qa-note{line-height:1.4}
+  .status{flex-wrap:nowrap;gap:6px;margin-top:10px;padding:6px 0;font-size:16px;white-space:nowrap}
+  .st-b{padding:0 6px;flex:none}
+  .st-h{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .ask{margin-top:14px}
+  .demo{padding:6px 12px}
+  .ask-tip{margin:4px 0 8px}
+  .ask textarea{min-height:80px}
   .send{justify-self:stretch;min-height:56px;width:100%}
   .sugg-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sg{min-height:58px;padding:8px 10px}

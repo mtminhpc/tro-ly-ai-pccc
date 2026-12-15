@@ -1,7 +1,8 @@
 // Đầu trang kiểu cơ quan: ngày tháng, thanh mục, dòng chữ chạy.
 // Chữ chạy đọc du-lieu/chu-chay.json: {"cap_nhat":"YYYY-MM-DD","dong":[{"chu":"…","nguon":"…"}]}
 //   - dừng khi rê chuột, khi chạm, khi có tiêu điểm bàn phím, và có nút dừng (WCAG 2.2.2)
-//   - prefers-reduced-motion: đứng yên, hiện lần lượt từng dòng
+//   - prefers-reduced-motion hoặc màn hẹp (điện thoại): đứng yên, hiện lần lượt từng dòng
+//   - trường nguon giữ trong dữ liệu, không hiện ra
 //   - bước nhảy 30 khung hình/giây; trình duyệt tự dừng khi tab ẩn
 
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -12,6 +13,7 @@ const ICON_CHAY = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"
 const pad = (n) => String(n).padStart(2, '0');
 const $ = (s) => document.querySelector(s);
 const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const HEP = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
 
 /* ---------- Ngày tháng ---------- */
 function veNgay() {
@@ -28,10 +30,15 @@ function ganMenu() {
   if (!mo || !ds || !sap) return;
   const hep = window.matchMedia('(max-width: 760px)');
   const datMo = (m) => { mo.setAttribute('aria-expanded', String(m)); ds.classList.toggle('mo', m); };
-  mo.addEventListener('click', () => datMo(mo.getAttribute('aria-expanded') !== 'true'));
+  const dangMoMenu = () => mo.getAttribute('aria-expanded') === 'true';
+  const nav = mo.closest('nav');
+  mo.addEventListener('click', () => datMo(!dangMoMenu()));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mo.getAttribute('aria-expanded') === 'true') { datMo(false); mo.focus(); }
+    if (e.key === 'Escape' && dangMoMenu()) { datMo(false); mo.focus(); }
   });
+  // chạm hoặc chuyển tiêu điểm ra ngoài thanh mục thì đóng menu ☰
+  document.addEventListener('pointerdown', (e) => { if (dangMoMenu() && !nav.contains(e.target)) datMo(false); });
+  document.addEventListener('focusin', (e) => { if (dangMoMenu() && !nav.contains(e.target)) datMo(false); });
 
   const nutMuc = ds.querySelectorAll('button[data-muc]');
   const dongSap = (veNut) => {
@@ -59,12 +66,6 @@ function ganMenu() {
 function dongHTML(x) {
   const li = document.createElement('li');
   li.textContent = x.chu;
-  if (x.nguon) {
-    const n = document.createElement('span');
-    n.className = 'tin-ng';
-    n.textContent = x.nguon;
-    li.append(' ', n);
-  }
   return li;
 }
 
@@ -80,7 +81,9 @@ function chayChu(dong) {
   const datDung = (d) => {
     dung = d;
     vung.classList.toggle('dung', d);
-    nut.innerHTML = (d ? ICON_CHAY : ICON_DUNG) + `<span>${d ? 'Cho chữ chạy' : 'Dừng chữ chạy'}</span>`;
+    vung.classList.remove('chay-ep');
+    nut.innerHTML = (d ? ICON_CHAY : ICON_DUNG) +
+      (d ? '<span class="nd-dai">Cho chữ chạy</span><span class="nd-ngan">Chạy</span>' : '<span class="nd-dai">Dừng chữ chạy</span><span class="nd-ngan">Dừng</span>');
   };
 
   // Chạy: hai bản giống nhau nối đuôi, trượt nửa chiều dài thì quay về, không thấy chỗ nối
@@ -108,17 +111,21 @@ function chayChu(dong) {
     clearInterval(henDoi);
     if (li.length > 1) henDoi = setInterval(() => { if (dung || document.hidden) return; thu = (thu + 1) % li.length; hien(); }, DOI_DONG);
   }
-  const apDung = () => { clearInterval(henDoi); if (RM.matches) batTinh(); else batChay(); };
+  const dungYen = () => RM.matches || HEP.matches;
+  const apDung = () => { clearInterval(henDoi); if (dungYen()) batTinh(); else batChay(); };
 
   datDung(false);
   nut.hidden = false;
-  nut.addEventListener('click', () => datDung(!dung));
+  // có tiêu điểm trong vùng chữ chạy thì dừng; bấm "Cho chữ chạy" thì chạy lại dù nút còn tiêu điểm
+  nut.addEventListener('click', () => { const lai = dung; datDung(!dung); if (lai) vung.classList.add('chay-ep'); });
+  vung.addEventListener('focusout', (e) => { if (!vung.contains(e.relatedTarget)) vung.classList.remove('chay-ep'); });
   // chạm (điện thoại) hoặc bấm vào dòng chữ: dừng / chạy tiếp
   vung.querySelector('.tin-vung').addEventListener('click', () => datDung(!dung));
   if (RM.addEventListener) RM.addEventListener('change', apDung);
+  if (HEP.addEventListener) HEP.addEventListener('change', apDung);
   let henDo = 0;
-  window.addEventListener('resize', () => { clearTimeout(henDo); henDo = setTimeout(() => { if (!RM.matches) batChay(); }, 250); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!RM.matches) batChay(); });
+  window.addEventListener('resize', () => { clearTimeout(henDo); henDo = setTimeout(() => { if (!dungYen()) batChay(); }, 250); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!dungYen()) batChay(); });
   apDung();
 }
 
@@ -131,7 +138,7 @@ async function taiChuChay() {
       .filter((x) => x && typeof x.chu === 'string' && x.chu.trim())
       .map((x) => ({ chu: x.chu.trim(), nguon: typeof x.nguon === 'string' ? x.nguon.trim() : '' }));
     if (dong.length) chayChu(dong);
-  } catch { /* giữ dòng mặc định "Khi có cháy, gọi ngay 114." đứng yên */ }
+  } catch { /* giữ dòng mặc định trong index.html, đứng yên */ }
 }
 
 veNgay();
