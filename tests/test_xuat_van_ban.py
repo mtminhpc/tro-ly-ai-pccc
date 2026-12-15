@@ -131,7 +131,7 @@ def test_bo_so_dong_noi_bo_dang_phay_va_o_dong_ngoai_ngoac(tmp_path):
         dong(2, nhan_canh_bao="Bản chính thức — dùng để trích dẫn; bản chưa điền số ở dòng 101 chỉ tham khảo"),
     ])
     ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
-    assert ds["1/2024/QH15"]["nhan_canh_bao"] == "Có VB HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026): trợ lý ưu tiên trích bản hợp nhất"
+    assert ds["1/2024/QH15"]["nhan_canh_bao"] == "Có VB HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026)"
     assert ds["2/2024/QH15"]["nhan_canh_bao"] == "Bản chính thức — dùng để trích dẫn"
     for x in ds.values():
         assert "dòng" not in x["nhan_canh_bao"]
@@ -238,3 +238,11 @@ def test_dau_nhay_thang_doi_thanh_nhay_cong_de_json_khong_co_dau_gach_cheo(tmp_p
     x = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"][0]
     assert x["nhan_canh_bao"] == "Chỉ trích Mục 2.1.5 “An toàn cháy”"
     assert "\\" not in json.dumps(x, ensure_ascii=False)
+
+
+def test_bo_cau_dan_noi_bo_cho_tro_ly_va_cay_thu_muc(tmp_path):
+    p = ghi_csv(tmp_path, [dong(1, nhan_canh_bao=(
+        "CÓ VĂN BẢN HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026): trợ lý ưu tiên trích bản hợp nhất nhưng ghi số hiệu gốc "
+        "NĐ 189/2025/NĐ-CP (kèm số VBHN); bản gốc trong cây chưa hợp nhất"))])
+    x = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"][0]
+    assert x["nhan_canh_bao"] == "CÓ VĂN BẢN HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026)"

@@ -54,8 +54,15 @@ _BO_TEP = [
 ]
 
 
+# câu dặn nội bộ (cho trợ lý, về cây thư mục) không hiện cho người dân
+_BO_DAN = [
+    re.compile(r":\s*trợ lý\b[^;]*?(?=;|$)"),
+    re.compile(r";?\s*bản gốc trong cây[^;]*?(?=;|$)"),
+]
+
+
 def bo_dong_noi_bo(s: str) -> str:
-    for r in _BO_DONG + _BO_TEP:
+    for r in _BO_DONG + _BO_TEP + _BO_DAN:
         s = r.sub("", s)
     return re.sub(r"\s+", " ", s).strip()
 
