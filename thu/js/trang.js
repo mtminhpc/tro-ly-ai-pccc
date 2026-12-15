@@ -31,7 +31,6 @@ const DONG_DUOI = 'Công cụ tham khảo thử nghiệm, không phải văn b�
 const DISC_NGAN = 'Nội dung do hệ thống trí tuệ nhân tạo tổng hợp từ văn bản quy phạm pháp luật, chỉ có giá trị tham khảo, không phải ý kiến trả lời hay hướng dẫn chính thức của cơ quan nhà nước. Đề nghị đối chiếu văn bản gốc.';
 const BAO_KHONG_KHOP = 'Trợ lý AI đang thử nghiệm, mời xem câu hỏi thường gặp';
 const CAM_ON_GY = 'Cảm ơn. Chế độ minh hoạ: góp ý chưa được ghi nhận.';
-const KHOA_DA_HIEU = 'tlpccc-da-hieu';
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.8 3.8 7.2-8.3"/></svg>';
 
 const $ = (s) => document.querySelector(s);
@@ -52,7 +51,6 @@ const el = {
   faq: $('#faq'), faqSub: $('#faq-sub'), loc: $('#loc'), ftabs: $('.ftabs'), demFaq: $('#dem-faq'), xemHet: $('#xem-het'),
   dsFaq: $('#ds-faq'), faqLoi: $('#faq-loi'), thuLai: $('#thu-lai'), faqTrong: $('#faq-trong'), hoiCauNay: $('#hoi-cau-nay'),
   chDoi: $('#ch-doi'), denFaq: $('#den-faq'),
-  lanDau: $('#lan-dau'), daHieu: $('#da-hieu'),
   anh: $('#anh'), anhXem: $('#anh-xem'), anhTai: $('#anh-tai'), anhDong: $('#anh-dong'),
 };
 
@@ -582,18 +580,6 @@ function khiBam(e) {
   }
 }
 
-/* ---------- Hộp lần dùng đầu ---------- */
-function hopLanDau() {
-  let daHieu = false;
-  try { daHieu = localStorage.getItem(KHOA_DA_HIEU) === '1'; } catch { /* trình duyệt chặn lưu */ }
-  if (daHieu || !el.lanDau.showModal) return;
-  el.lanDau.showModal();
-  el.daHieu.addEventListener('click', () => {
-    try { localStorage.setItem(KHOA_DA_HIEU, '1'); } catch { /* bỏ qua */ }
-    el.lanDau.close();
-  });
-}
-
 /* ---------- Khởi động ---------- */
 async function khoiDong() {
   veTinhHuong();
@@ -625,7 +611,6 @@ async function khoiDong() {
   apDungTrangThai();
   datPha('idle');
   khiGo();
-  hopLanDau();
 
   const [rf, rm, rt] = await Promise.allSettled([taiFaq(), taiMinhHoa(), taiJson('../trang-thai.json')]);
   tt = docTrangThai(rt.status === 'fulfilled' ? rt.value : null);

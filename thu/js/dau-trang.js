@@ -1,6 +1,6 @@
 // Đầu trang kiểu cơ quan: ngày tháng, thanh mục, dòng chữ chạy.
 // Chữ chạy đọc du-lieu/chu-chay.json: {"cap_nhat":"YYYY-MM-DD","dong":[{"chu":"…","nguon":"…"}]}
-//   - dừng khi rê chuột, khi chạm, khi có tiêu điểm bàn phím, và có nút dừng (WCAG 2.2.2)
+//   - dừng khi rê chuột, khi chạm, khi có tiêu điểm bàn phím (vùng chữ chạy tabindex=0) — WCAG 2.2.2
 //   - prefers-reduced-motion hoặc màn hẹp (điện thoại): đứng yên, hiện lần lượt từng dòng
 //   - trường nguon giữ trong dữ liệu, không hiện ra
 //   - bước nhảy 30 khung hình/giây; trình duyệt tự dừng khi tab ẩn
@@ -8,12 +8,11 @@
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const TOC_DO = 55; // điểm ảnh mỗi giây
 const DOI_DONG = 6000; // chế độ đứng yên: đổi dòng sau 6 giây
-const ICON_DUNG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>';
-const ICON_CHAY = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2l10 6-10 6z"/></svg>';
 const pad = (n) => String(n).padStart(2, '0');
 const $ = (s) => document.querySelector(s);
 const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 const HEP = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
+const HOVER = window.matchMedia ? window.matchMedia('(hover: hover)') : { matches: false };
 
 /* ---------- Ngày tháng ---------- */
 function veNgay() {
@@ -70,8 +69,8 @@ function dongHTML(x) {
 }
 
 function chayChu(dong) {
-  const vung = $('#chu-chay'), ray = vung?.querySelector('.tin-ray'), nut = $('#tin-dung');
-  if (!vung || !ray || !nut || !dong.length) return;
+  const vung = $('#chu-chay'), ray = vung?.querySelector('.tin-ray');
+  if (!vung || !ray || !dong.length) return;
   const ds = document.createElement('ul');
   ds.className = 'tin-ds';
   dong.forEach((x) => ds.appendChild(dongHTML(x)));
@@ -81,9 +80,6 @@ function chayChu(dong) {
   const datDung = (d) => {
     dung = d;
     vung.classList.toggle('dung', d);
-    vung.classList.remove('chay-ep');
-    nut.innerHTML = (d ? ICON_CHAY : ICON_DUNG) +
-      (d ? '<span class="nd-dai">Cho chữ chạy</span><span class="nd-ngan">Chạy</span>' : '<span class="nd-dai">Dừng chữ chạy</span><span class="nd-ngan">Dừng</span>');
   };
 
   // Chạy: hai bản giống nhau nối đuôi, trượt nửa chiều dài thì quay về, không thấy chỗ nối
@@ -109,18 +105,17 @@ function chayChu(dong) {
     const hien = () => li.forEach((x, i) => x.classList.toggle('hien', i === thu));
     hien();
     clearInterval(henDoi);
-    if (li.length > 1) henDoi = setInterval(() => { if (dung || document.hidden) return; thu = (thu + 1) % li.length; hien(); }, DOI_DONG);
+    if (li.length > 1) henDoi = setInterval(() => { if (dung || dangGiu() || document.hidden) return; thu = (thu + 1) % li.length; hien(); }, DOI_DONG);
   }
   const dungYen = () => RM.matches || HEP.matches;
+  const dangGiu = () => vung.matches(':focus-within') || (HOVER.matches && vung.matches(':hover'));
   const apDung = () => { clearInterval(henDoi); if (dungYen()) batTinh(); else batChay(); };
 
-  datDung(false);
-  nut.hidden = false;
-  // có tiêu điểm trong vùng chữ chạy thì dừng; bấm "Cho chữ chạy" thì chạy lại dù nút còn tiêu điểm
-  nut.addEventListener('click', () => { const lai = dung; datDung(!dung); if (lai) vung.classList.add('chay-ep'); });
-  vung.addEventListener('focusout', (e) => { if (!vung.contains(e.relatedTarget)) vung.classList.remove('chay-ep'); });
-  // chạm (điện thoại) hoặc bấm vào dòng chữ: dừng / chạy tiếp
-  vung.querySelector('.tin-vung').addEventListener('click', () => datDung(!dung));
+  // Rê chuột, tiêu điểm bàn phím: dừng bằng CSS (:hover, :focus-within).
+  // Chạm hoặc bấm vào vùng chữ: dừng; chạm/bấm ra ngoài hoặc rời tiêu điểm thì chạy tiếp.
+  vung.addEventListener('pointerdown', () => datDung(true));
+  vung.addEventListener('focusout', () => datDung(false));
+  document.addEventListener('pointerdown', (e) => { if (dung && !vung.contains(e.target)) datDung(false); });
   if (RM.addEventListener) RM.addEventListener('change', apDung);
   if (HEP.addEventListener) HEP.addEventListener('change', apDung);
   let henDo = 0;
