@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-15T20:07:19+07:00",
+ "cap_nhat": "2026-12-15T20:23:51+07:00",
  "van_ban": [
   {
    "so_hieu": "40/2026/QH16",
@@ -145,6 +145,17 @@
    "linh_vuc": "PCCC"
   },
   {
+   "so_hieu": "58/2026/NĐ-CP",
+   "loai": "Nghị định",
+   "co_quan": "Chính phủ",
+   "ngay_ban_hanh": "13/02/2026",
+   "ngay_hieu_luc": "15/03/2026",
+   "mo_ta": "Sửa đổi, bổ sung một số điều của các nghị định về điều kiện an ninh, trật tự ngành nghề kinh doanh có điều kiện (NĐ 96/2016), quản lý và sử dụng con dấu (NĐ 99/2016), quản lý, sử dụng pháo (NĐ 137/2020), NĐ 154/2024 (Luật Cư trú, Luật Căn cước). Điều 3 sửa NĐ 137/2020: các Điều 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20; bãi bỏ khoản 3 Điều 12",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI NĐ 137/2020/NĐ-CP (pháo; Điều 3 NĐ 58) và NĐ 96/2016, NĐ 99/2016, NĐ 154/2024 — dùng kèm NĐ 137; NĐ 58/2026 sửa tiếp các điều NĐ 56/2023 đã sửa",
+   "linh_vuc": "PCCC"
+  },
+  {
    "so_hieu": "296/2025/NĐ-CP",
    "loai": "Nghị định",
    "co_quan": "Chính phủ",
@@ -174,7 +185,7 @@
    "ngay_hieu_luc": "01/07/2025",
    "mo_ta": "Quy định chi tiết về thẩm quyền xử phạt VPHC (hướng dẫn Luật XLVPHC)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 311/2026/NĐ-CP (06/08/2026; hiệu lực 26/09/2026; sửa Điều 6, Điều 7, khoản 5 Điều 8, Điều 11, Điều 16, Điều 17 NĐ 189). VBHN 02/VBHN-BTP (21/08/2026) chưa tải — đối chiếu VB sửa đổi trước khi trích",
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 311/2026/NĐ-CP (06/08/2026; hiệu lực 26/09/2026; sửa Điều 6, Điều 7, khoản 5 Điều 8, Điều 11, Điều 16, Điều 17 NĐ 189). CÓ VĂN BẢN HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026): trợ lý ưu tiên trích bản hợp nhất nhưng ghi số hiệu gốc NĐ 189/2025/NĐ-CP (kèm số VBHN); bản gốc trong cây chưa hợp nhất",
    "linh_vuc": "PCCC"
   },
   {
@@ -222,6 +233,17 @@
    "linh_vuc": "PCCC"
   },
   {
+   "so_hieu": "56/2023/NĐ-CP",
+   "loai": "Nghị định",
+   "co_quan": "Chính phủ",
+   "ngay_ban_hanh": "24/07/2023",
+   "ngay_hieu_luc": "15/08/2023",
+   "mo_ta": "Sửa đổi, bổ sung một số điều của NĐ 96/2016 (điều kiện ANTT ngành nghề kinh doanh có điều kiện), NĐ 99/2016 (con dấu), NĐ 137/2020 (pháo). Điều 3 sửa NĐ 137/2020: khoản 4 Điều 10; khoản 8 Điều 11; khoản 2, 3 Điều 12; khoản 3 Điều 13; khoản 1 và bổ sung khoản 4 Điều 15; Điều 16; Điều 18; Điều 22; thay Phụ lục I-IV",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "ĐÃ BỊ SỬA TIẾP bởi NĐ 58/2026/NĐ-CP ở nhiều điều sửa NĐ 137/2020 (Điều 10, 11, 12, 13, 15, 16, 18) — đối chiếu NĐ 58/2026 trước khi trích; dùng kèm NĐ 137",
+   "linh_vuc": "PCCC"
+  },
+  {
    "so_hieu": "118/2021/NĐ-CP",
    "loai": "Nghị định",
    "co_quan": "Chính phủ",
@@ -251,18 +273,7 @@
    "ngay_hieu_luc": "11/01/2021",
    "mo_ta": "Quản lý, sử dụng pháo",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 56/2023/NĐ-CP và NĐ 58/2026/NĐ-CP (13/02/2026; về pháo) - cả hai CHƯA có trong cây/kho và chưa tải (khi trích phải nêu chưa đối chiếu) — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
-  },
-  {
-   "so_hieu": "30/2020/NĐ-CP",
-   "loai": "Nghị định",
-   "co_quan": "Chính phủ",
-   "ngay_ban_hanh": "05/03/2020",
-   "ngay_hieu_luc": "05/03/2020",
-   "mo_ta": "Về công tác văn thư",
-   "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 56/2023/NĐ-CP (Điều 3) và NĐ 58/2026/NĐ-CP (Điều 3); cả hai đã có trong cây. Bản gốc chưa hợp nhất; NĐ 58/2026 sửa tiếp nhiều điều NĐ 56/2023 đã sửa (Điều 10, 11, 12, 13, 15, 16, 18) — đối chiếu cả hai VB sửa đổi, ưu tiên NĐ 58/2026, trước khi trích",
    "linh_vuc": "PCCC"
   },
   {
@@ -464,6 +475,17 @@
    "linh_vuc": "PCCC"
   },
   {
+   "so_hieu": "QCVN 01:2019/BCA (TT 52/2019/TT-BCA)",
+   "loai": "QCVN-TCVN",
+   "co_quan": "Bộ Công an",
+   "ngay_ban_hanh": "31/10/2019",
+   "ngay_hieu_luc": "18/12/2019",
+   "mo_ta": "Hệ thống PCCC cho kho chứa, cảng xuất nhập, trạm phân phối khí đốt (bản chính thức, gồm Thông tư ban hành 52/2019/TT-BCA và toàn văn QCVN)",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "Bản chính thức QCVN 01:2019/BCA kèm TT 52/2019/TT-BCA — dùng để trích dẫn; bản chưa điền số chỉ tham khảo",
+   "linh_vuc": "PCCC"
+  },
+  {
    "so_hieu": "QCVN 17:2018/BXD (TT 04/2018/TT-BXD)",
    "loai": "QCVN-TCVN",
    "co_quan": "Bộ Xây dựng",
@@ -471,7 +493,7 @@
    "ngay_hieu_luc": "01/11/2018",
    "mo_ta": "Xây dựng và lắp đặt phương tiện quảng cáo ngoài trời",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "LĨNH VỰC KHÁC (ngoài PCCC chính, có nội dung liên quan PCCC) - theo hiệu lực của văn bản",
+   "nhan_canh_bao": "Lĩnh vực khác — chỉ trích điều khoản PCCC: Mục 2.1.5 “An toàn cháy” (an toàn PCCC, thoát nạn, cứu hộ cứu nạn khi đặt biển quảng cáo); các mục chiếu sáng, cấp điện, chống sét có yêu cầu chống cháy nổ",
    "linh_vuc": "Lĩnh vực khác"
   },
   {

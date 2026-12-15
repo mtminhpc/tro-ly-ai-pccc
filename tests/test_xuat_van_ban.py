@@ -125,6 +125,18 @@ def test_bo_so_dong_noi_bo_cua_bang_phan_loai(tmp_path):
     assert ds["3/2024/QH15"]["nhan_canh_bao"] == "Luật 42/2026/QH16 (từ 01/03/2027) — đối chiếu"
 
 
+def test_bo_so_dong_noi_bo_dang_phay_va_o_dong_ngoai_ngoac(tmp_path):
+    p = ghi_csv(tmp_path, [
+        dong(1, nhan_canh_bao="Có VB HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026, dòng 231): trợ lý ưu tiên trích bản hợp nhất"),
+        dong(2, nhan_canh_bao="Bản chính thức — dùng để trích dẫn; bản chưa điền số ở dòng 101 chỉ tham khảo"),
+    ])
+    ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
+    assert ds["1/2024/QH15"]["nhan_canh_bao"] == "Có VB HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026): trợ lý ưu tiên trích bản hợp nhất"
+    assert ds["2/2024/QH15"]["nhan_canh_bao"] == "Bản chính thức — dùng để trích dẫn; bản chưa điền số chỉ tham khảo"
+    for x in ds.values():
+        assert "dòng" not in x["nhan_canh_bao"]
+
+
 def test_sap_xep_theo_loai_roi_ngay_ban_hanh_moi_truoc(tmp_path):
     p = ghi_csv(tmp_path, [
         dong(1, loai="Thông tư", so_hieu="T-cu", ngay_ban_hanh="01/01/2020"),
@@ -151,3 +163,10 @@ def test_cli_khong_co_van_ban_nao_thi_bao_loi_khong_ghi_tep(tmp_path):
     ra = tmp_path / "van-ban.json"
     assert xuat_van_ban.main([str(p), "--ra", str(ra)]) != 0
     assert not ra.exists()
+
+
+def test_dau_nhay_thang_doi_thanh_nhay_cong_de_json_khong_co_dau_gach_cheo(tmp_path):
+    p = ghi_csv(tmp_path, [dong(1, nhan_canh_bao='Chỉ trích Mục 2.1.5 "An toàn cháy"')])
+    x = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"][0]
+    assert x["nhan_canh_bao"] == "Chỉ trích Mục 2.1.5 “An toàn cháy”"
+    assert "\\" not in json.dumps(x, ensure_ascii=False)

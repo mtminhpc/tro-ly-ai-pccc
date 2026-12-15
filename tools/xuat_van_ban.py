@@ -38,6 +38,8 @@ _DONG = r"(?:xem |ở )?dòng \d+(?:, \d+)*"
 _BO_DONG = [
     re.compile(r"\s*\(" + _DONG + r"\)"),             # "(dòng 23, 92)", "(xem dòng 60)"
     re.compile(r";\s*(?:[^;()]*?\s)?" + _DONG + r"(?=\))"),  # "(TT 09/2023; dòng 39, 40)", "(…; QCVN 10 ở dòng 38, 41)"
+    re.compile(r",\s*" + _DONG + r"(?=\))"),           # "(21/08/2026, dòng 231)"
+    re.compile(r"\s+" + _DONG + r"(?=[\s.,;:)]|$)"),   # "bản chưa điền số ở dòng 101 chỉ tham khảo"
 ]
 
 
@@ -48,7 +50,9 @@ def bo_dong_noi_bo(s: str) -> str:
 
 
 def _sach(s) -> str:
-    return re.sub(r"\s+", " ", s or "").strip()
+    s = re.sub(r"\s+", " ", s or "").strip()
+    # nháy thẳng -> nháy cong: JSON không có dấu gạch chéo thoát, chữ hiển thị đẹp hơn
+    return re.sub(r'"([^"]*)"', r"“\1”", s).replace('"', "”")
 
 
 def _nhan(d: dict) -> bool:
