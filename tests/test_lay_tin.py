@@ -180,9 +180,11 @@ def test_chay_ghi_tin_json_dung_luoc_do(tmp_path):
     assert d["nguon"] == {"ten": "Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM", "trang": GOC}
     assert 1 <= len(d["tin"]) <= 30
     for t in d["tin"]:
-        assert set(t) == {"ma", "tieu_de", "ngay", "don_vi", "tom_tat", "lien_ket", "anh", "khu_vuc_24"}
+        assert set(t) == {"ma", "tieu_de", "ngay", "don_vi", "tom_tat", "lien_ket", "anh", "anh_goc", "khu_vuc_24"}
         assert t["lien_ket"].startswith(GOC)
         assert t["anh"] == f"anh/tin/{t['ma']}.webp"
+        # nguồn ảnh (để --chi-anh tải lại khi ảnh không nằm trong Git)
+        assert t["anh_goc"].startswith(GOC + "image/")
         f = kho / "thu" / t["anh"]
         assert f.exists() and f.stat().st_size <= 60 * 1024
     ngay = [t["ngay"] for t in d["tin"]]
@@ -290,9 +292,16 @@ def test_kiem_khuon_bat_loi():
         "cap_nhat": "2026-12-15T14:00:00+07:00",
         "nguon": {"ten": "x", "trang": GOC},
         "tin": [{"ma": "abcdef012345", "tieu_de": "T", "ngay": "2026-12-14T10:03:00+07:00", "don_vi": "",
-                 "tom_tat": "", "lien_ket": GOC + "w/a", "anh": "", "khu_vuc_24": False}],
+                 "tom_tat": "", "lien_ket": GOC + "w/a", "anh": "", "anh_goc": "", "khu_vuc_24": False}],
     }
     assert lay_tin.kiem_khuon(tot) == []
+    co_anh = json.loads(json.dumps(tot))
+    co_anh["tin"][0]["anh_goc"] = GOC + "image/journal/article?img_id=1&t=2"
+    assert lay_tin.kiem_khuon(co_anh) == []
+    for xau_goc in ("https://trang-la.example.com/image/a.jpg", GOC + "w/a", "http://pccc-congan.hochiminhcity.gov.vn/image/a"):
+        xau = json.loads(json.dumps(tot))
+        xau["tin"][0]["anh_goc"] = xau_goc
+        assert lay_tin.kiem_khuon(xau), xau_goc
     xau = json.loads(json.dumps(tot))
     xau["tin"][0]["lien_ket"] = "https://trang-la.example.com/w/a"
     assert lay_tin.kiem_khuon(xau)
@@ -308,6 +317,104 @@ def test_kiem_khuon_bat_loi():
     xau = json.loads(json.dumps(tot))
     xau["tin"] = xau["tin"] * 31
     assert lay_tin.kiem_khuon(xau)
+
+
+# ---------- --chi-anh: ảnh không nằm trong Git, tải lại theo tin.json đã có ----------
+
+def kho_co_tin_mat_anh(tmp_path):
+    """Kho có tin.json do chay() ghi, rồi xoá hết ảnh (như bản checkout mới trên GitHub Actions)."""
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    for f in (kho / "thu" / "anh" / "tin").glob("*.webp"):
+        f.unlink()
+    return kho
+
+
+def test_chi_anh_tai_lai_anh_theo_tin_json_khong_sua_tin_json(tmp_path):
+    kho = kho_co_tin_mat_anh(tmp_path)
+    f = kho / "thu" / "du-lieu" / "tin.json"
+    truoc = f.read_bytes()
+    d = json.loads(truoc)
+    dem = []
+
+    def tai_anh_dem(url):
+        dem.append(url)
+        return tai_anh_gia(url)
+
+    assert lay_tin.chi_anh(kho, tai_anh_dem, nghi=0) == 0
+    assert f.read_bytes() == truoc, "--chi-anh không được ghi tin.json"
+    assert sorted(dem) == sorted(t["anh_goc"] for t in d["tin"] if t["anh"])
+    for t in d["tin"]:
+        if t["anh"]:
+            a = kho / "thu" / t["anh"]
+            assert a.exists() and a.stat().st_size <= 60 * 1024
+            assert Image.open(a).size == (480, 320)
+
+
+def test_chi_anh_khong_tai_lai_anh_da_co(tmp_path):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    dem = []
+    assert lay_tin.chi_anh(kho, lambda u: dem.append(u) or anh_gia(800, 600), nghi=0) == 0
+    assert dem == []
+
+
+def test_chi_anh_bo_qua_tin_khong_co_anh(tmp_path):
+    kho = kho_co_tin_mat_anh(tmp_path)
+    f = kho / "thu" / "du-lieu" / "tin.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    d["tin"][0]["anh"] = ""  # tin.json ghi tin này không có ảnh: không tải
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    dem = []
+    assert lay_tin.chi_anh(kho, lambda u: dem.append(u) or anh_gia(800, 600), nghi=0) == 0
+    assert d["tin"][0]["anh_goc"] not in dem
+    assert not (kho / "thu" / "anh" / "tin" / f"{d['tin'][0]['ma']}.webp").exists()
+
+
+def test_chi_anh_anh_loi_thi_bo_qua_anh_do(tmp_path):
+    kho = kho_co_tin_mat_anh(tmp_path)
+    d = json.loads((kho / "thu" / "du-lieu" / "tin.json").read_text(encoding="utf-8"))
+    co_anh = [t for t in d["tin"] if t["anh"]]
+    hong = co_anh[0]["anh_goc"]
+
+    def tai(url):
+        if url == hong:
+            b = io.BytesIO()
+            Image.new("RGB", (40, 30), "red").save(b, "BMP")  # định dạng ngoài danh sách
+            return b.getvalue()
+        return anh_gia(800, 600)
+
+    assert lay_tin.chi_anh(kho, tai, nghi=0) == 0
+    thu = kho / "thu" / "anh" / "tin"
+    assert not (thu / f"{co_anh[0]['ma']}.webp").exists()
+    assert all((thu / f"{t['ma']}.webp").exists() for t in co_anh[1:])
+    assert not list(thu.glob("*.tam"))
+
+
+def test_chi_anh_tin_json_sai_khuon_thi_bao_loi_khong_tai(tmp_path):
+    kho = kho_co_tin_mat_anh(tmp_path)
+    f = kho / "thu" / "du-lieu" / "tin.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    d["tin"][0]["anh_goc"] = "https://trang-la.example.com/image/a.jpg"  # ngoài trang PC07
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    dem = []
+    assert lay_tin.chi_anh(kho, lambda u: dem.append(u) or anh_gia(800, 600), nghi=0) != 0
+    assert dem == []
+
+
+def test_chi_anh_khong_co_tin_json_thi_bao_loi(tmp_path):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chi_anh(kho, tai_anh_gia, nghi=0) != 0
+
+
+def test_main_chi_anh_dung_bo_tai_that(tmp_path, monkeypatch):
+    """--chi-anh đi qua tai_anh_that (chỉ host PC07, chặn chuyển hướng), không tải trang chuyên mục."""
+    kho = kho_co_tin_mat_anh(tmp_path)
+    dem = []
+    monkeypatch.setattr(lay_tin, "tai_anh_that", lambda u: dem.append(u) or anh_gia(800, 600))
+    monkeypatch.setattr(lay_tin, "tai_trang_that", lambda u: pytest.fail("--chi-anh không được tải trang tin"))
+    assert lay_tin.main(["--chi-anh", "--kho", str(kho), "--nghi", "0"]) == 0
+    assert dem and all(u.startswith(GOC + "image/") for u in dem)
 
 
 # ---------- An toàn tải: không đi theo chuyển hướng ra ngoài gốc ----------
@@ -370,13 +477,21 @@ def test_khong_di_theo_chuyen_huong_ra_ngoai_goc():
 
 
 def test_tin_json_trong_kho_dung_khuon():
-    """Tệp thật trong kho (lần chạy đầu trên máy, sau đó do workflow ghi)."""
+    """Tệp thật trong kho (do workflow ghi). Ảnh KHÔNG nằm trong Git (.gitignore): bản checkout mới
+    chưa có ảnh; ảnh nào đã tải về thư mục làm việc thì phải đúng cỡ và không thừa."""
     d = json.loads((KHO / "thu" / "du-lieu" / "tin.json").read_text(encoding="utf-8"))
     assert lay_tin.kiem_khuon(d) == []
     anh = {t["anh"].split("/")[-1] for t in d["tin"] if t["anh"]}
     for ten in anh:
         f = KHO / "thu" / "anh" / "tin" / ten
-        assert f.exists() and f.stat().st_size <= 60 * 1024
-        assert Image.open(f).size == (480, 320)
+        if f.exists():
+            assert f.stat().st_size <= 60 * 1024
+            assert Image.open(f).size == (480, 320)
     thua = {f.name for f in (KHO / "thu" / "anh" / "tin").glob("*")} - anh
     assert not thua, f"ảnh thừa: {thua}"
+
+
+def test_anh_tin_khong_nam_trong_git():
+    """Ảnh tin không commit (kho công khai, không tích ảnh trong lịch sử): thư mục ảnh bị .gitignore."""
+    dong = (KHO / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert "thu/anh/tin/" in dong

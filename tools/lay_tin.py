@@ -1,11 +1,16 @@
 """Lấy tin từ trang Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM cho trang thử (thu/).
 
 Chạy: python tools/lay_tin.py   (GitHub Actions chạy 4 lần/ngày, xem .github/workflows/lay-tin.yml)
+      python tools/lay_tin.py --chi-anh   (chỉ tải ảnh còn thiếu theo tin.json đã có; xem thử cục bộ,
+                                           hoặc workflow dùng khi lấy tin lỗi)
 
 - Đọc trang danh sách các chuyên mục (HTML render sẵn), mỗi tin là một div.card.
 - Chỉ nhận liên kết bắt đầu bằng GOC; bỏ mọi thẻ HTML, cắt độ dài.
 - Ảnh đại diện tải về máy chạy, cắt khung 3:2 rộng 480px, WebP ≤ 60KB, lưu thu/anh/tin/<mã>.webp.
   Trình duyệt người dân chỉ tải ảnh từ trang mình, không bao giờ từ trang PC07.
+- Ảnh KHÔNG commit vào Git (thu/anh/tin/ trong .gitignore; kho công khai, không tích ảnh trong lịch sử):
+  workflow tải lại mỗi lượt rồi triển khai GitHub Pages bằng artifact. tin.json ghi anh_goc (địa chỉ ảnh
+  trên trang PC07) để --chi-anh tải lại được; trình duyệt không dùng anh_goc.
 - Giữ 30 tin mới nhất, xoá ảnh của tin ngoài 30 tin đó.
 - Ra 0 tin hoặc dữ liệu sai khuôn: giữ nguyên tin.json cũ, thoát mã khác 0 (workflow báo lỗi).
 - Danh sách tin không đổi: không ghi lại tệp (không tạo commit thừa).
@@ -50,7 +55,7 @@ Image.MAX_IMAGE_PIXELS = ANH_DIEM_TOI_DA
 TIEU_DE_TOI_DA, DON_VI_TOI_DA, TOM_TAT_TOI_DA = 200, 120, 160
 NGUOI_DUNG = "tro-ly-ai-pccc-lay-tin (trang thu nghiem cong dong; 4 lan/ngay)"
 VN = timezone(timedelta(hours=7))
-TRUONG = ("ma", "tieu_de", "ngay", "don_vi", "tom_tat", "lien_ket", "anh", "khu_vuc_24")
+TRUONG = ("ma", "tieu_de", "ngay", "don_vi", "tom_tat", "lien_ket", "anh", "anh_goc", "khu_vuc_24")
 
 _THE = re.compile(r"<[^>]*>")
 _KY_TU_AN = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​-‏  ‪-‮⁠-⁩﻿]")
@@ -243,7 +248,7 @@ def kiem_khuon(d):
         if not isinstance(t, dict) or set(t) != set(TRUONG):
             loi.append(f"tin[{i}]: trường")
             continue
-        chuoi = all(isinstance(t[k], str) for k in TRUONG[:7])
+        chuoi = all(isinstance(t[k], str) for k in TRUONG if k != "khu_vuc_24")
         if not chuoi or not isinstance(t["khu_vuc_24"], bool):
             loi.append(f"tin[{i}]: kiểu")
             continue
@@ -260,6 +265,9 @@ def kiem_khuon(d):
             loi.append(f"tin[{i}]: lien_ket")
         if t["anh"] not in ("", f"anh/tin/{t['ma']}.webp"):
             loi.append(f"tin[{i}]: anh")
+        if t["anh_goc"] and (chi_nhan_lien_ket_pc07(t["anh_goc"], giu_tham_so=True) != t["anh_goc"]
+                             or not t["anh_goc"].startswith(GOC + "image/")):
+            loi.append(f"tin[{i}]: anh_goc")
         if t["khu_vuc_24"] != la_kv24(t["don_vi"], t["tieu_de"], t["tom_tat"]):
             loi.append(f"tin[{i}]: khu_vuc_24")
     return loi
@@ -273,6 +281,43 @@ def _doc_cu(tep):
         return d if not kiem_khuon(d) else None
     except (OSError, ValueError):
         return None
+
+
+def _co_anh(thu_anh, t, tai_anh, nghi):
+    """Ảnh <mã>.webp đã có, hoặc tải từ anh_goc thành công -> True. Lỗi thì ghi nhật ký, trả False."""
+    f = thu_anh / f"{t['ma']}.webp"
+    if f.exists():
+        return True
+    if not t["anh_goc"]:
+        return False
+    try:
+        if nghi:
+            time.sleep(nghi)
+        webp = xu_ly_anh(tai_anh(t["anh_goc"]))
+        tam = f.with_suffix(".tam")
+        tam.write_bytes(webp)
+        os.replace(tam, f)
+        return True
+    except Exception as e:
+        log(f"ảnh {t['ma']}: bỏ qua ({e})")
+        return False
+
+
+def chi_anh(kho, tai_anh, nghi=2.0):
+    """--chi-anh: tải ảnh còn thiếu theo tin.json ĐÃ CÓ (ảnh không nằm trong Git), không đọc trang tin,
+    không ghi tin.json. Dùng khi lấy tin lỗi để trang triển khai vẫn có ảnh.
+    tin.json sai khuôn (vd. anh_goc ngoài trang PC07) hoặc không có: không tải gì, thoát mã khác 0."""
+    kho = Path(kho)
+    d = _doc_cu(kho / "thu" / "du-lieu" / "tin.json")
+    if d is None:
+        log("LỖI: không có tin.json đúng khuôn — không tải ảnh")
+        return 3
+    thu_anh = kho / "thu" / "anh" / "tin"
+    thu_anh.mkdir(parents=True, exist_ok=True)
+    can = [t for t in d["tin"] if t["anh"]]
+    du = sum(_co_anh(thu_anh, t, tai_anh, nghi) for t in can)
+    log(f"--chi-anh: có {du}/{len(can)} ảnh")
+    return 0
 
 
 def chay(kho, tai_trang, tai_anh, bay_gio=None, nghi=2.0):
@@ -302,21 +347,8 @@ def chay(kho, tai_trang, tai_anh, bay_gio=None, nghi=2.0):
     thu_anh.mkdir(parents=True, exist_ok=True)
     tin = []
     for t in chon:
-        anh, f = "", thu_anh / f"{t['ma']}.webp"
-        if f.exists():
-            anh = f"anh/tin/{t['ma']}.webp"
-        elif t["anh_goc"]:
-            try:
-                if nghi:
-                    time.sleep(nghi)
-                webp = xu_ly_anh(tai_anh(t["anh_goc"]))
-                tam = f.with_suffix(".tam")
-                tam.write_bytes(webp)
-                os.replace(tam, f)
-                anh = f"anh/tin/{t['ma']}.webp"
-            except Exception as e:
-                log(f"ảnh {t['ma']}: bỏ qua ({e})")
-        tin.append({k: (anh if k == "anh" else t[k]) for k in TRUONG})
+        co = _co_anh(thu_anh, t, tai_anh, nghi)
+        tin.append({k: (f"anh/tin/{t['ma']}.webp" if co else "") if k == "anh" else t[k] for k in TRUONG})
 
     ra = {"cap_nhat": bay_gio.isoformat(), "nguon": {"ten": TEN_NGUON, "trang": GOC}, "tin": tin}
     loi = kiem_khuon(ra)
@@ -388,7 +420,11 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--kho", default=str(Path(__file__).resolve().parents[1]))
     p.add_argument("--nghi", type=float, default=2.0, help="giây nghỉ giữa các yêu cầu")
+    p.add_argument("--chi-anh", action="store_true",
+                   help="chỉ tải ảnh còn thiếu theo tin.json đã có (không lấy tin, không ghi tin.json)")
     a = p.parse_args(argv)
+    if a.chi_anh:
+        return chi_anh(a.kho, tai_anh_that, nghi=a.nghi)
     return chay(a.kho, tai_trang_that, tai_anh_that, nghi=a.nghi)
 
 

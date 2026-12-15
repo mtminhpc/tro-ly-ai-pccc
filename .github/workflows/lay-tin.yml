@@ -1,17 +1,28 @@
-# Lấy tin Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM cho trang thử (thu/).
-# 4 lần/ngày: 06:17, 10:17, 14:17, 18:17 giờ Việt Nam (UTC+7) và chạy tay được.
-# Phút 17 (không phải phút 0): giờ chẵn GitHub đông, lịch hay trễ hoặc bị bỏ.
-# Mã thông báo KHÔNG lưu khi checkout (persist-credentials: false); chỉ bước đẩy cuối cùng nhận mã.
-# Lỗi (0 tin, sai khuôn) thì lay_tin.py thoát mã khác 0: workflow báo đỏ, tin.json cũ giữ nguyên.
+# Lấy tin Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM cho trang thử (thu/) và triển khai GitHub Pages.
+# 4 lần/ngày: 06:17, 10:17, 14:17, 18:17 giờ Việt Nam (UTC+7), chạy tay được, và mỗi lần đẩy lên main
+# (sửa mã cũng dựng lại trang, kèm tải ảnh). Phút 17 (không phải phút 0): giờ chẵn GitHub đông, lịch hay trễ.
+#
+# Ảnh tin KHÔNG commit vào Git (kho công khai, không tích ảnh trong lịch sử; thu/anh/tin/ trong .gitignore):
+# mỗi lượt tải ảnh vào thư mục làm việc, chỉ commit tin.json (chữ) khi đổi, rồi dựng trang = các tệp của kho
+# (trừ tests, tools, .github) + ảnh vừa tải, triển khai bằng upload-pages-artifact + deploy-pages.
+#
+# !!! TRƯỚC KHI GỘP VÀO main: phải đổi Settings > Pages > Build and deployment > Source sang "GitHub Actions"
+# (Board hoặc Trưởng Ban làm, có xin phép). Nếu vẫn để "Deploy from a branch" thì trang dựng từ nhánh,
+# KHÔNG có ảnh tin (ảnh không nằm trong Git) và bước deploy-pages báo lỗi.
+#
+# Mã thông báo KHÔNG lưu khi checkout (persist-credentials: false); chỉ bước đẩy commit nhận mã.
+# Lấy tin lỗi (0 tin, sai khuôn): tin.json cũ giữ nguyên, bước --chi-anh tải lại ảnh theo tin.json cũ,
+# trang vẫn triển khai đủ ảnh, rồi bước cuối báo đỏ để người trực thấy.
 name: Lay tin PC07
 
 on:
   schedule:
     - cron: "17 23,3,7,11 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: lay-tin
@@ -21,6 +32,10 @@ jobs:
   lay-tin:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      lay_tin: ${{ steps.lay.outcome }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,17 +48,26 @@ jobs:
       - name: Cai thu vien
         run: python -m pip install -r tools/requirements.txt
 
+      - name: Kiem tra giao dien
+        run: node --test
+
       - name: Kiem tra
         run: python -m pytest -q
 
       - name: Lay tin
+        id: lay
+        continue-on-error: true
         run: python tools/lay_tin.py
 
-      - name: Commit neu co thay doi
+      - name: Lay tin loi thi tai lai anh theo tin.json cu
+        if: steps.lay.outcome == 'failure'
+        run: python tools/lay_tin.py --chi-anh
+
+      - name: Commit tin.json neu co thay doi
         env:
           MA_DAY: ${{ github.token }}
         run: |
-          git add thu/du-lieu/tin.json thu/anh/tin
+          git add thu/du-lieu/tin.json
           if git diff --cached --quiet; then
             echo "Khong co tin moi"
             exit 0
@@ -54,3 +78,37 @@ jobs:
           kho="https://x-access-token:${MA_DAY}@github.com/${GITHUB_REPOSITORY}.git"
           git pull --rebase "$kho" "$GITHUB_REF_NAME"
           git push "$kho" "HEAD:$GITHUB_REF_NAME"
+
+      - name: Dung trang (tep cua kho + anh vua tai)
+        run: |
+          rm -rf _site
+          mkdir _site
+          git ls-files -z -- . ':!:tests' ':!:tools' ':!:.github' | xargs -0 cp --parents -t _site --
+          mkdir -p _site/thu/anh/tin
+          find thu/anh/tin -maxdepth 1 -name '*.webp' -exec cp -t _site/thu/anh/tin {} +
+          echo "Anh tin: $(ls _site/thu/anh/tin | wc -l)"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  trien-khai:
+    needs: lay-tin
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Trien khai GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Bao do neu lay tin loi
+        if: needs.lay-tin.outputs.lay_tin == 'failure'
+        run: |
+          echo "::error::Lay tin PC07 loi (xem buoc 'Lay tin'); trang da trien khai voi tin.json cu va anh tai lai"
+          exit 1

@@ -5,3 +5,6 @@ chu-sach/
 .claude/
 .superpowers/
 .pytest_tmp/
+# Ảnh tin PC07: không commit (kho công khai); workflow lay-tin.yml tải lại và triển khai Pages bằng artifact
+thu/anh/tin/
+_site/
