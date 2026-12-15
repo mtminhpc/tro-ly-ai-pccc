@@ -11,7 +11,11 @@ Chạy: python tools/lay_tin.py   (GitHub Actions chạy 4 lần/ngày, xem .git
 - Ảnh KHÔNG commit vào Git (thu/anh/tin/ trong .gitignore; kho công khai, không tích ảnh trong lịch sử):
   workflow tải lại mỗi lượt rồi triển khai GitHub Pages bằng artifact. tin.json ghi anh_goc (địa chỉ ảnh
   trên trang PC07) để --chi-anh tải lại được; trình duyệt không dùng anh_goc.
-- Giữ 30 tin mới nhất, xoá ảnh của tin ngoài 30 tin đó.
+- Giữ 30 tin mới nhất, xoá ảnh của tin ngoài 30 tin đó (ảnh còn dùng ở huong-dan.json thì giữ).
+- Hướng dẫn cộng đồng (Board 15/12): bài của chuyên mục huong-dan-cong-dong (đã tải trong lượt, không tải
+  thêm trang) ghi riêng thu/du-lieu/huong-dan.json cùng khuôn với tin.json; gộp bài cũ đã có trong tệp, giữ
+  tối đa 30 bài mới nhất; tin.json giữ như cũ.
+  Chuyên mục này lỗi hoặc ra 0 bài: giữ huong-dan.json cũ (và ảnh của nó), chỉ cảnh báo vàng.
 - Ra 0 tin hoặc dữ liệu sai khuôn: giữ nguyên tin.json cũ, thoát mã khác 0 (workflow báo lỗi).
 - Danh sách tin không đổi: không ghi lại tệp (không tạo commit thừa).
 """
@@ -47,6 +51,9 @@ CHUYEN_MUC = [
     "tin-tuc",
 ]
 SO_TIN = 30
+CM_HUONG_DAN = "huong-dan-cong-dong"
+SO_HUONG_DAN = 30
+TEP_TIN, TEP_HUONG_DAN = "tin.json", "huong-dan.json"
 RONG_ANH, CAO_ANH = 480, 320
 ANH_TOI_DA = 60 * 1024
 DINH_DANG_ANH = ("JPEG", "PNG", "WEBP", "GIF")
@@ -304,29 +311,57 @@ def _co_anh(thu_anh, t, tai_anh, nghi):
 
 
 def chi_anh(kho, tai_anh, nghi=2.0):
-    """--chi-anh: tải ảnh còn thiếu theo tin.json ĐÃ CÓ (ảnh không nằm trong Git), không đọc trang tin,
-    không ghi tin.json. Dùng khi lấy tin lỗi để trang triển khai vẫn có ảnh.
-    tin.json sai khuôn (vd. anh_goc ngoài trang PC07) hoặc không có: không tải gì, thoát mã khác 0."""
+    """--chi-anh: tải ảnh còn thiếu theo tin.json (và huong-dan.json nếu có) ĐÃ CÓ (ảnh không nằm trong Git),
+    không đọc trang tin, không ghi tệp JSON. Dùng khi lấy tin lỗi để trang triển khai vẫn có ảnh.
+    tin.json sai khuôn (vd. anh_goc ngoài trang PC07) hoặc không có: không tải gì, thoát mã khác 0.
+    huong-dan.json sai khuôn: bỏ qua tệp đó (cảnh báo), vẫn tải ảnh theo tin.json."""
     kho = Path(kho)
-    d = _doc_cu(kho / "thu" / "du-lieu" / "tin.json")
+    d = _doc_cu(kho / "thu" / "du-lieu" / TEP_TIN)
     if d is None:
         log("LỖI: không có tin.json đúng khuôn — không tải ảnh")
         return 3
     thu_anh = kho / "thu" / "anh" / "tin"
     thu_anh.mkdir(parents=True, exist_ok=True)
     can = [t for t in d["tin"] if t["anh"]]
+    f_hd = kho / "thu" / "du-lieu" / TEP_HUONG_DAN
+    hd = _doc_cu(f_hd)
+    if hd is not None:
+        gap = {t["ma"] for t in can}
+        can += [t for t in hd["tin"] if t["anh"] and t["ma"] not in gap]
+    elif f_hd.exists():
+        canh_bao("huong-dan.json sai khuôn — bỏ qua ảnh hướng dẫn")
     du = sum(_co_anh(thu_anh, t, tai_anh, nghi) for t in can)
     log(f"--chi-anh: có {du}/{len(can)} ảnh")
     return 0
 
 
+def _kem_anh(chon, thu_anh, tai_anh, nghi):
+    kq = []
+    for t in chon:
+        co = _co_anh(thu_anh, t, tai_anh, nghi)
+        kq.append({k: (f"anh/tin/{t['ma']}.webp" if co else "") if k == "anh" else t[k] for k in TRUONG})
+    return kq
+
+
+def _ghi_neu_doi(tep, ra, ten):
+    """Danh sách không đổi thì không ghi (không tạo commit thừa)."""
+    cu = _doc_cu(tep)
+    if cu is not None and cu["tin"] == ra["tin"]:
+        log(f"{tep.name}: danh sách {ten} không đổi — không ghi lại")
+        return
+    tam = tep.with_suffix(".tam")
+    tam.write_text(json.dumps(ra, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tam, tep)
+    log(f"Đã ghi {tep.name}: {len(ra['tin'])} {ten}, {sum(1 for t in ra['tin'] if t['anh'])} ảnh")
+
+
 def chay(kho, tai_trang, tai_anh, bay_gio=None, nghi=2.0):
     kho = Path(kho)
-    tep = kho / "thu" / "du-lieu" / "tin.json"
+    tep = kho / "thu" / "du-lieu" / TEP_TIN
     thu_anh = kho / "thu" / "anh" / "tin"
     bay_gio = (bay_gio or datetime.now(VN)).astimezone(VN).replace(microsecond=0)
 
-    ds = []
+    ds, huong_dan = [], []
     for i, cm in enumerate(CHUYEN_MUC):
         if i and nghi:
             time.sleep(nghi)
@@ -336,6 +371,8 @@ def chay(kho, tai_trang, tai_anh, bay_gio=None, nghi=2.0):
             if not moi:
                 canh_bao(f"{cm}: ra 0 tin (trang PC07 đổi khuôn?)")
             ds += moi
+            if cm == CM_HUONG_DAN:
+                huong_dan = moi
         except Exception as e:
             log(f"{cm}: lỗi tải/đọc: {e}")
             canh_bao(f"{cm}: lỗi tải/đọc")
@@ -345,27 +382,33 @@ def chay(kho, tai_trang, tai_anh, bay_gio=None, nghi=2.0):
         return 2
 
     thu_anh.mkdir(parents=True, exist_ok=True)
-    tin = []
-    for t in chon:
-        co = _co_anh(thu_anh, t, tai_anh, nghi)
-        tin.append({k: (f"anh/tin/{t['ma']}.webp" if co else "") if k == "anh" else t[k] for k in TRUONG})
-
+    tin = _kem_anh(chon, thu_anh, tai_anh, nghi)
     ra = {"cap_nhat": bay_gio.isoformat(), "nguon": {"ten": TEN_NGUON, "trang": GOC}, "tin": tin}
     loi = kiem_khuon(ra)
     if loi:
         log("LỖI: dữ liệu sai khuôn — giữ nguyên tin.json cũ:", "; ".join(loi[:10]))
         return 3
+    _ghi_neu_doi(tep, ra, "tin")
 
-    cu = _doc_cu(tep)
-    if cu is not None and cu["tin"] == tin:
-        log("Danh sách tin không đổi — không ghi lại")
-    else:
-        tam = tep.with_suffix(".tam")
-        tam.write_text(json.dumps(ra, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-        os.replace(tam, tep)
-        log(f"Đã ghi {len(tin)} tin, {sum(1 for t in tin if t['anh'])} ảnh")
+    # Hướng dẫn cộng đồng: lỗi thì giữ tệp cũ, không làm hỏng lượt tin
+    tep_hd = kho / "thu" / "du-lieu" / TEP_HUONG_DAN
+    hd = None
+    # trang chuyên mục chỉ hiện vài bài mới nhất: gộp bài cũ của huong-dan.json, giữ SO_HUONG_DAN bài mới nhất
+    hd_cu = _doc_cu(tep_hd)
+    chon_hd = chon_30_moi(huong_dan + (hd_cu["tin"] if hd_cu and huong_dan else []), SO_HUONG_DAN)
+    if chon_hd:
+        ra_hd = {"cap_nhat": ra["cap_nhat"], "nguon": ra["nguon"], "tin": _kem_anh(chon_hd, thu_anh, tai_anh, nghi)}
+        loi = kiem_khuon(ra_hd)
+        if loi:
+            canh_bao("huong-dan.json sai khuôn — giữ tệp cũ")
+            log("huong-dan.json sai khuôn:", "; ".join(loi[:10]))
+        else:
+            _ghi_neu_doi(tep_hd, ra_hd, "bài hướng dẫn")
+            hd = ra_hd
+    if hd is None:
+        hd = hd_cu  # giữ tệp cũ (nếu có) và ảnh của nó
 
-    giu = {f"{t['ma']}.webp" for t in tin if t["anh"]}
+    giu = {f"{t['ma']}.webp" for t in tin + (hd["tin"] if hd else []) if t["anh"]}
     for f in thu_anh.glob("*.webp"):
         if f.name not in giu:
             f.unlink()

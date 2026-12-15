@@ -63,7 +63,7 @@ def test_chi_commit_tin_json_khong_commit_anh():
     d, _ = doc()
     _, job = viec(d, "python tools/lay_tin.py")
     chay = chu_chay(job)
-    assert "git add thu/du-lieu/tin.json\n" in chay + "\n"
+    assert "git add thu/du-lieu/tin.json thu/du-lieu/huong-dan.json\n" in chay + "\n"
     assert "thu/anh" not in "\n".join(l for l in chay.splitlines() if "git add" in l)
     assert "git add -A" not in chay and "git add ." not in chay
 

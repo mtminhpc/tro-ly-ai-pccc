@@ -67,7 +67,7 @@ jobs:
         env:
           MA_DAY: ${{ github.token }}
         run: |
-          git add thu/du-lieu/tin.json
+          git add thu/du-lieu/tin.json thu/du-lieu/huong-dan.json
           if git diff --cached --quiet; then
             echo "Khong co tin moi"
             exit 0

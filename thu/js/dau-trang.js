@@ -46,9 +46,11 @@ function ganMenu() {
   const nutMuc = ds.querySelectorAll('button[data-muc]');
   const dsTin = $('#tin-pccc'), dsTinT = $('#tin-pccc-t');
   const dsVb = $('#van-ban'), dsVbT = $('#van-ban-t');
+  const dsHd = $('#huong-dan'), dsHdT = $('#huong-dan-t');
   const dongSap = (veNut) => {
     sap.hidden = true;
     if (dsTin) dsTin.hidden = true;
+    if (dsHd) dsHd.hidden = true;
     if (dsVb) dsVb.hidden = true;
     let nut = null;
     nutMuc.forEach((b) => { if (b.getAttribute('aria-expanded') === 'true') nut = b; b.setAttribute('aria-expanded', 'false'); });
@@ -66,6 +68,12 @@ function ganMenu() {
       dsTinT.focus({ preventScroll: true });
       return;
     }
+    if (dsHd && b.getAttribute('aria-controls') === 'huong-dan') {
+      moHuongDan();
+      dsHd.hidden = false;
+      dsHdT.focus({ preventScroll: true });
+      return;
+    }
     if (dsVb && b.getAttribute('aria-controls') === 'van-ban') {
       moVanBan();
       dsVb.hidden = false;
@@ -79,6 +87,7 @@ function ganMenu() {
   $('#sap-co-dong')?.addEventListener('click', () => dongSap(true));
   $('#tin-dong')?.addEventListener('click', () => dongSap(true));
   $('#vb-dong')?.addEventListener('click', () => dongSap(true));
+  $('#hd-dong')?.addEventListener('click', () => dongSap(true));
   sap.addEventListener('click', (e) => { if (e.target.closest('[data-act="den-faq"]')) dongSap(false); });
   ds.querySelector('a[aria-current]')?.addEventListener('click', () => { dongSap(false); datMo(false); });
 }
@@ -196,6 +205,28 @@ function ghiGioCapNhat() {
     if (o) o.textContent = gioCapNhat('');
     if (g) g.textContent = gioDuLieu('');
   });
+}
+
+/* ---------- Hướng dẫn cộng đồng (du-lieu/huong-dan.json, cùng khuôn tin.json; lay_tin.py ghi) ---------- */
+let daVeHd = false, dangTaiHd = false;
+function moHuongDan() {
+  const tt = $('#hd-tt'), ul = $('#hd-ds'), them = $('#hd-them'), g = $('#hd-gio');
+  if (daVeHd || dangTaiHd || !tt || !ul || !them) return;
+  dangTaiHd = true;
+  tt.hidden = false;
+  tt.textContent = 'Đang tải bài hướng dẫn…';
+  fetch('du-lieu/huong-dan.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(docTin)
+    .then((d) => {
+      if (g) g.textContent = gioDuLieu(d.capNhat);
+      if (!d.tin.length) { tt.textContent = 'Chưa có bài hướng dẫn. Mời xem lại sau.'; return; }
+      tt.hidden = true;
+      veDanhSach(ul, them, d.tin, d.tenNguon);
+      daVeHd = true;
+    })
+    .catch(() => { tt.textContent = 'Chưa tải được bài hướng dẫn. Kiểm tra mạng rồi mở lại mục này.'; })
+    .finally(() => { dangTaiHd = false; });
 }
 
 /* ---------- Văn bản pháp luật (du-lieu/van-ban.json) ---------- */

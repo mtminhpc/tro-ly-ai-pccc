@@ -27,9 +27,23 @@ test('trang thử: menu Tin tức mở danh sách tin, Văn bản pháp luật m
   assert.ok(!nut('Tin tức PCCC').includes('sắp có'), 'Tin tức không còn "sắp có"');
   assert.match(nut('Văn bản pháp luật'), /aria-controls="van-ban"/);
   assert.ok(!nut('Văn bản pháp luật').includes('sắp có'), 'Board 15/12: Văn bản bỏ "(sắp có)"');
-  assert.ok(nut('Hướng dẫn an toàn').includes('(sắp có)'));
   assert.match(html, /<section class="ds-tin" id="tin-pccc" hidden/);
   assert.match(html, /<section class="ds-tin ds-vb" id="van-ban" hidden aria-labelledby="van-ban-t">/);
+});
+
+test('Board 15/12: "Hướng dẫn an toàn" đổi thành "Hướng dẫn cộng đồng", bỏ "(sắp có)", mở danh sách từ huong-dan.json', () => {
+  const nut = (ten) => html.match(new RegExp(`<button[^>]*data-muc="${ten}"[^>]*>[\\s\\S]*?</button>`))?.[0] || '';
+  assert.ok(!html.includes('Hướng dẫn an toàn'), 'bỏ tên cũ');
+  assert.match(nut('Hướng dẫn cộng đồng'), /aria-controls="huong-dan"[^>]*>Hướng dẫn cộng đồng<\/button>/);
+  assert.ok(!html.includes('(sắp có)'), 'không còn mục "(sắp có)"');
+  const muc = html.slice(html.indexOf('id="huong-dan"'), html.indexOf('</section>', html.indexOf('id="huong-dan"')));
+  assert.match(html, /<section class="ds-tin" id="huong-dan" hidden aria-labelledby="huong-dan-t">/);
+  assert.match(muc, /<h2 class="ds-tin-t" id="huong-dan-t" tabindex="-1">Hướng dẫn cộng đồng<\/h2>/);
+  assert.match(muc, /<p class="ds-tin-gio" id="hd-gio">Dữ liệu cập nhật gần nhất lúc: …<\/p>/);
+  for (const id of ['hd-tt', 'hd-ds', 'hd-them', 'hd-dong']) assert.ok(muc.includes(`id="${id}"`), id);
+  const js = readFileSync(new URL('../thu/js/dau-trang.js', import.meta.url), 'utf8');
+  assert.match(js, /du-lieu\/huong-dan\.json/);
+  assert.ok(!/hochiminhcity/.test(js), 'đường dẫn PC07 chỉ trong dữ liệu');
 });
 
 test('Board 15/12: Tin tức và Văn bản ghi "Dữ liệu cập nhật gần nhất lúc"', () => {

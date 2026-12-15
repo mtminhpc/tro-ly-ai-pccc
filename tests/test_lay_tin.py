@@ -481,7 +481,9 @@ def test_tin_json_trong_kho_dung_khuon():
     chưa có ảnh; ảnh nào đã tải về thư mục làm việc thì phải đúng cỡ và không thừa."""
     d = json.loads((KHO / "thu" / "du-lieu" / "tin.json").read_text(encoding="utf-8"))
     assert lay_tin.kiem_khuon(d) == []
-    anh = {t["anh"].split("/")[-1] for t in d["tin"] if t["anh"]}
+    hd = json.loads((KHO / "thu" / "du-lieu" / "huong-dan.json").read_text(encoding="utf-8"))
+    assert lay_tin.kiem_khuon(hd) == []
+    anh = {t["anh"].split("/")[-1] for t in d["tin"] + hd["tin"] if t["anh"]}
     for ten in anh:
         f = KHO / "thu" / "anh" / "tin" / ten
         if f.exists():
@@ -489,6 +491,109 @@ def test_tin_json_trong_kho_dung_khuon():
             assert Image.open(f).size == (480, 320)
     thua = {f.name for f in (KHO / "thu" / "anh" / "tin").glob("*")} - anh
     assert not thua, f"ảnh thừa: {thua}"
+
+
+# ---------- Hướng dẫn cộng đồng (Board 15/12): huong-dan.json riêng, chỉ bài của chuyên mục này ----------
+
+def _doc(kho, ten):
+    return json.loads((kho / "thu" / "du-lieu" / ten).read_text(encoding="utf-8"))
+
+
+def test_huong_dan_json_chi_bai_chuyen_muc_huong_dan_cong_dong(tmp_path):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    hd = _doc(kho, "huong-dan.json")
+    assert lay_tin.kiem_khuon(hd) == []
+    assert hd["cap_nhat"] == "2026-12-15T14:00:00+07:00"
+    mong = {t["lien_ket"] for t in lay_tin.phan_tich(doc_mau("huong-dan-cong-dong.html"))}
+    assert mong and {t["lien_ket"] for t in hd["tin"]} == mong
+    assert len(hd["tin"]) <= 30
+    for t in hd["tin"]:
+        assert t["anh"] == f"anh/tin/{t['ma']}.webp" and (kho / "thu" / t["anh"]).exists()
+    # Tin tức giữ như cũ: tin.json vẫn gộp mọi chuyên mục
+    tin = _doc(kho, "tin.json")
+    assert {t["lien_ket"] for t in tin["tin"]} - mong, "tin.json vẫn có bài của chuyên mục khác"
+
+
+def test_huong_dan_giu_anh_ca_khi_ngoai_30_tin_moi(tmp_path, monkeypatch):
+    kho = lam_kho(tmp_path)
+    # tin.json chỉ còn 1 tin (gọi chon_30_moi mặc định): ảnh hướng dẫn ngoài tin.json vẫn phải giữ
+    monkeypatch.setattr(lay_tin.chon_30_moi, "__defaults__", (1,))
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    assert len(_doc(kho, "tin.json")["tin"]) == 1
+    hd = _doc(kho, "huong-dan.json")
+    assert len(hd["tin"]) > 1
+    for t in hd["tin"]:
+        if t["anh"]:
+            assert (kho / "thu" / t["anh"]).exists()
+
+
+def test_huong_dan_0_bai_thi_giu_tep_cu_va_anh_cu(tmp_path, capsys):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    f = kho / "thu" / "du-lieu" / "huong-dan.json"
+    truoc = f.read_bytes()
+
+    def tai(url):
+        if url.endswith("huong-dan-cong-dong"):
+            return "<html><body>đổi khuôn</body></html>"
+        return tai_trang_mau(url)
+
+    assert lay_tin.chay(kho, tai, tai_anh_gia, bay_gio=BAY_GIO + timedelta(hours=4), nghi=0) == 0
+    assert f.read_bytes() == truoc
+    for t in json.loads(truoc)["tin"]:
+        if t["anh"]:
+            assert (kho / "thu" / t["anh"]).exists(), "ảnh hướng dẫn cũ còn dùng thì không xoá"
+    assert "::warning::huong-dan-cong-dong" in capsys.readouterr().out
+
+
+def test_huong_dan_cong_don_bai_cu_toi_da_30(tmp_path):
+    """Trang chuyên mục chỉ hiện vài bài mới: huong-dan.json gộp bài cũ đã có, giữ 30 bài mới nhất."""
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    f = kho / "thu" / "du-lieu" / "huong-dan.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    mau = d["tin"][0]
+    cu = []
+    for i in range(40):
+        lk = f"{GOC}w/bai-cu-{i}"
+        cu.append({**mau, "ma": lay_tin.ma_tin(lk), "lien_ket": lk, "anh": "", "anh_goc": "",
+                   "ngay": f"2025-01-{i % 28 + 1:02d}T08:00:00+07:00"})
+    d["tin"] = (d["tin"] + cu)[:30]
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    moi = {t["lien_ket"] for t in lay_tin.phan_tich(doc_mau("huong-dan-cong-dong.html"))}
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO + timedelta(hours=4), nghi=0) == 0
+    sau = json.loads(f.read_text(encoding="utf-8"))
+    assert lay_tin.kiem_khuon(sau) == []
+    assert len(sau["tin"]) == 30
+    assert moi <= {t["lien_ket"] for t in sau["tin"]}, "bài mới luôn có"
+    ngay = [t["ngay"] for t in sau["tin"]]
+    assert ngay == sorted(ngay, reverse=True)
+
+
+def test_chi_anh_tai_ca_anh_huong_dan(tmp_path):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    for f in (kho / "thu" / "anh" / "tin").glob("*.webp"):
+        f.unlink()
+    assert lay_tin.chi_anh(kho, tai_anh_gia, nghi=0) == 0
+    for t in _doc(kho, "huong-dan.json")["tin"]:
+        if t["anh"]:
+            assert (kho / "thu" / t["anh"]).exists()
+
+
+def test_chi_anh_huong_dan_sai_khuon_thi_bo_qua_tep_do(tmp_path):
+    kho = lam_kho(tmp_path)
+    assert lay_tin.chay(kho, tai_trang_mau, tai_anh_gia, bay_gio=BAY_GIO, nghi=0) == 0
+    f = kho / "thu" / "du-lieu" / "huong-dan.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    d["tin"][0]["anh_goc"] = "https://trang-la.example.com/image/a.jpg"
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    for x in (kho / "thu" / "anh" / "tin").glob("*.webp"):
+        x.unlink()
+    dem = []
+    assert lay_tin.chi_anh(kho, lambda u: dem.append(u) or anh_gia(800, 600), nghi=0) == 0
+    assert all(u.startswith(GOC) for u in dem)
 
 
 def test_anh_tin_khong_nam_trong_git():
