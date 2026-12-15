@@ -33,12 +33,12 @@ test('docVanBan: lọc dòng sai khuôn, chỉ nhận còn/sắp có hiệu lự
   assert.deepEqual(docVanBan({ van_ban: 'x' }).vanBan, []);
 });
 
-test('nhomVanBan: Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định rồi loại khác; giữ thứ tự trong nhóm', () => {
-  assert.deepEqual(THU_TU_LOAI, ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định']);
-  const ds = [vb({ loai: 'Quyết định', so_hieu: 'Q' }), vb({ loai: 'Khác', so_hieu: 'K' }), vb({ loai: 'Thông tư', so_hieu: 'T1' }),
+test('nhomVanBan: Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định, Văn bản hợp nhất rồi loại khác; giữ thứ tự trong nhóm', () => {
+  assert.deepEqual(THU_TU_LOAI, ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Văn bản hợp nhất']);
+  const ds = [vb({ loai: 'Quyết định', so_hieu: 'Q' }), vb({ loai: 'Khác', so_hieu: 'K' }), vb({ loai: 'Văn bản hợp nhất', so_hieu: 'H' }), vb({ loai: 'Thông tư', so_hieu: 'T1' }),
     vb({ loai: 'Luật', so_hieu: 'L' }), vb({ loai: 'Thông tư', so_hieu: 'T2' }), vb({ loai: 'QCVN-TCVN', so_hieu: 'Q1' }), vb({ loai: 'Nghị định', so_hieu: 'N' })];
   const n = nhomVanBan(ds);
-  assert.deepEqual(n.map((x) => x.loai), ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Khác']);
+  assert.deepEqual(n.map((x) => x.loai), ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Văn bản hợp nhất', 'Khác']);
   assert.deepEqual(n[2].ds.map((x) => x.so_hieu), ['T1', 'T2']);
 });
 
@@ -94,6 +94,12 @@ test('van-ban.json: đúng khuôn, có cap_nhat +07:00, không có đường d�
   assert.ok(!/\\|\.docx?\b|\.pdf\b|OneDrive|C:\/|Users\/|Con hieu luc|duong_dan|thu_muc|\bdòng \d/i.test(tho), 'không lộ đường dẫn, tên thư mục, số dòng nội bộ');
   const so = d.van_ban.map((x) => x.so_hieu);
   assert.equal(new Set(so).size, so.length, 'không trùng số hiệu');
+  // V1: VBHN 02/2026 (Board duyệt) có mặt; V8: NĐ 118/2021 một mục; V3: không nhắc tệp nội bộ
+  assert.ok(d.van_ban.some((x) => x.loai === 'Văn bản hợp nhất' && x.so_hieu.startsWith('02/2026/VBHN-NĐ-BTP')), 'có VBHN 02/2026');
+  assert.equal(d.van_ban.filter((x) => x.so_hieu.startsWith('118/2021/NĐ-CP')).length, 1, 'NĐ 118/2021 một mục');
+  for (const x of d.van_ban) {
+    assert.ok(!/tệp|công văn|chưa điền số/i.test(`${x.mo_ta} ${x.nhan_canh_bao}`), x.so_hieu);
+  }
 });
 
 test('index.html: mục văn bản và script van-ban nạp qua dau-trang.js', () => {

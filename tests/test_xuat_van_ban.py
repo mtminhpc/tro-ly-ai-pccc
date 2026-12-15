@@ -120,7 +120,7 @@ def test_bo_so_dong_noi_bo_cua_bang_phan_loai(tmp_path):
     ])
     ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
     assert ds["1/2024/QH15"]["nhan_canh_bao"] == "ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP và NĐ 190/2025/NĐ-CP — đối chiếu"
-    assert ds["1/2024/QH15"]["mo_ta"] == "Thông tư ban hành QCVN 10 (tệp chỉ gồm phần Thông tư)"
+    assert ds["1/2024/QH15"]["mo_ta"] == "Thông tư ban hành QCVN 10"
     assert ds["2/2024/QH15"]["nhan_canh_bao"] == "ĐÃ BỊ SỬA ĐỔI bởi Sửa đổi 1:2023 (TT 09/2023/TT-BXD); chưa thấy Sửa đổi 2"
     assert ds["3/2024/QH15"]["nhan_canh_bao"] == "Luật 42/2026/QH16 (từ 01/03/2027) — đối chiếu"
 
@@ -132,9 +132,77 @@ def test_bo_so_dong_noi_bo_dang_phay_va_o_dong_ngoai_ngoac(tmp_path):
     ])
     ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
     assert ds["1/2024/QH15"]["nhan_canh_bao"] == "Có VB HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026): trợ lý ưu tiên trích bản hợp nhất"
-    assert ds["2/2024/QH15"]["nhan_canh_bao"] == "Bản chính thức — dùng để trích dẫn; bản chưa điền số chỉ tham khảo"
+    assert ds["2/2024/QH15"]["nhan_canh_bao"] == "Bản chính thức — dùng để trích dẫn"
     for x in ds.values():
         assert "dòng" not in x["nhan_canh_bao"]
+
+
+def test_van_ban_hop_nhat_duoc_xuat_xep_sau_quyet_dinh(tmp_path):
+    """V1: VBHN 02/2026 bị bỏ âm thầm vì loại 'Văn bản hợp nhất' không nằm trong LOAI."""
+    p = ghi_csv(tmp_path, [
+        dong(231, loai="Văn bản hợp nhất", so_hieu="02/2026/VBHN-NĐ-BTP (hợp nhất NĐ 189/2025/NĐ-CP)",
+             thu_muc_de_xuat="1 Con hieu luc\\Nghi dinh"),
+        dong(14, loai="Quyết định", so_hieu="728/QĐ-BCA"),
+    ])
+    ds = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    assert [x["loai"] for x in ds] == ["Quyết định", "Văn bản hợp nhất"]
+    assert ds[1]["so_hieu"] == "02/2026/VBHN-NĐ-BTP (hợp nhất NĐ 189/2025/NĐ-CP)"
+
+
+def test_dong_con_hieu_luc_trich_dan_loai_la_thi_in_canh_bao(tmp_path, capsys):
+    """Mọi dòng còn/sắp hiệu lực + trích dẫn đều được xuất, hoặc in cảnh báo (không bỏ âm thầm)."""
+    p = ghi_csv(tmp_path, [
+        dong(1),
+        dong(7, loai="Loại lạ", so_hieu="X-7"),
+        dong(8, loai="Loại lạ", so_hieu="X-8", trang_thai="SAP-CO-HIEU-LUC"),
+        dong(9, loai="Loại lạ", so_hieu="X-9", trang_thai="HET-HIEU-LUC"),  # hết hiệu lực: bỏ, không cần báo
+    ])
+    ds = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    assert [x["so_hieu"] for x in ds] == ["1/2024/QH15"]
+    loi = capsys.readouterr().err
+    assert "2 dòng" in loi and "Loại lạ" in loi and "X-7" in loi and "X-8" in loi and "X-9" not in loi
+
+
+def test_bo_ghi_chu_ve_tep_noi_bo_trong_mo_ta_va_nhan(tmp_path):
+    """V3: người dân không thấy tệp; bỏ 'tên tệp ghi CŨ', 'tệp kèm công văn', 'tệp chỉ gồm…', 'bản chưa điền số'."""
+    p = ghi_csv(tmp_path, [
+        dong(1, nhan_canh_bao="ĐÃ BỊ SỬA ĐỔI bởi Luật 54/2014 (tên tệp ghi CŨ nhưng VẪN CÒN HIỆU LỰC đến hết "
+                              "31/12/2027; hết hiệu lực từ 01/01/2028) — đối chiếu VB sửa đổi trước khi trích"),
+        dong(2, mo_ta="Quy định về cưỡng chế thi hành quyết định xử phạt VPHC (thay NĐ 166/2013); tệp kèm công văn "
+                      "triển khai của Phòng PC07 Công an TP. HCM"),
+        dong(3, mo_ta="Thông tư ban hành QCVN 10:2025/BCA (tệp chỉ gồm phần Thông tư)",
+             nhan_canh_bao="Kèm QCVN 10:2025/BCA (quy định BẮT BUỘC); tệp này chỉ gồm phần Thông tư"),
+        dong(4, nhan_canh_bao="Bản chính thức QCVN 01:2019/BCA — dùng để trích dẫn; bản chưa điền số chỉ tham khảo"),
+    ])
+    ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
+    assert ds["1/2024/QH15"]["nhan_canh_bao"] == (
+        "ĐÃ BỊ SỬA ĐỔI bởi Luật 54/2014 (VẪN CÒN HIỆU LỰC đến hết 31/12/2027; hết hiệu lực từ 01/01/2028)"
+        " — đối chiếu VB sửa đổi trước khi trích")
+    assert ds["2/2024/QH15"]["mo_ta"] == "Quy định về cưỡng chế thi hành quyết định xử phạt VPHC (thay NĐ 166/2013)"
+    assert ds["3/2024/QH15"]["mo_ta"] == "Thông tư ban hành QCVN 10:2025/BCA"
+    assert ds["3/2024/QH15"]["nhan_canh_bao"] == "Kèm QCVN 10:2025/BCA (quy định BẮT BUỘC)"
+    assert ds["4/2024/QH15"]["nhan_canh_bao"] == "Bản chính thức QCVN 01:2019/BCA — dùng để trích dẫn"
+    for x in ds.values():
+        for k in ("mo_ta", "nhan_canh_bao"):
+            assert "tệp" not in x[k] and "công văn" not in x[k] and "chưa điền số" not in x[k]
+
+
+def test_gop_cung_so_hieu_goc_phu_luc_mau_thanh_ghi_chu(tmp_path):
+    """V8: NĐ 118/2021 và '118/2021/NĐ-CP (phụ lục mẫu)' là một văn bản: một mục, phụ lục ghi vào mô tả."""
+    p = ghi_csv(tmp_path, [
+        dong(19, loai="Nghị định", so_hieu="118/2021/NĐ-CP", duong_dan_tuong_doi="a.docx",
+             mo_ta="Quy định chi tiết Luật XLVPHC (bản gốc)", nhan_canh_bao="ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP"),
+        dong(20, loai="Nghị định", so_hieu="118/2021/NĐ-CP (phụ lục mẫu)", duong_dan_tuong_doi="b.docx",
+             mo_ta="Một số biểu mẫu", nhan_canh_bao="ĐÃ BỊ SỬA ĐỔI (có thể thay đổi mẫu phụ lục)"),
+        # cùng số hiệu gốc nhưng khác loại: không gộp
+        dong(21, loai="Thông tư", so_hieu="118/2021/NĐ-CP (phụ lục mẫu)", duong_dan_tuong_doi="c.docx"),
+    ])
+    ds = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    nd = [x for x in ds if x["loai"] == "Nghị định"]
+    assert len(nd) == 1 and len(ds) == 2
+    assert nd[0]["so_hieu"] == "118/2021/NĐ-CP"
+    assert nd[0]["mo_ta"] == "Quy định chi tiết Luật XLVPHC (bản gốc); kèm phụ lục mẫu"
+    assert nd[0]["nhan_canh_bao"] == "ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP"
 
 
 def test_sap_xep_theo_loai_roi_ngay_ban_hanh_moi_truoc(tmp_path):

@@ -387,7 +387,6 @@ button:disabled{cursor:not-allowed}
 .dlcn-l li{margin:0 0 6px}
 .dlcn-p{margin:0 0 10px}
 .dlcn-cc{font-size:16px;color:var(--ink2)}
-.dlcn .dlcn-mh{margin:0 0 4px}
 /* câu "bấm là đồng ý" luôn thấy ngay trên hai nút, kể cả màn hẹp phải cuộn */
 .dlcn-chan{position:sticky;bottom:0;margin:10px -20px 0;padding:10px 20px 16px;background:#fff;border-top:1px solid var(--rule2)}
 .dlcn-dy{margin:0 0 10px;font-weight:600}

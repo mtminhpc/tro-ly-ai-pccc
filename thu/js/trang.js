@@ -380,9 +380,9 @@ function moGopY(nut) {
     '<label for="gy-nd">Chỗ nào chưa đúng? (bắt buộc)</label>' +
     '<textarea id="gy-nd" maxlength="500" required aria-describedby="gy-dem"></textarea>' +
     '<p class="gy-n" id="gy-dem">0/500 ký tự</p>' +
-    '<div class="gy-f"><label for="gy-em">Email để Đội phản hồi (không bắt buộc)</label>' +
+    '<div class="gy-f"><label for="gy-em">Email để nhóm vận hành phản hồi (không bắt buộc)</label>' +
     '<input id="gy-em" type="email" inputmode="email" autocomplete="email" aria-describedby="gy-xoa">' +
-    '<label class="gy-ok"><input type="checkbox" id="gy-dy"><span>Tôi đồng ý cho Đội dùng email này để trả lời góp ý.</span></label>' +
+    '<label class="gy-ok"><input type="checkbox" id="gy-dy"><span>Tôi đồng ý cho nhóm vận hành dùng email này để trả lời góp ý.</span></label>' +
     '<p class="gy-n" id="gy-xoa">Email chỉ dùng để trả lời góp ý này, xoá sau 30 ngày. Muốn xoá sớm thì gửi góp ý mới kèm mã câu, ghi “xoá email”.</p></div>' +
     '<p class="gy-e" role="alert" hidden></p>' +
     '<div class="btn-row"><button type="submit" class="btn pri">Gửi góp ý</button><button type="button" class="btn" data-act="huy-gy">Huỷ</button></div>' +

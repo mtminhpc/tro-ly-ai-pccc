@@ -1,7 +1,7 @@
 // Mục "Văn bản pháp luật": đọc du-lieu/van-ban.json (tools/xuat_van_ban.py xuất từ bảng phân loại),
 // nhóm theo loại, nhãn sắp có hiệu lực + nhãn sửa đổi. Chèn chữ bằng textContent, không chèn HTML.
 
-export const THU_TU_LOAI = ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định'];
+export const THU_TU_LOAI = ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Văn bản hợp nhất'];
 const TRANG_THAI = ['CON-HIEU-LUC', 'SAP-CO-HIEU-LUC'];
 const TRUONG = ['so_hieu', 'loai', 'co_quan', 'ngay_ban_hanh', 'ngay_hieu_luc', 'mo_ta', 'trang_thai', 'nhan_canh_bao', 'linh_vuc'];
 const chuoi = (x) => (typeof x === 'string' ? x.replace(/\s+/g, ' ').trim() : '');

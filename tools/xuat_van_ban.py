@@ -4,10 +4,12 @@ Chạy: python tools/xuat_van_ban.py <bảng phân loại .csv> [--ra thu/du-lie
       (đường dẫn bảng phân loại truyền bằng tham số; kho công khai không ghi đường dẫn máy)
 
 - Chỉ xuất dòng trang_thai ∈ {CON-HIEU-LUC, SAP-CO-HIEU-LUC}, dung_cho_tro_ly = trich-dan, loại là văn bản
-  QPPL hoặc QCVN-TCVN (Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định); bỏ tài liệu, công văn, nội bộ,
-  dự thảo, tham khảo.
-- Gộp các tệp cùng một văn bản (cột trung_voi ghi tên tệp trùng) thành một mục; mục giữ dòng có mô tả
-  đầy đủ (không phải "Bản PDF…"), trường trống lấy từ dòng trùng.
+  QPPL hoặc QCVN-TCVN (Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định, Văn bản hợp nhất); bỏ tài liệu,
+  công văn, nội bộ, dự thảo, tham khảo. Dòng còn/sắp hiệu lực + trích dẫn mà loại lạ: in cảnh báo, không bỏ âm thầm.
+- Gộp các tệp cùng một văn bản (cột trung_voi ghi tên tệp trùng, hoặc cùng loại + cùng số hiệu gốc trước phần
+  ngoặc cuối) thành một mục; mục giữ dòng có mô tả đầy đủ (không phải "Bản PDF…"), trường trống lấy từ dòng
+  trùng; dòng "(phụ lục mẫu)" thành ghi chú "kèm phụ lục mẫu" trong mô tả.
+- Bỏ ghi chú về tệp trong kho nội bộ ("tên tệp ghi CŨ", "tệp kèm công văn…", "tệp chỉ gồm…", "bản chưa điền số").
 - Chỉ xuất: so_hieu, loai, co_quan, ngay_ban_hanh, ngay_hieu_luc, mo_ta, trang_thai, nhan_canh_bao,
   linh_vuc ("PCCC" hoặc "Lĩnh vực khác"). KHÔNG xuất đường dẫn tệp, tên thư mục, ghi chú, nguồn nội bộ;
   bỏ cả tham chiếu "dòng N" của bảng phân loại.
@@ -29,7 +31,7 @@ KHO = Path(__file__).resolve().parents[1]
 RA_MAC_DINH = KHO / "thu" / "du-lieu" / "van-ban.json"
 
 TRANG_THAI = {"CON-HIEU-LUC", "SAP-CO-HIEU-LUC"}
-LOAI = ["Luật", "Nghị định", "Thông tư", "QCVN-TCVN", "Quyết định"]
+LOAI = ["Luật", "Nghị định", "Thông tư", "QCVN-TCVN", "Quyết định", "Văn bản hợp nhất"]
 TRUONG = ["so_hieu", "loai", "co_quan", "ngay_ban_hanh", "ngay_hieu_luc", "mo_ta", "trang_thai", "nhan_canh_bao"]
 THU_MUC_LOAI_BO = re.compile(r"noi bo|du thao|tham khao", re.I)
 MO_TA_BAN_SAO = re.compile(r"^Bản\b")  # "Bản PDF", "Bản .doc", "Bản PDF quét của…": mô tả tệp, không phải văn bản
@@ -43,10 +45,24 @@ _BO_DONG = [
 ]
 
 
+# Ghi chú về tệp trong kho nội bộ: người dân không thấy tệp, bỏ đi (phản biện DLCN-v4, V3)
+_BO_TEP = [
+    re.compile(r"tên tệp ghi CŨ nhưng\s*"),                 # "(tên tệp ghi CŨ nhưng VẪN CÒN HIỆU LỰC …)"
+    re.compile(r"\s*\(tệp [^()]*\)"),                       # "(tệp chỉ gồm phần Thông tư)"
+    re.compile(r"\s*[;,]\s*tệp [^;()]*"),                   # "; tệp kèm công văn …", "; tệp này chỉ gồm …"
+    re.compile(r"\s*[;,]\s*bản chưa điền số[^;()]*"),       # "; bản chưa điền số chỉ tham khảo"
+]
+
+
 def bo_dong_noi_bo(s: str) -> str:
-    for r in _BO_DONG:
+    for r in _BO_DONG + _BO_TEP:
         s = r.sub("", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def so_hieu_goc(s: str) -> str:
+    """'118/2021/NĐ-CP (phụ lục mẫu)' -> '118/2021/NĐ-CP'."""
+    return re.sub(r"\s*\([^()]*\)\s*$", "", s or "").strip()
 
 
 def _sach(s) -> str:
@@ -76,6 +92,12 @@ def _gop(ds: list[dict]) -> list[list[dict]]:
             j = theo_ten.get(ntpath.basename(ten.strip()))
             if ten.strip() and j is not None:
                 cha[goc(i)] = goc(j)
+    # cùng loại + cùng số hiệu gốc (bỏ phần ngoặc cuối) là một văn bản, vd NĐ 118/2021 và phụ lục mẫu của nó
+    theo_so: dict[tuple, int] = {}
+    for i, d in enumerate(ds):
+        khoa = (d.get("loai"), so_hieu_goc(_sach(d.get("so_hieu"))))
+        if khoa[1]:
+            cha[goc(i)] = goc(theo_so.setdefault(khoa, i))
     nhom: dict[int, list[dict]] = {}
     for i, d in enumerate(ds):
         nhom.setdefault(goc(i), []).append(d)
@@ -100,6 +122,10 @@ def _mot_muc(nhom: list[dict]) -> dict:
         muc[k] = v
     muc["mo_ta"] = bo_dong_noi_bo(muc["mo_ta"])
     muc["nhan_canh_bao"] = bo_dong_noi_bo(muc["nhan_canh_bao"])
+    # dòng phụ lục mẫu gộp vào văn bản chính: ghi chú trong mô tả thay vì một mục riêng
+    if any(d is not chinh and re.search(r"\(phụ lục[^()]*\)\s*$", _sach(d.get("so_hieu"))) for d in nhom) \
+            and "phụ lục" not in muc["mo_ta"]:
+        muc["mo_ta"] = f"{muc['mo_ta']}; kèm phụ lục mẫu" if muc["mo_ta"] else "Kèm phụ lục mẫu"
     khac = any("linh vuc khac" in (d.get("thu_muc_de_xuat") or "").lower() for d in nhom)
     muc["linh_vuc"] = "Lĩnh vực khác" if khac else "PCCC"
     return muc
@@ -115,7 +141,14 @@ def _ngay_so(s: str) -> tuple:
 
 def xuat(duong_csv, bay_gio: datetime | None = None) -> dict:
     with open(duong_csv, encoding="utf-8-sig", newline="") as f:
-        ds = [d for d in csv.DictReader(f) if _nhan(d)]
+        tat_ca = list(csv.DictReader(f))
+    ds = [d for d in tat_ca if _nhan(d)]
+    # còn/sắp hiệu lực + trích dẫn mà loại lạ: không bỏ âm thầm, in cảnh báo để sửa LOAI hoặc bảng phân loại
+    la = [d for d in tat_ca if d.get("trang_thai") in TRANG_THAI and d.get("dung_cho_tro_ly") == "trich-dan"
+          and d.get("loai") not in LOAI and not THU_MUC_LOAI_BO.search(d.get("thu_muc_de_xuat") or "")]
+    if la:
+        print(f"CẢNH BÁO: bỏ {len(la)} dòng còn/sắp hiệu lực + trích dẫn vì loại không có trong LOAI: "
+              + "; ".join(f"{d.get('so_hieu')} [{d.get('loai')}]" for d in la), file=sys.stderr)
     muc = [_mot_muc(n) for n in _gop(ds)]
     # theo loại, rồi ngày ban hành mới trước; cùng ngày giữ thứ tự bảng
     muc.sort(key=lambda m: (LOAI.index(m["loai"]), tuple(-x for x in _ngay_so(m["ngay_ban_hanh"]))))

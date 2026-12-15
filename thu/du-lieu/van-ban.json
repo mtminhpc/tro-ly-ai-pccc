@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-15T20:23:51+07:00",
+ "cap_nhat": "2026-12-15T20:36:19+07:00",
  "van_ban": [
   {
    "so_hieu": "40/2026/QH16",
@@ -97,7 +97,7 @@
    "ngay_hieu_luc": "01/07/2013",
    "mo_ta": "Luật Xử lý vi phạm hành chính (bản gốc 2012)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Luật 54/2014, 18/2017, 67/2020, 09/2022, 11/2022, 56/2024, 88/2025, 116/2025, 120/2025, 11/2026 (tên tệp ghi CŨ nhưng VẪN CÒN HIỆU LỰC đến hết 31/12/2027; hết hiệu lực từ 01/01/2028 khi Luật 40/2026/QH16 có hiệu lực, Điều 130) — đối chiếu VB sửa đổi trước khi trích",
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Luật 54/2014, 18/2017, 67/2020, 09/2022, 11/2022, 56/2024, 88/2025, 116/2025, 120/2025, 11/2026 (VẪN CÒN HIỆU LỰC đến hết 31/12/2027; hết hiệu lực từ 01/01/2028 khi Luật 40/2026/QH16 có hiệu lực, Điều 130) — đối chiếu VB sửa đổi trước khi trích",
    "linh_vuc": "PCCC"
   },
   {
@@ -161,7 +161,7 @@
    "co_quan": "Chính phủ",
    "ngay_ban_hanh": "16/11/2025",
    "ngay_hieu_luc": "01/01/2026",
-   "mo_ta": "Quy định về cưỡng chế thi hành quyết định xử phạt VPHC (thay NĐ 166/2013); tệp kèm công văn triển khai của Phòng PC07 Công an TP. HCM",
+   "mo_ta": "Quy định về cưỡng chế thi hành quyết định xử phạt VPHC (thay NĐ 166/2013)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
    "linh_vuc": "PCCC"
@@ -249,20 +249,9 @@
    "co_quan": "Chính phủ",
    "ngay_ban_hanh": "23/12/2021",
    "ngay_hieu_luc": "01/01/2022",
-   "mo_ta": "Quy định chi tiết một số điều và biện pháp thi hành Luật Xử lý vi phạm hành chính (bản gốc)",
+   "mo_ta": "Quy định chi tiết một số điều và biện pháp thi hành Luật Xử lý vi phạm hành chính (bản gốc); kèm phụ lục mẫu",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP và NĐ 190/2025/NĐ-CP — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
-  },
-  {
-   "so_hieu": "118/2021/NĐ-CP (phụ lục mẫu)",
-   "loai": "Nghị định",
-   "co_quan": "Chính phủ",
-   "ngay_ban_hanh": "23/12/2021",
-   "ngay_hieu_luc": "01/01/2022",
-   "mo_ta": "Một số biểu mẫu trong xử phạt VPHC kèm NĐ 118/2021",
-   "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP và NĐ 190/2025/NĐ-CP (có thể thay đổi mẫu phụ lục; chưa đối chiếu từng mẫu) — đối chiếu VB sửa đổi trước khi trích",
    "linh_vuc": "PCCC"
   },
   {
@@ -304,9 +293,9 @@
    "co_quan": "Bộ Công an",
    "ngay_ban_hanh": "04/11/2025",
    "ngay_hieu_luc": "30/12/2025",
-   "mo_ta": "Thông tư ban hành QCVN 10:2025/BCA về trang bị, bố trí phương tiện PCCC, CNCH cho nhà và công trình (tệp chỉ gồm phần Thông tư)",
+   "mo_ta": "Thông tư ban hành QCVN 10:2025/BCA về trang bị, bố trí phương tiện PCCC, CNCH cho nhà và công trình",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "Kèm QCVN 10:2025/BCA (quy định BẮT BUỘC); tệp này chỉ gồm phần Thông tư",
+   "nhan_canh_bao": "Kèm QCVN 10:2025/BCA (quy định BẮT BUỘC)",
    "linh_vuc": "PCCC"
   },
   {
@@ -482,7 +471,7 @@
    "ngay_hieu_luc": "18/12/2019",
    "mo_ta": "Hệ thống PCCC cho kho chứa, cảng xuất nhập, trạm phân phối khí đốt (bản chính thức, gồm Thông tư ban hành 52/2019/TT-BCA và toàn văn QCVN)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "Bản chính thức QCVN 01:2019/BCA kèm TT 52/2019/TT-BCA — dùng để trích dẫn; bản chưa điền số chỉ tham khảo",
+   "nhan_canh_bao": "Bản chính thức QCVN 01:2019/BCA kèm TT 52/2019/TT-BCA — dùng để trích dẫn",
    "linh_vuc": "PCCC"
   },
   {
@@ -604,6 +593,17 @@
    "mo_ta": "Công bố Danh mục VBQPPL hết hiệu lực toàn bộ hoặc một phần thuộc lĩnh vực quản lý nhà nước của Bộ Công an (tính đến 31/12/2025): 75 văn bản hết hiệu lực toàn bộ, 76 hết một phần",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "Văn bản công bố danh mục hết hiệu lực (dùng tra cứu hiệu lực); không sửa đổi văn bản nào",
+   "linh_vuc": "PCCC"
+  },
+  {
+   "so_hieu": "02/2026/VBHN-NĐ-BTP (hợp nhất NĐ 189/2025/NĐ-CP)",
+   "loai": "Văn bản hợp nhất",
+   "co_quan": "Bộ Tư pháp (xác thực văn bản hợp nhất, KT. Bộ trưởng: Thứ trưởng)",
+   "ngay_ban_hanh": "21/08/2026",
+   "ngay_hieu_luc": "",
+   "mo_ta": "Văn bản hợp nhất Nghị định 189/2025/NĐ-CP (quy định chi tiết Luật XLVPHC về thẩm quyền xử phạt VPHC, hiệu lực 01/07/2025) với NĐ 311/2026/NĐ-CP (hiệu lực 26/09/2026)",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "VĂN BẢN HỢP NHẤT NĐ 189/2025/NĐ-CP (21/08/2026): trợ lý ưu tiên trích bản hợp nhất nhưng ghi số hiệu gốc NĐ 189/2025/NĐ-CP (kèm số VBHN 02/2026/VBHN-NĐ-BTP)",
    "linh_vuc": "PCCC"
   }
  ]

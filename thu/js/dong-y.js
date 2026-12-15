@@ -5,8 +5,9 @@
 //   thì tăng PHIEN_BAN_DLCN để hỏi lại; văn bản từng bản nằm trong lịch sử Git (kho công khai).
 // - Giai đoạn 2 (khi gọi AI thật) PHẢI ghi đồng ý ở MÁY CHỦ: Nghị định 356/2025/NĐ-CP Điều 6 khoản 1–2
 //   bắt bên kiểm soát lưu và chứng minh được ai đồng ý, lúc nào, nội dung bản thông báo nào. Yêu cầu AI
-//   đầu tiên gửi kèm {ban, luc}; cầu nối ghi bảng dong_y (mã trình duyệt hoặc mã băm, bản, giờ trình duyệt,
-//   giờ máy chủ; KHÔNG có IP), giữ 30 ngày; thiếu bản hợp lệ thì từ chối để trang hiện lại hộp. Chỉ tải
+//   đầu tiên gửi kèm {ban, luc}; cầu nối ghi bảng dong_y THEO MÃ CÂU (bản, giờ trình duyệt, giờ máy chủ;
+//   KHÔNG IP, KHÔNG mã trình duyệt), giữ 90 ngày như câu hỏi, xoá cùng dòng nhật ký của mã câu đó (thiết kế
+//   5.10); thiếu bản hợp lệ, hoặc `luc` không cùng ngày VN với giờ máy chủ, thì từ chối để trang hiện lại hộp. Chỉ tải
 //   Turnstile và gọi Worker SAU khi đã đồng ý. Bản này chưa làm vì là bản trình diễn, không gọi AI thật,
 //   không gửi dữ liệu đi đâu.
 

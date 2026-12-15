@@ -94,3 +94,15 @@ test('trang thử: không có hộp "Trước khi dùng", dải 114 đúng chữ
   assert.match(html, /<a class="sos" href="tel:114">[\s\S]*?Khi có cháy, nổ, CNCH, hãy gọi ngay <b>114<\/b>/);
   assert.ok(html.includes('<meta name="robots" content="noindex">'), 'noindex');
 });
+
+test('ô góp ý: bên xử lý email là "nhóm vận hành", không phải Đội (Board 15/12, khớp hộp dữ liệu)', () => {
+  const js = readFileSync(new URL('../thu/js/trang.js', import.meta.url), 'utf8');
+  assert.match(js, /Email để nhóm vận hành phản hồi \(không bắt buộc\)/);
+  assert.match(js, /Tôi đồng ý cho nhóm vận hành dùng email này để trả lời góp ý\./);
+  assert.ok(!/Đội phản hồi|cho Đội dùng/.test(js));
+});
+
+test('CSS: không còn lớp .dlcn-mh (đã bỏ dòng minh hoạ)', () => {
+  const css = readFileSync(new URL('../thu/css/trang.css', import.meta.url), 'utf8');
+  assert.ok(!css.includes('dlcn-mh'));
+});
