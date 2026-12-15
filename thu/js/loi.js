@@ -69,5 +69,13 @@ export function docTrangThai(raw) {
     diaChi: chu(r.dia_chi_doi),
     khoCapNhatDen: chu(r.kho_cap_nhat_den),
     lienHeDuLieu: chu(r.lien_he_du_lieu), // kênh nhận yêu cầu xem/sửa/xoá dữ liệu cá nhân; null = đang cập nhật
+    tinhTrang: chu(r.tinh_trang), // vd "Đang nâng cấp", "Đang bảo trì"; null = "Thử nghiệm"
   };
 }
+
+/* Board 15/12: lịch app dự kiến hằng ngày; số điện thoại Đội KHÔNG công bố, chỉ ghi liên hệ trực tiếp tại địa chỉ. */
+export const dongLich = (tt) =>
+  tt.gioMo ? `Lịch hoạt động dự kiến: từ ${tt.gioMo} hằng ngày` : 'Lịch hoạt động dự kiến: hằng ngày, giờ sẽ thông báo';
+export const dongTinhTrang = (tt) => (tt.tamDung ? 'Tạm ngưng' : tt.tinhTrang || 'Thử nghiệm');
+export const dongLienHeDoi = (tt) =>
+  tt.diaChi ? `Liên hệ trực tiếp tại: ${tt.diaChi}` : 'Liên hệ trực tiếp tại trụ sở Đội';

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { boDau, lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai } from '../thu/js/loi.js';
+import { readFileSync } from 'node:fs';
 
 const DS = [
   { ma: 'F01', chu_de: 'tham-duyet', hoi: 'Khi nào phải thẩm định thiết kế PCCC?', tra_loi: 'Công trình thuộc danh mục…', can_cu: [] },
@@ -61,7 +62,26 @@ test('docTrangThai dữ liệu hỏng thì mặc định', () => {
 });
 
 test('docTrangThai giữ giá trị đúng', () => {
-  const t = docTrangThai({ tam_dung: true, dien_thoai_doi: '028 0000', dia_chi_doi: 'A', gio_mo: 'T2–CN', thong_bao: 'b', kho_cap_nhat_den: '2026-12-15', lien_he_du_lieu: 'L' });
-  assert.deepEqual(t, { tamDung: true, gioMo: 'T2–CN', thongBao: 'b', dienThoai: '028 0000', diaChi: 'A', khoCapNhatDen: '2026-12-15', lienHeDuLieu: 'L' });
+  const t = docTrangThai({ tam_dung: true, dien_thoai_doi: '028 0000', dia_chi_doi: 'A', gio_mo: 'T2–CN', thong_bao: 'b', kho_cap_nhat_den: '2026-12-15', lien_he_du_lieu: 'L', tinh_trang: 'X' });
+  assert.deepEqual(t, { tamDung: true, gioMo: 'T2–CN', thongBao: 'b', dienThoai: '028 0000', diaChi: 'A', khoCapNhatDen: '2026-12-15', lienHeDuLieu: 'L', tinhTrang: 'X' });
   assert.equal(docTrangThai({ lien_he_du_lieu: '' }).lienHeDuLieu, null, 'rỗng = chưa có kênh');
+});
+
+test('Board 15/12: lịch hoạt động dự kiến hằng ngày + tình trạng; khối liên hệ không công bố số điện thoại', async () => {
+  const { dongLich, dongTinhTrang, dongLienHeDoi } = await import('../thu/js/loi.js');
+  assert.equal(dongLich(docTrangThai({ gio_mo: '07:00 đến 21:00' })), 'Lịch hoạt động dự kiến: từ 07:00 đến 21:00 hằng ngày');
+  assert.equal(dongLich(docTrangThai({})), 'Lịch hoạt động dự kiến: hằng ngày, giờ sẽ thông báo');
+  assert.equal(dongTinhTrang(docTrangThai({ tinh_trang: 'Đang nâng cấp' })), 'Đang nâng cấp');
+  assert.equal(dongTinhTrang(docTrangThai({})), 'Thử nghiệm');
+  assert.equal(dongTinhTrang(docTrangThai({ tam_dung: true, tinh_trang: 'Đang nâng cấp' })), 'Tạm ngưng');
+  const lh = dongLienHeDoi(docTrangThai({ dien_thoai_doi: '028 0000', dia_chi_doi: 'Số 46 đường 30/4' }));
+  assert.equal(lh, 'Liên hệ trực tiếp tại: Số 46 đường 30/4');
+  assert.doesNotMatch(lh, /028|điện thoại/);
+  assert.equal(dongLienHeDoi(docTrangThai({})), 'Liên hệ trực tiếp tại trụ sở Đội');
+});
+
+test('trang-thai.json: không công bố số điện thoại Đội, có tình trạng "Đang nâng cấp"', () => {
+  const t = JSON.parse(readFileSync(new URL('../trang-thai.json', import.meta.url), 'utf8'));
+  assert.ok(!t.dien_thoai_doi);
+  assert.equal(t.tinh_trang, 'Đang nâng cấp');
 });

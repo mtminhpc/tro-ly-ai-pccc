@@ -1,5 +1,5 @@
 // Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (chế độ minh hoạ), góp ý, lưu ảnh.
-import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai } from './loi.js';
+import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTinhTrang, dongLienHeDoi } from './loi.js';
 import { taoHud } from './hud.js';
 import { taoCongAI, ganHopDLCN, datLienHe } from './dong-y.js';
 
@@ -115,22 +115,13 @@ function ngayVN(s) {
 }
 function apDungTrangThai() {
   el.khung.classList.toggle('is-paused', tt.tamDung);
-  el.stNhan.textContent = tt.tamDung ? 'Tạm ngưng' : 'Thử nghiệm';
-  el.stLich.textContent = tt.gioMo ? `Lịch hoạt động: ${tt.gioMo}` : 'Lịch hoạt động: sẽ thông báo';
+  el.stNhan.textContent = dongTinhTrang(tt);
+  el.stLich.textContent = dongLich(tt);
   if (tt.khoCapNhatDen) { el.stKho.textContent = `Kho cập nhật đến ngày ${ngayVN(tt.khoCapNhatDen)}`; el.stKho.hidden = false; }
   else el.stKho.hidden = true;
 
-  // Khối "Cần hỏi ngay?": không có số, địa chỉ thì ghi đang cập nhật
-  const v = el.chDoi.querySelector('.off-v');
-  if (!tt.dienThoai && !tt.diaChi) {
-    v.textContent = 'Số điện thoại và địa chỉ Đội: đang cập nhật';
-  } else {
-    const so = tt.dienThoai
-      ? `Số điện thoại: <a href="tel:${esc(tt.dienThoai.replace(/[^\d+]/g, ''))}">${esc(tt.dienThoai)}</a>`
-      : 'Số điện thoại Đội: đang cập nhật';
-    const dc = tt.diaChi ? `Địa chỉ: ${esc(tt.diaChi)}` : 'Địa chỉ Đội: đang cập nhật';
-    v.innerHTML = `${so}<br>${dc}`;
-  }
+  // Khối "Cần hỏi ngay?": không công bố số điện thoại Đội (Board 15/12)
+  el.chDoi.querySelector('.off-v').textContent = dongLienHeDoi(tt);
 
   // Tạm ngưng: ẩn ô hỏi, câu hỏi thường gặp vẫn dùng được
   el.form.hidden = tt.tamDung;
