@@ -125,6 +125,15 @@ def test_bo_so_dong_noi_bo_cua_bang_phan_loai(tmp_path):
     assert ds["3/2024/QH15"]["nhan_canh_bao"] == "Luật 42/2026/QH16 (từ 01/03/2027) — đối chiếu"
 
 
+def test_bo_so_dong_noi_bo_dang_khoang(tmp_path):
+    # v10 stt QĐ 1609: "(thuộc QĐ 1074/QĐ-BXD, dòng 255-256)"
+    assert xuat_van_ban.bo_dong_noi_bo("nhà trọ (thuộc QĐ 1074/QĐ-BXD, dòng 255-256); hạn") == "nhà trọ (thuộc QĐ 1074/QĐ-BXD); hạn"
+    assert xuat_van_ban.bo_dong_noi_bo("X (dòng 12–14, 20)") == "X"
+    # v10 stt 236 (không có tệp trong cây): câu nội bộ không hiện cho người dân
+    assert xuat_van_ban.bo_dong_noi_bo("Được thay bằng QCVN 01:2026/BXD từ 01/01/2027; chưa có tệp (chỉ dẫn mốc chuyển).") \
+        == "Được thay bằng QCVN 01:2026/BXD từ 01/01/2027."
+
+
 def test_bo_so_dong_noi_bo_dang_phay_va_o_dong_ngoai_ngoac(tmp_path):
     p = ghi_csv(tmp_path, [
         dong(1, nhan_canh_bao="Có VB HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026, dòng 231): trợ lý ưu tiên trích bản hợp nhất"),

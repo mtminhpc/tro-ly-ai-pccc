@@ -41,7 +41,8 @@ MA = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 THU_MUC_LOAI_BO = re.compile(r"noi bo|du thao|tham khao", re.I)
 MO_TA_BAN_SAO = re.compile(r"^Bản\b")  # "Bản PDF", "Bản .doc", "Bản PDF quét của…": mô tả tệp, không phải văn bản
 
-_DONG = r"(?:xem |ở )?dòng \d+(?:, \d+)*"
+_SO = r"\d+(?:\s*[-–]\s*\d+)?"  # "23" hoặc khoảng "255-256"
+_DONG = r"(?:xem |ở )?dòng " + _SO + r"(?:, " + _SO + r")*"
 _BO_DONG = [
     re.compile(r"\s*\(" + _DONG + r"\)"),             # "(dòng 23, 92)", "(xem dòng 60)"
     re.compile(r";\s*(?:[^;()]*?\s)?" + _DONG + r"(?=\))"),  # "(TT 09/2023; dòng 39, 40)", "(…; QCVN 10 ở dòng 38, 41)"
@@ -56,6 +57,7 @@ _BO_TEP = [
     re.compile(r"\s*\(tệp [^()]*\)"),                       # "(tệp chỉ gồm phần Thông tư)"
     re.compile(r"\s*[;,]\s*tệp [^;()]*"),                   # "; tệp kèm công văn …", "; tệp này chỉ gồm …"
     re.compile(r"\s*[;,]\s*bản chưa điền số[^;()]*"),       # "; bản chưa điền số chỉ tham khảo"
+    re.compile(r"\s*[;,]\s*chưa có tệp(?:\s*\([^()]*\))?[^;().]*"),  # "; chưa có tệp (chỉ dẫn mốc chuyển)"
 ]
 
 
