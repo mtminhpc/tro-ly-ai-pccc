@@ -657,13 +657,14 @@ async function khoiDong() {
   datPha('idle');
   khiGo();
 
+  // Khung trình diễn dựng NGAY (không chờ tải dữ liệu), danh sách văn bản nạp sau khi tải xong
+  try { hud = taoHud(el.canvas, []); } catch { hud = null; /* lớp trang trí, lỗi thì bỏ qua */ }
   const [rf, rm, rt] = await Promise.allSettled([taiFaq(), taiMinhHoa(), taiJson('../trang-thai.json')]);
   tt = docTrangThai(rt.status === 'fulfilled' ? rt.value : null);
   apDungTrangThai();
   if (rm.status === 'fulfilled') { mh = rm.value.cau; mhMau = rm.value.mau === true; mhDaTai = true; }
   if (rf.status === 'fulfilled') nhanFaq(rf.value); else hienLoiFaq();
-  const ds = dsVanBan();
-  try { hud = taoHud(el.canvas, ds); } catch { hud = null; /* lớp trang trí, lỗi thì bỏ qua */ }
+  try { hud?.datVanBan(dsVanBan()); } catch { /* lớp trang trí, lỗi thì bỏ qua */ }
 }
 
 khoiDong();

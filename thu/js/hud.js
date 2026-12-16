@@ -40,16 +40,20 @@ export function taoHud(canvas, dsVanBan) {
   const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let Q = ((window.matchMedia && window.matchMedia('(max-width: 760px)').matches) || (navigator.hardwareConcurrency || 8) <= 4) ? 0.65 : 1;
 
-  const vb = [];
-  const daCo = new Set();
-  for (const v of dsVanBan || []) {
-    if (!v || !v.ma_van_ban || daCo.has(v.ma_van_ban)) continue;
-    daCo.add(v.ma_van_ban);
-    vb.push({ ma: v.ma_van_ban, nhan: String(v.nhan || v.ma_van_ban) });
+  // Danh sách văn bản đổi được sau khi dựng (datVanBan): khung hiện ngay lúc vào trang, chưa chờ tải dữ liệu
+  let vb = [], daCo = new Set(), docs = [], L = [...HE_THONG], GUARD = 1;
+  function nhanVanBan(ds) {
+    vb = []; daCo = new Set();
+    for (const v of ds || []) {
+      if (!v || !v.ma_van_ban || daCo.has(v.ma_van_ban)) continue;
+      daCo.add(v.ma_van_ban);
+      vb.push({ ma: v.ma_van_ban, nhan: String(v.nhan || v.ma_van_ban) });
+    }
+    docs = vb.slice(0, 11);
+    L = [...docs.map((d) => d.nhan), ...HE_THONG];
+    GUARD = docs.length + 1;
   }
-  const docs = vb.slice(0, 11);
-  const L = [...docs.map((d) => d.nhan), ...HE_THONG];
-  const GUARD = docs.length + 1;
+  nhanVanBan(dsVanBan);
   const R = BUOC;
 
   const P = { k: 0.38, heat: 0, spd: 0.35, ph: 0, state: 'idle', st: 3, mobile: false };
@@ -78,7 +82,8 @@ export function taoHud(canvas, dsVanBan) {
     guard: tag('bộ lọc lạc đề', 'đang chờ'),
     hub: tag('hợp nhất', 'đang đối chiếu', { minor: true }),
   };
-  const docTags = docs.map((d, i) => ({ i, t: tag(ngan(d.nhan, 28), 'căn cứ', { ma: d.ma }) }));
+  const taoTheVb = () => docs.map((d, i) => ({ i, t: tag(ngan(d.nhan, 28), 'căn cứ', { ma: d.ma }) }));
+  let docTags = taoTheVb();
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -388,11 +393,21 @@ export function taoHud(canvas, dsVanBan) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { W = 0; resize(); });
 
   // Lúc đầu: một khối chờ cho biết các bước sẽ chạy khi có câu hỏi
-  khoi = taoKhoi('Chờ câu hỏi. Kho có ' + vb.length + ' văn bản (dữ liệu mẫu).', true);
+  const chuCho = () => (vb.length ? 'Chờ câu hỏi. Kho có ' + vb.length + ' văn bản (dữ liệu mẫu).' : 'Chờ câu hỏi.');
+  khoi = taoKhoi(chuCho(), true);
   setStrip('idle');
   resize();
 
   return {
+    /** Nạp danh sách văn bản sau khi dữ liệu tải xong (khung đã hiện từ trước). */
+    datVanBan(ds) {
+      nhanVanBan(ds);
+      for (const { t } of docTags) { t.el.remove(); tags.splice(tags.indexOf(t), 1); }
+      docTags = taoTheVb();
+      T.idx.set('chỉ mục', `${vb.length} văn bản`);
+      if (khoi && khoi.k.classList.contains('cho')) { const h = khoi.k.querySelector('.nk-q'); if (h) h.textContent = chuCho(); }
+      W = 0; resize();
+    },
     bat() {
       hotDocs = new Set();
       datTrangThai('search');
