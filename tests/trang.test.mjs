@@ -156,12 +156,28 @@ test('mẫu gọn v2: không còn chữ "minh hoạ" ở chỗ hiển thị (tra
   assert.ok(!html.includes('id="nhan-mh"'), 'bỏ khối vàng cũ');
 });
 
-test('mẫu gọn v2: nói thật AI chưa mở bằng dòng trạng thái + nhãn nhỏ "dữ liệu mẫu" trong khung', () => {
+test('Board 16/12: nhãn "Đang nâng cấp, dữ liệu mẫu" + lịch hoạt động chung một dòng; bỏ hẳn câu "AI chưa mở, đang dùng dữ liệu mẫu"', () => {
   const st = html.slice(html.indexOf('<p class="status">'), html.indexOf('</p>', html.indexOf('<p class="status">')));
-  assert.match(st, /<span class="st-b" id="st-nhan">[^<]*<\/span>\s*<span class="st-mau" id="st-mau">AI chưa mở, đang dùng dữ liệu mẫu<\/span>/);
-  assert.match(html, /<textarea id="cau-hoi"[^>]*aria-describedby="st-mau goi-y rieng-tu dem"/, 'máy đọc màn hình đọc được dòng trạng thái');
+  assert.match(st, /^<p class="status">\s*<span class="st-b" id="st-nhan">[^<]*<\/span>\s*<span class="st-h" id="st-lich">/, 'nhãn rồi tới lịch, không chen dòng nào');
+  assert.ok(!st.includes('st-mau'));
+  for (const f of ['../thu/index.html', '../thu/js/trang.js']) assert.ok(!docF(f).includes('AI chưa mở, đang dùng dữ liệu mẫu'), f);
+  assert.ok(!docF('../thu/js/trang.js').includes('NHAN_MH'), 'thẻ trả lời, "Sao chép", "Lưu ảnh" không còn câu này');
+  assert.match(html, /<textarea id="cau-hoi"[^>]*aria-describedby="st-nhan goi-y rieng-tu dem"/, 'máy đọc màn hình đọc được nhãn tình trạng');
   assert.match(html, /<p class="nk-h"><span>Nhật ký tra cứu<\/span><span class="mau-nhan">dữ liệu mẫu<\/span><\/p>/);
-  assert.match(docF('../thu/js/trang.js'), /const NHAN_MH = 'AI chưa mở, đang dùng dữ liệu mẫu';/);
+  const luat = cssAll.match(/\n\.status\{[^}]*\}/)?.[0] || '';
+  assert.match(luat, /flex-wrap:wrap/, 'khổ hẹp xuống dòng, không cắt');
+  assert.ok(!/nowrap|ellipsis/.test(luat));
+  assert.match(luat, /font-size:14\.5px/, 'vừa một dòng ở 1280px (cột hỏi 760px)');
+});
+
+test('Board 16/12 (máy tính): bỏ "trả lời tự động, có kiểm tra trích dẫn"; "Công cụ tham khảo…" chỉ còn ở chân trang', () => {
+  assert.ok(!html.includes('trả lời tự động, có kiểm tra trích dẫn'));
+  assert.ok(!html.includes('class="qa-s"') && !html.includes('class="qa-note"'));
+  const CC = 'Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan';
+  assert.equal(html.split(CC).length, 2, 'chỉ một chỗ');
+  const mt = html.slice(html.indexOf('<section class="mien-tru"'), html.indexOf('</section>', html.indexOf('<section class="mien-tru"')));
+  assert.ok(mt.includes(`<p>${CC}.</p>`), 'chân trang, hiện cả máy tính và điện thoại');
+  assert.match(docF('../thu/js/trang.js'), /<div class="c-foot"><p class="c-disc">\$\{DISC_NGAN\}<\/p>/, 'thẻ trả lời giữ câu miễn trừ');
 });
 
 test('mẫu gọn v2: nhật ký không khẳng định đã kiểm trích dẫn khi chưa kiểm thật', () => {
@@ -199,7 +215,7 @@ test('mẫu gọn v2 (điện thoại): Danh mục hiện thẳng 4 mục, mỗi
 
 test('mẫu gọn v2 (điện thoại): tiêu đề 15,5px; ô hỏi gọn, gợi ý vào chữ mờ; nút gửi 40px cạnh dòng riêng tư; bộ đếm chỉ hiện khi gõ', () => {
   assert.match(cssDt, /\n  \.qa-t\{font-size:15\.5px;/);
-  assert.match(cssDt, /\n  \.qa-s,\.qa-note,\.status \.st-h\{display:none\}/);
+  assert.match(cssDt, /\n  \.status \.st-h\{display:none\}/);
   assert.match(cssDt, /\n  \.ask-tip\{display:none\}/);
   const send = cssDt.match(/\n  \.send\{[^}]*\}/)?.[0] || '';
   assert.match(send, /min-height:40px/);
@@ -213,13 +229,10 @@ test('mẫu gọn v2 (điện thoại): tiêu đề 15,5px; ô hỏi gọn, gợ
   assert.match(html, /<button type="submit" class="send" id="gui"><svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span id="gui-chu">Gửi câu hỏi<\/span><\/button>/);
 });
 
-test('mẫu gọn v2 (điện thoại): lịch hoạt động xuống "Cần hỏi ngay?", "Công cụ tham khảo…" xuống chân trang', () => {
+test('mẫu gọn v2 (điện thoại): lịch hoạt động xuống "Cần hỏi ngay?"', () => {
   const help = html.slice(html.indexOf('<section class="help"'), html.indexOf('</section>', html.indexOf('<section class="help"')));
   assert.match(help, /<li class="chi-dt" id="ch-lich"><span class="off-k">Trợ lý AI<\/span><span class="off-v" id="ch-lich-v">/);
-  const mt = html.slice(html.indexOf('<section class="mien-tru"'), html.indexOf('</section>', html.indexOf('<section class="mien-tru"')));
-  assert.ok(mt.includes('<p class="chi-dt">Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan.</p>'));
-  assert.match(cssAll, /\n\.chi-dt\{display:none\}/, 'máy tính: không lặp');
+  assert.match(cssAll, /\n\.chi-dt\{display:none\}/, 'máy tính: lịch đã ở dòng nhãn, không lặp');
   assert.match(cssDt, /\n  \.help li\.chi-dt\{display:grid\}/);
-  assert.match(cssDt, /\n  \.foot p\.chi-dt\{display:block\}/);
   assert.match(docF('../thu/js/trang.js'), /el\.chLich\.textContent = dongLich\(tt\);/);
 });

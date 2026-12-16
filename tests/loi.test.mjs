@@ -80,10 +80,10 @@ test('Board 15/12: lịch hoạt động dự kiến hằng ngày + tình trạn
   assert.equal(dongLienHeDoi(docTrangThai({})), 'Liên hệ trực tiếp tại trụ sở Đội');
 });
 
-test('trang-thai.json: không công bố số điện thoại Đội, có tình trạng "Đang nâng cấp"', () => {
+test('trang-thai.json: không công bố số điện thoại Đội, nhãn tình trạng "Đang nâng cấp, dữ liệu mẫu" (Board 16/12)', () => {
   const t = JSON.parse(readFileSync(new URL('../trang-thai.json', import.meta.url), 'utf8'));
   assert.ok(!t.dien_thoai_doi);
-  assert.equal(t.tinh_trang, 'Đang nâng cấp');
+  assert.equal(t.tinh_trang, 'Đang nâng cấp, dữ liệu mẫu');
 });
 
 test('trang-thai.json: giờ dự kiến Board 15/12', async () => {

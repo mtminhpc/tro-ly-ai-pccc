@@ -27,8 +27,7 @@ const ICON = {
   'thiet-bi': '<rect x="16" y="14" width="14" height="28" rx="4"/><path d="M20 14v-4h6v4"/><path d="M26 10h8l4 4"/><path d="M30 20h4"/>',
   khac: '<circle cx="24" cy="24" r="17"/><path d="M19 19c0-3 2.3-5 5-5s5 2 5 4.6c0 3.8-5 4.4-5 8.4"/><path d="M24 33v1"/>',
 };
-// Board 15/12 (mẫu điện thoại gọn v2): bỏ nhãn chế độ cũ; nói thật AI chưa mở bằng "dữ liệu mẫu"
-const NHAN_MH = 'AI chưa mở, đang dùng dữ liệu mẫu';
+// Board 16/12: bỏ hẳn câu báo "AI chưa mở" cũ; nhãn tình trạng (trang-thai.json) ghi "Đang nâng cấp, dữ liệu mẫu"
 // Bước "Kiểm trích dẫn" trong nhật ký: chưa có bước kiểm thật nên không ghi số câu khớp
 const KIEM_MAU = 'dữ liệu mẫu, chưa kiểm';
 // Điện thoại: gợi ý "Nói rõ loại nhà và quy mô…" vào chữ mờ trong ô hỏi (máy tính giữ dòng gợi ý riêng)
@@ -392,7 +391,7 @@ function theTraLoiHTML({ kq, q, ma, gio }) {
   h += `<h2 class="c-h" id="kq-h" tabindex="-1">Căn cứ</h2>${chipsHTML(kq.can_cu, 'kq')}`;
   h += `<h2 class="c-h">Nội dung</h2><p class="c-body">${esc(kq.tra_loi)}</p>`;
   if (kq.luu_y) h += `<div class="c-note"><h2 class="c-h">Lưu ý</h2><p>${esc(kq.luu_y)}</p></div>`;
-  h += `<div class="c-foot"><p class="demo">${NHAN_MH}</p><p class="c-disc">${DISC_NGAN}</p><p class="c-disc c-dlcn">${DONG_DLCN}</p></div>`;
+  h += `<div class="c-foot"><p class="c-disc">${DISC_NGAN}</p><p class="c-disc c-dlcn">${DONG_DLCN}</p></div>`;
   h += '<div class="c-act">' +
     '<button type="button" data-act="anh">Lưu ảnh</button>' +
     '<button type="button" data-act="chep">Sao chép</button>' +
@@ -449,7 +448,7 @@ function chuThuong(t) {
   const k = t.kq;
   return `${TEN_TRANG}\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\nCâu mẫu gần nhất: ${k.hoi}\n\n` +
     `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”`).join('\n')}\n\nNội dung: ${k.tra_loi}\n` +
-    (k.luu_y ? `\nLưu ý: ${k.luu_y}\n` : '') + `\n${NHAN_MH}\n${DISC_NGAN}\nKhi có cháy, gọi ngay 114.`;
+    (k.luu_y ? `\nLưu ý: ${k.luu_y}\n` : '') + `\n${DISC_NGAN}\nKhi có cháy, gọi ngay 114.`;
 }
 function chep(t) {
   const txt = chuThuong(t);
@@ -516,7 +515,6 @@ async function taoAnh(t) {
     khoi.push({ f: '400 27px', c: '#111816', t: k.luu_y, lh: 40, sau: 12 });
   }
   khoi.push({ gach: true });
-  khoi.push({ f: '600 25px', c: '#6B4A0E', t: NHAN_MH, lh: 36, sau: 6 });
   khoi.push({ f: 'italic 400 23px', c: '#46534F', t: DISC_NGAN, lh: 34, sau: 12 });
   khoi.push({ f: '700 27px', c: '#8A2E05', t: 'Khi có cháy, gọi ngay 114.', lh: 38 });
 
