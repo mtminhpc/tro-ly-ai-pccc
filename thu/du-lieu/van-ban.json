@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-16T17:08:30+07:00",
+ "cap_nhat": "2026-12-16T21:16:52+07:00",
  "van_ban": [
   {
    "so_hieu": "40/2026/QH16",
@@ -51,7 +51,13 @@
    "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI Luật PCCC 55/2024/QH15 (Điều 93 khoản 2: khoản 1 Điều 17; hiệu lực 01/07/2026) — dùng kèm Luật 55/2024",
    "linh_vuc": "PCCC",
    "ma_van_ban": "luat-135-2025",
-   "ngay_hieu_luc_iso": "2026-07-01"
+   "ngay_hieu_luc_iso": "2026-07-01",
+   "sua_doi": [
+    {
+     "boi": "Luật 24/2026/QH16 (Điều 2 khoản 4 sửa khoản 1, 2 Điều 88)",
+     "tu_ngay": "2027-03-01"
+    }
+   ]
   },
   {
    "so_hieu": "88/2025/QH15",
@@ -749,13 +755,13 @@
    "loai": "QCVN-TCVN",
    "co_quan": "Bộ Công Thương",
    "ngay_ban_hanh": "29/11/2019",
-   "ngay_hieu_luc": "01/07/2020",
+   "ngay_hieu_luc": "30/05/2020",
    "mo_ta": "An toàn trạm nạp khí dầu mỏ hóa lỏng",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
    "linh_vuc": "PCCC",
    "ma_van_ban": "qcvn-02-2019-bct",
-   "ngay_hieu_luc_iso": "2020-07-01"
+   "ngay_hieu_luc_iso": "2020-05-30"
   },
   {
    "so_hieu": "QCVN 01:2019/BCT (TT 32/2019/TT-BCT)",
