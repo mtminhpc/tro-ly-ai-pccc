@@ -1,0 +1,173 @@
+{
+ "ma": "a5b6ad349698",
+ "tieu_de": "Chuyển đổi số trong công tác phòng cháy, chữa cháy tại cơ sở: Từ quản lý hồ sơ truyền thống đến quản lý trên nền tảng dữ liệu số",
+ "ngay": "2026-12-16T09:30:00+07:00",
+ "don_vi": "",
+ "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/chuyen-doi-so-trong-cong-tac-phong-chay-chua-chay-2612160932",
+ "cap_nhat": "2026-12-16T18:21:12+07:00",
+ "khoi": [
+  {
+   "loai": "anh",
+   "anh": "anh/tin/a5b6ad349698-1.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=438983&t=1797413570694",
+   "chu_thich": "",
+   "rong": 500,
+   "cao": 235
+  },
+  {
+   "loai": "doan",
+   "chu": "Đẩy mạnh ứng dụng khoa học, công nghệ và chuyển đổi số trong công tác phòng cháy, chữa cháy và cứu nạn, cứu hộ (PCCC và CNCH) là một trong những nhiệm vụ quan trọng nhằm nâng cao hiệu lực, hiệu quả quản lý nhà nước, chủ động phòng ngừa nguy cơ cháy, nổ, góp phần bảo đảm an toàn tính mạng và tài sản của Nhân dân.",
+   "dam": true
+  },
+  {
+   "loai": "doan",
+   "chu": "Trong đó, việc triển khai thu thập, cập nhật dữ liệu về PCCC tại cơ sở thông qua hệ thống thuthapdulieu.csdlcbcs.vn là bước đi thiết thực trong quá trình chuyển đổi phương thức quản lý từ truyền thống sang môi trường số.",
+   "dam": true
+  },
+  {
+   "loai": "tieu_de",
+   "chu": "Xây dựng nền tảng dữ liệu số phục vụ công tác quản lý về PCCC"
+  },
+  {
+   "loai": "doan",
+   "chu": "Trước yêu cầu ngày càng cao của công tác bảo đảm an toàn PCCC và CNCH, đặc biệt tại Thành phố Hồ Chí Minh với số lượng lớn cơ sở sản xuất, kinh doanh, nhà cao tầng, chung cư, khu công nghiệp và các công trình có tính chất hoạt động đa dạng, việc quản lý, khai thác thông tin về cơ sở một cách đầy đủ, chính xác, kịp thời có ý nghĩa hết sức quan trọng.",
+   "dam": false
+  },
+  {
+   "loai": "anh",
+   "anh": "anh/tin/a5b6ad349698-2.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/documents/d/pc07/2hgb6fth2qgbmlpgs1itgiefitynfryopcpg-jpg",
+   "chu_thich": "",
+   "rong": 960,
+   "cao": 489
+  },
+  {
+   "loai": "doan",
+   "chu": "Thông qua hệ thống thu thập dữ liệu về PCCC tại địa chỉ https://thuthapdulieu.csdlcbcs.vn, các cơ sở thực hiện cung cấp, cập nhật thông tin phục vụ công tác quản lý nhà nước về PCCC và CNCH trên môi trường điện tử, từng bước hình thành cơ sở dữ liệu tập trung, thống nhất, đáp ứng yêu cầu quản lý và khai thác thông tin trong tình hình mới.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Các nhóm thông tin cần quan tâm trong quá trình xây dựng cơ sở dữ liệu gồm: thông tin chung về cơ sở; đặc điểm, tính chất hoạt động; điều kiện an toàn PCCC; lực lượng, phương tiện PCCC tại chỗ; hệ thống phòng cháy, chữa cháy và các thông tin có liên quan theo yêu cầu của cơ quan quản lý.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Việc thu thập, chuẩn hóa và cập nhật dữ liệu hướng đến bảo đảm nguyên tắc “đúng, đủ, sạch, sống”, giúp thông tin phản ánh sát thực tế hoạt động của từng cơ sở.",
+   "dam": false
+  },
+  {
+   "loai": "tieu_de",
+   "chu": "Nâng cao hiệu quả quản lý, chủ động phòng ngừa cháy, nổ"
+  },
+  {
+   "loai": "doan",
+   "chu": "Việc xây dựng cơ sở dữ liệu về PCCC không đơn thuần là chuyển đổi thông tin từ hồ sơ giấy sang hồ sơ điện tử mà còn hướng đến đổi mới toàn diện phương thức quản lý, khai thác và sử dụng dữ liệu phục vụ công tác chuyên môn.",
+   "dam": false
+  },
+  {
+   "loai": "anh",
+   "anh": "anh/tin/a5b6ad349698-3.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/documents/d/pc07/2hgb6fth2bqzirw3ixshmdqr0h9g4xbx6kki-jpg",
+   "chu_thich": "",
+   "rong": 960,
+   "cao": 402
+  },
+  {
+   "loai": "doan",
+   "chu": "Đối với lực lượng Cảnh sát PCCC và CNCH, dữ liệu số là nguồn thông tin quan trọng phục vụ công tác thống kê, phân tích, đánh giá nguy cơ cháy, nổ; hỗ trợ xây dựng kế hoạch kiểm tra, hướng dẫn an toàn PCCC; từng bước nâng cao chất lượng công tác tham mưu, chỉ huy, điều hành chữa cháy và cứu nạn, cứu hộ.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Khi được kết nối, tích hợp với các hệ thống thông tin nghiệp vụ, dữ liệu về cơ sở còn có thể hỗ trợ lực lượng chức năng nhanh chóng nắm bắt đặc điểm công trình, điều kiện giao thông, nguồn nước, lực lượng và phương tiện chữa cháy tại chỗ khi xảy ra sự cố, góp phần nâng cao hiệu quả công tác chữa cháy và CNCH.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Đối với các cơ quan, tổ chức, doanh nghiệp và cơ sở, việc cập nhật thông tin trên môi trường số góp phần giảm dần sự phụ thuộc vào hồ sơ giấy, tạo thuận lợi trong công tác cung cấp thông tin, đồng thời nâng cao ý thức tự kiểm tra, rà soát và duy trì các điều kiện an toàn về PCCC trong suốt quá trình hoạt động.",
+   "dam": false
+  },
+  {
+   "loai": "anh",
+   "anh": "anh/tin/a5b6ad349698-4.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/documents/d/pc07/1wupukzhkbvfecu4oibxf2svy4ovalkrrcediweqekotparrcdcedhuxpq91cglcobu-jpg",
+   "chu_thich": "",
+   "rong": 960,
+   "cao": 451
+  },
+  {
+   "loai": "tieu_de",
+   "chu": "Phát huy vai trò, trách nhiệm của người đứng đầu cơ sở"
+  },
+  {
+   "loai": "doan",
+   "chu": "Để hệ thống cơ sở dữ liệu về PCCC phát huy hiệu quả, bên cạnh sự nỗ lực của lực lượng Công an, cần có sự tham gia tích cực, chủ động và trách nhiệm của các cơ quan, tổ chức, doanh nghiệp và người đứng đầu cơ sở.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Phòng Cảnh sát PCCC và CNCH Công an Thành phố Hồ Chí Minh đề nghị người đứng đầu các cơ sở quan tâm thực hiện tốt một số nội dung sau:",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Chủ động truy cập hệ thống tại địa chỉ https://thuthapdulieu.csdlcbcs.vn để thực hiện cung cấp, cập nhật thông tin theo hướng dẫn của cơ quan Công an.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Rà soát, kiểm tra, bảo đảm thông tin kê khai đầy đủ, chính xác, thống nhất với tình hình thực tế tại cơ sở.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Kịp thời cập nhật thông tin khi có sự thay đổi về quy mô, công năng sử dụng, tính chất hoạt động, lực lượng, phương tiện và các điều kiện an toàn PCCC.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Phân công người có trách nhiệm theo dõi, quản lý và cập nhật dữ liệu; thực hiện các yêu cầu về bảo mật thông tin, tài khoản truy cập hệ thống.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Phối hợp chặt chẽ với lực lượng Công an trong quá trình rà soát, xác minh, chuẩn hóa dữ liệu và thực hiện các quy định về PCCC và CNCH.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Việc kê khai, cập nhật dữ liệu không thay thế trách nhiệm chấp hành các quy định của pháp luật về PCCC và CNCH cũng như trách nhiệm duy trì các điều kiện an toàn PCCC tại cơ sở.",
+   "dam": false
+  },
+  {
+   "loai": "tieu_de",
+   "chu": "Chuyển đổi số bắt đầu từ những hành động thiết thực"
+  },
+  {
+   "loai": "doan",
+   "chu": "Chuyển đổi số trong công tác PCCC và CNCH không chỉ là nhiệm vụ của lực lượng Công an mà cần sự chung tay của các cấp, các ngành, cơ quan, tổ chức, doanh nghiệp và toàn xã hội.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Mỗi thông tin được cập nhật đầy đủ, mỗi dữ liệu được chuẩn hóa chính xác là một đóng góp thiết thực vào việc xây dựng hệ thống quản lý PCCC hiện đại, khoa học và hiệu quả.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Thông qua việc đẩy mạnh thu thập, cập nhật và khai thác cơ sở dữ liệu về PCCC, lực lượng Cảnh sát PCCC và CNCH Công an Thành phố Hồ Chí Minh từng bước đổi mới phương thức làm việc, chuyển từ quản lý hồ sơ truyền thống sang quản lý dựa trên dữ liệu số, lấy dữ liệu làm nền tảng phục vụ công tác quản lý, phòng ngừa và xử lý các tình huống cháy, nổ, sự cố, tai nạn.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Chuyển đổi số trong công tác PCCC không chỉ hướng đến nâng cao hiệu quả quản lý nhà nước mà mục tiêu cao nhất là bảo vệ tính mạng, sức khỏe, tài sản của Nhân dân, góp phần xây dựng Thành phố Hồ Chí Minh an toàn, văn minh, hiện đại.",
+   "dam": true
+  },
+  {
+   "loai": "doan",
+   "chu": "Phòng Cảnh sát PCCC và CNCH – Công an Thành phố Hồ Chí Minh",
+   "dam": false
+  }
+ ]
+}
