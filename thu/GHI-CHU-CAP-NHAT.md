@@ -1,5 +1,9 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## TL3 — cập nhật tối 16/12/2026
+- Chủ đề "Thẩm duyệt, hồ sơ" đổi thành "Thẩm định, hồ sơ" cho đúng cách gọi hiện hành.
+- Căn cứ QCVN 06:2022/BXD ghi rõ đã có Sửa đổi 1:2023 (các mục đang trích không đổi nội dung).
+
 ## TL3 — 16/12/2026 (câu hỏi thường gặp theo ngày hiệu lực)
 - Câu hỏi thường gặp tự ẩn căn cứ hết hiệu lực và tự đổi sang căn cứ, câu trả lời mới đúng ngày theo giờ Việt Nam.
 - Bốn câu về phạt không trang bị bình chữa cháy, báo cháy, thoát nạn khi cháy và dùng bếp gas đã đặt sẵn ngày chuyển 01/03/2027.

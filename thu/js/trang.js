@@ -11,7 +11,7 @@ const CHU_DE = [
   ['cua-hang', 'Cửa hàng'],
   ['chung-cu', 'Chung cư'],
   ['kho-xuong', 'Kho, xưởng'],
-  ['tham-duyet', 'Thẩm duyệt, hồ sơ'],
+  ['tham-duyet', 'Thẩm định, hồ sơ'],
   ['xu-phat', 'Xử phạt'],
   ['thiet-bi', 'Thiết bị PCCC'],
   ['khac', 'Khác'],
