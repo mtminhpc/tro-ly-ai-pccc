@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../thu/index.html', import.meta.url), 'utf8');
-const MIEN_TRU = 'Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 90 ngày để cải thiện chất lượng.';
+const MIEN_TRU = 'Trang và công cụ tham khảo đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức hay văn bản trả lời của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 90 ngày để cải thiện chất lượng.';
 const LIEN_HE = 'Người dân, tổ chức, doanh nghiệp ở các địa bàn Phường Vũng Tàu, Phường Tam Thắng, Phường Rạch Dừa, Phường Phước Thắng, Xã Long Sơn cần hướng dẫn cụ thể về công tác PCCC và CNCH xin liên hệ trực tiếp tại Đội Chữa cháy và Cứu nạn, Cứu hộ Khu vực 24, số 46 đường 30/4, Phường Tam Thắng, TP.HCM.';
 
 test('trang thử: miễn trừ và liên hệ đúng nguyên văn', () => {
@@ -76,7 +76,7 @@ test('Board 15/12: đầu trang chỉ ghi "(Trang trong giai đoạn hoạt đ�
 test('Board 15/12: dòng dưới ô câu hỏi chỉ dặn không nhập thông tin cá nhân, dữ liệu nhạy cảm; giữ ví dụ', () => {
   assert.match(html, /<span id="rieng-tu">Không nhập các thông tin cá nhân, dữ liệu nhạy cảm\.<\/span>/);
   assert.ok(!html.includes('Không nhập họ tên'), 'bỏ câu cũ');
-  assert.ok(html.includes('Nói rõ loại nhà và quy mô, ví dụ: nhà trọ 3 tầng, 10 phòng.'), 'giữ ví dụ');
+  assert.match(html, /<textarea id="cau-hoi"[^>]*placeholder="[^"]*Ví dụ: nhà trọ 3 tầng, 10 phòng/, 'giữ ví dụ (chữ mờ trong ô)');
 });
 
 test('trang thử: chân trang ghi nguồn tin và giờ cập nhật', () => {
@@ -162,8 +162,8 @@ test('Board 16/12: nhãn "Đang nâng cấp, dữ liệu mẫu" + lịch hoạt 
   assert.ok(!st.includes('st-mau'));
   for (const f of ['../thu/index.html', '../thu/js/trang.js']) assert.ok(!docF(f).includes('AI chưa mở, đang dùng dữ liệu mẫu'), f);
   assert.ok(!docF('../thu/js/trang.js').includes('NHAN_MH'), 'thẻ trả lời, "Sao chép", "Lưu ảnh" không còn câu này');
-  assert.match(html, /<textarea id="cau-hoi"[^>]*aria-describedby="st-nhan goi-y rieng-tu dem"/, 'máy đọc màn hình đọc được nhãn tình trạng');
-  assert.match(html, /<p class="nk-h"><span>Nhật ký tra cứu<\/span><span class="mau-nhan">dữ liệu mẫu<\/span><\/p>/);
+  assert.match(html, /<textarea id="cau-hoi"[^>]*aria-describedby="st-nhan rieng-tu dem"/, 'máy đọc màn hình đọc được nhãn tình trạng');
+  assert.match(html, /<p class="nk-h"><span>Nhật ký tra cứu<\/span><\/p>/);
   const luat = cssAll.match(/\n\.status\{[^}]*\}/)?.[0] || '';
   assert.match(luat, /flex-wrap:wrap/, 'khổ hẹp xuống dòng, không cắt');
   assert.ok(!/nowrap|ellipsis/.test(luat));
@@ -173,16 +173,15 @@ test('Board 16/12: nhãn "Đang nâng cấp, dữ liệu mẫu" + lịch hoạt 
 test('Board 16/12 (máy tính): bỏ "trả lời tự động, có kiểm tra trích dẫn"; "Công cụ tham khảo…" chỉ còn ở chân trang', () => {
   assert.ok(!html.includes('trả lời tự động, có kiểm tra trích dẫn'));
   assert.ok(!html.includes('class="qa-s"') && !html.includes('class="qa-note"'));
-  const CC = 'Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan';
-  assert.equal(html.split(CC).length, 2, 'chỉ một chỗ');
   const mt = html.slice(html.indexOf('<section class="mien-tru"'), html.indexOf('</section>', html.indexOf('<section class="mien-tru"')));
-  assert.ok(mt.includes(`<p>${CC}.</p>`), 'chân trang, hiện cả máy tính và điện thoại');
+  assert.ok(mt.includes(`<p>${MIEN_TRU}</p>`), 'chân trang, hiện cả máy tính và điện thoại');
+  assert.equal(html.split('công cụ tham khảo').length, 2, 'chỉ một chỗ');
   assert.match(docF('../thu/js/trang.js'), /<div class="c-foot"><p class="c-disc">\$\{DISC_NGAN\}<\/p>/, 'thẻ trả lời giữ câu miễn trừ');
 });
 
 test('mẫu gọn v2: nhật ký không khẳng định đã kiểm trích dẫn khi chưa kiểm thật', () => {
   const js = docF('../thu/js/trang.js');
-  assert.match(js, /const KIEM_MAU = 'dữ liệu mẫu, chưa kiểm';/);
+  assert.match(js, /const KIEM_MAU = 'chưa kiểm';/);
   assert.match(js, /nk\?\.buoc\('kiem', du \? KIEM_MAU : 'bỏ qua'/);
   assert.ok(!js.includes('khớp nguyên văn`'), 'bỏ "n/n khớp nguyên văn"');
 });
@@ -192,7 +191,7 @@ test('mẫu gọn v2: khung trình diễn chuyển động nhẹ khi nghỉ; ch�
   assert.match(hud, /const needsAnim = \(\) => true;/);
   assert.match(hud, /labL = L\.slice\(0, nL\)\.map\(\(s\) => ngan\(s, mob \? 20 : 22\)\)/);
   assert.match(hud, /labR = R\.slice\(0, nR\)\.map\(\(s\) => ngan\(s, mob \? 20 : 22\)\)/);
-  assert.match(hud, /'Chờ câu hỏi\. Kho có ' \+ vb\.length \+ ' văn bản \(dữ liệu mẫu\)\.'/);
+  assert.match(hud, /'Chờ câu hỏi\. Kho có ' \+ vb\.length \+ ' văn bản\.'/);
 });
 
 test('cột trái hẹp: dòng "Đang tra / Đoạn tìm thấy" xuống dòng được, không cắt chữ', () => {
@@ -216,16 +215,15 @@ test('mẫu gọn v2 (điện thoại): Danh mục hiện thẳng 4 mục, mỗi
 test('mẫu gọn v2 (điện thoại): tiêu đề 15,5px; ô hỏi gọn, gợi ý vào chữ mờ; nút gửi 40px cạnh dòng riêng tư; bộ đếm chỉ hiện khi gõ', () => {
   assert.match(cssDt, /\n  \.qa-t\{font-size:15\.5px;/);
   assert.match(cssDt, /\n  \.status \.st-h\{display:none\}/);
-  assert.match(cssDt, /\n  \.ask-tip\{display:none\}/);
   const send = cssDt.match(/\n  \.send\{[^}]*\}/)?.[0] || '';
   assert.match(send, /min-height:40px/);
   assert.match(send, /grid-column:2;grid-row:2/);
   assert.ok(!/width:100%/.test(send), 'không còn nút rộng hết hàng');
   assert.match(cssDt, /\n  #rieng-tu\{grid-column:1;grid-row:2;/);
-  assert.match(cssDt, /\n  \.cnt\.trong\{visibility:hidden\}/);
+  assert.match(cssAll, /\n\.cnt\.trong\{visibility:hidden\}/);
   const js = docF('../thu/js/trang.js');
   assert.match(js, /el\.dem\.classList\.toggle\('trong', s\.length === 0\)/);
-  assert.match(js, /const GOI_Y_DT = 'Hỏi bằng lời thường, nói rõ loại nhà và quy mô\. Ví dụ: nhà trọ 3 tầng, 10 phòng…';/);
+  assert.match(html, /<textarea id="cau-hoi"[^>]*placeholder="Hỏi bằng lời thường, nói rõ loại nhà và quy mô\. Ví dụ: nhà trọ 3 tầng, 10 phòng…"/);
   assert.match(html, /<button type="submit" class="send" id="gui"><svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span id="gui-chu">Gửi câu hỏi<\/span><\/button>/);
 });
 
@@ -235,4 +233,61 @@ test('mẫu gọn v2 (điện thoại): lịch hoạt động xuống "Cần h�
   assert.match(cssAll, /\n\.chi-dt\{display:none\}/, 'máy tính: lịch đã ở dòng nhãn, không lặp');
   assert.match(cssDt, /\n  \.help li\.chi-dt\{display:grid\}/);
   assert.match(docF('../thu/js/trang.js'), /el\.chLich\.textContent = dongLich\(tt\);/);
+});
+
+/* ---------- Board 16/12 duyệt 4 điểm (máy tính) + review 0dac6e4 ---------- */
+test('Board 16/12 (a): ô hỏi máy tính không còn dòng hướng dẫn trùng; gợi ý vào chữ mờ như điện thoại; bộ đếm chỉ hiện khi gõ', () => {
+  const o = html.slice(html.indexOf('<form class="ask"'), html.indexOf('</form>'));
+  assert.ok(!o.includes('class="ask-tip"') && !o.includes('Nói rõ loại nhà và quy mô, ví dụ'), 'bỏ dòng "Nói rõ loại nhà…"');
+  assert.match(o, /<label class="ask-l" for="cau-hoi">Bạn muốn hỏi gì\?<\/label>/, 'nhãn chỉ cho máy đọc màn hình');
+  const ask = cssAll.match(/\n\.ask-l\{[^}]*\}/)?.[0] || '';
+  assert.match(ask, /position:absolute;width:1px;height:1px;overflow:hidden;clip:rect\(0 0 0 0\)/, 'máy tính cũng ẩn khỏi mắt');
+  assert.match(o, /placeholder="Hỏi bằng lời thường, nói rõ loại nhà và quy mô\. Ví dụ: nhà trọ 3 tầng, 10 phòng…"/);
+  const js = docF('../thu/js/trang.js');
+  assert.ok(!js.includes('GOI_Y_DT') && !js.includes('datGoiY'), 'một chữ mờ cho mọi khổ màn');
+  assert.ok(!cssAll.includes('.ask-tip'), 'bỏ CSS .ask-tip');
+});
+
+test('Board 16/12 (b): "dữ liệu mẫu" chỉ còn ở nhãn "Đang nâng cấp, dữ liệu mẫu"', () => {
+  for (const f of ['../thu/index.html', '../thu/js/hud.js', '../thu/js/trang.js', '../thu/js/bo-tri.js', '../thu/du-lieu/chu-chay.json']) {
+    // "Dữ liệu mẫu, chưa duyệt": huy hiệu chỉ hiện khi faq.json/minh-hoa.json đánh dấu "mau": true (kiểm ngay dưới)
+    const s = docF(f).replaceAll('Đang nâng cấp, dữ liệu mẫu', '').replaceAll('Dữ liệu mẫu, chưa duyệt', '');
+    assert.doesNotMatch(s, /dữ liệu mẫu/i, f);
+  }
+  for (const f of ['../thu/du-lieu/faq.json', '../thu/du-lieu/minh-hoa.json']) assert.notEqual(JSON.parse(docF(f)).mau, true, f);
+  assert.ok(!html.includes('mau-nhan') && !cssAll.includes('.mau-nhan'), 'bỏ nhãn góc khung trình diễn');
+  assert.ok(!docF('../thu/du-lieu/chu-chay.json').includes('AI chưa mở'), 'chữ chạy bỏ câu chạy thử');
+});
+
+test('Board 16/12 (c): bỏ lưới 9 nút hoàn cảnh; một dòng liên kết xuống câu hỏi thường gặp theo chủ đề', () => {
+  assert.ok(!html.includes('id="tinh-huong"') && !html.includes('Hoặc chọn hoàn cảnh của bạn'));
+  const js = docF('../thu/js/trang.js');
+  assert.ok(!js.includes('veTinhHuong') && !js.includes('.sg') && !js.includes('chọn một hoàn cảnh'), 'bỏ mã lưới nút');
+  assert.ok(!/\n\s*\.sugg|\n\s*\.sg[{ ,:[]/.test(cssAll), 'bỏ CSS lưới nút');
+  const iForm = html.indexOf('</form>'), iLk = html.indexOf('class="den-cd"'), iFaq = html.indexOf('<section class="faq"');
+  assert.ok(iForm < iLk && iLk < iFaq, 'dưới ô hỏi, trước mục câu hỏi thường gặp');
+  assert.equal(html.split('class="den-cd"').length, 2, 'một dòng');
+  assert.match(html, /<p class="den-cd"><a href="#faq">Xem câu hỏi thường gặp theo chủ đề ngay bên dưới<\/a><\/p>/);
+});
+
+test('Board 16/12 (d): chân trang Miễn trừ gộp 2 câu cùng ý thành một, giữ đủ ý', () => {
+  const mt = html.slice(html.indexOf('<section class="mien-tru"'), html.indexOf('</section>', html.indexOf('<section class="mien-tru"')));
+  assert.ok(!mt.includes('Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan.'));
+  assert.ok(!mt.includes('Trang này đang ở giai đoạn thử nghiệm'));
+  const cau = mt.match(/<p>([^.]*\.)/)?.[1] || '';
+  for (const y of ['tham khảo', 'thử nghiệm', 'cộng đồng', 'không phải trang chính thức', 'văn bản trả lời', 'cơ quan Cảnh sát PCCC và CNCH']) assert.ok(cau.includes(y), y);
+});
+
+test('review 0dac6e4: ảnh "Lưu ảnh" không còn "trả lời tự động, có kiểm tra trích dẫn", in nhãn tình trạng', () => {
+  const js = docF('../thu/js/trang.js');
+  assert.ok(!js.includes('trả lời tự động') && !js.includes('có kiểm tra trích dẫn'));
+  const anh = js.slice(js.indexOf('async function taoAnh'), js.indexOf('async function luuAnh'));
+  assert.match(anh, /t: dongTinhTrang\(tt\)/);
+});
+
+test('review 0dac6e4: bỏ CSS .demo; chú thích không còn "AI chưa mở"; nhãn mặc định "Đang nâng cấp, dữ liệu mẫu"', () => {
+  assert.ok(!/\.demo\b/.test(cssAll));
+  assert.ok(!/AI chưa mở/.test(cssAll));
+  assert.ok(!docF('../thu/js/trang.js').split('\n')[0].includes('AI chưa mở'));
+  assert.match(html, /<span class="st-b" id="st-nhan">Đang nâng cấp, dữ liệu mẫu<\/span>/);
 });

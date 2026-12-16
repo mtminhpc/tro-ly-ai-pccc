@@ -1,4 +1,4 @@
-// Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (AI chưa mở, trả lời bằng dữ liệu mẫu), góp ý, lưu ảnh.
+// Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (đang nâng cấp, trả lời bằng câu mẫu), góp ý, lưu ảnh.
 import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTinhTrang, dongLienHeDoi } from './loi.js';
 import { taoHud } from './hud.js';
 import { taoBoTriHud } from './bo-tri.js';
@@ -27,11 +27,9 @@ const ICON = {
   'thiet-bi': '<rect x="16" y="14" width="14" height="28" rx="4"/><path d="M20 14v-4h6v4"/><path d="M26 10h8l4 4"/><path d="M30 20h4"/>',
   khac: '<circle cx="24" cy="24" r="17"/><path d="M19 19c0-3 2.3-5 5-5s5 2 5 4.6c0 3.8-5 4.4-5 8.4"/><path d="M24 33v1"/>',
 };
-// Board 16/12: bỏ hẳn câu báo "AI chưa mở" cũ; nhãn tình trạng (trang-thai.json) ghi "Đang nâng cấp, dữ liệu mẫu"
-// Bước "Kiểm trích dẫn" trong nhật ký: chưa có bước kiểm thật nên không ghi số câu khớp
-const KIEM_MAU = 'dữ liệu mẫu, chưa kiểm';
-// Điện thoại: gợi ý "Nói rõ loại nhà và quy mô…" vào chữ mờ trong ô hỏi (máy tính giữ dòng gợi ý riêng)
-const GOI_Y_DT = 'Hỏi bằng lời thường, nói rõ loại nhà và quy mô. Ví dụ: nhà trọ 3 tầng, 10 phòng…';
+// Board 16/12: chữ báo dữ liệu chỉ còn ở nhãn tình trạng (trang-thai.json, mặc định trong index.html); gợi ý ô hỏi nằm trong chữ mờ
+// Bước "Kiểm trích dẫn" trong nhật ký: chưa có bước kiểm thật nên ghi "chưa kiểm", không ghi số câu khớp
+const KIEM_MAU = 'chưa kiểm';
 // Tên trang (Board 15/12 khuya), dùng cho tiêu đề, ảnh "Lưu ảnh", chữ "Sao chép"
 const TEN_TRANG = 'Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH';
 const ORG = 'PHÒNG CẢNH SÁT PCCC VÀ CNCH - ĐỘI CHỮA CHÁY VÀ CỨU NẠN, CỨU HỘ KHU VỰC 24';
@@ -57,7 +55,7 @@ const el = {
   canvas: $('.stage canvas'),
   form: $('#o-hoi'), ta: $('#cau-hoi'), gui: $('#gui'), guiChu: $('#gui-chu'), dem: $('#dem'), loi: $('#loi-hoi'), goiY: $('#goi-y-faq'),
   cho: $('#cho'), choQ: $('#cho-q'), choT: $('#cho-t'), buoc: document.querySelectorAll('#cho .steps li'),
-  kq: $('#ket-qua'), moTa: $('#mo-ta'), sugg: $('#tinh-huong .sugg-g'),
+  kq: $('#ket-qua'), moTa: $('#mo-ta'),
   tamNgung: $('#tam-ngung'), tnT: $('#tn-t'),
   stNhan: $('#st-nhan'), stLich: $('#st-lich'), stKho: $('#st-kho'), chLich: $('#ch-lich-v'),
   faq: $('#faq'), faqSub: $('#faq-sub'), loc: $('#loc'), ftabs: $('.ftabs'), demFaq: $('#dem-faq'), xemHet: $('#xem-het'),
@@ -152,25 +150,19 @@ function datPha(p, tomTat) {
   boTri?.datPha(p, tomTat);
 }
 
-/* ---------- Nút tình huống và lưới chủ đề ---------- */
-function veTinhHuong() {
-  el.sugg.innerHTML = CHU_DE.map(([cd, ten]) =>
-    `<button type="button" class="sg" data-cd="${cd}" aria-pressed="false">${icon(cd, '')}<span>${esc(ten)}</span></button>`).join('');
-}
+/* ---------- Lưới chủ đề câu hỏi thường gặp ---------- */
 function veTabs() {
   const dem = (cd) => faq.filter((c) => c.chu_de === cd).length;
   el.ftabs.innerHTML = `<button type="button" class="ft-all" data-cd="" aria-pressed="true"><span class="ft-l">Tất cả</span><span class="n">${faq.length} câu</span></button>` +
     CHU_DE.map(([cd, ten]) => `<button type="button" data-cd="${cd}" aria-pressed="false">${icon(cd, 'ill')}<span class="ft-l">${esc(ten)}</span><span class="n">${dem(cd)} câu</span></button>`).join('');
 }
 function dongBoNut() {
-  document.querySelectorAll('.sg[data-cd]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cd === chuDe)));
   el.ftabs.querySelectorAll('[data-cd]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cd === chuDe)));
 }
-function chonChuDe(cd, cuon) {
+function chonChuDe(cd) {
   chuDe = cd;
   el.loc.value = '';
   veFaq();
-  if (cuon) el.faq.scrollIntoView({ behavior: muot(), block: 'start' });
 }
 
 /* ---------- Thẻ câu trả lời và câu hỏi thường gặp ---------- */
@@ -255,7 +247,7 @@ function khiGo() {
   if (s !== v) el.ta.value = s;
   el.dem.textContent = `${s.length}/400 ký tự`;
   el.dem.classList.toggle('near', s.length >= 360);
-  el.dem.classList.toggle('trong', s.length === 0); // điện thoại: chỉ hiện bộ đếm khi đang gõ
+  el.dem.classList.toggle('trong', s.length === 0); // chỉ hiện bộ đếm khi đang gõ (máy tính và điện thoại)
   el.ta.style.height = 'auto';
   el.ta.style.height = Math.min(el.ta.scrollHeight + 3, 320) + 'px';
   if (coSoCaNhan(s)) baoLoi('Câu hỏi có dãy số giống số CCCD hoặc số điện thoại. Hãy xoá dãy số đó rồi gửi; trợ lý không cần thông tin cá nhân.');
@@ -291,7 +283,7 @@ async function gui(e) {
   if (e) e.preventDefault();
   if (tt.tamDung || dangHoi || choDongY) return;
   const q = lamSach(el.ta.value).trim();
-  if (!q) { baoLoi('Hãy gõ câu hỏi, hoặc chọn một hoàn cảnh bên dưới để xem câu hỏi thường gặp.'); el.ta.focus(); return; }
+  if (!q) { baoLoi('Hãy gõ câu hỏi, hoặc xem câu hỏi thường gặp theo chủ đề bên dưới.'); el.ta.focus(); return; }
   if (coSoCaNhan(q)) { baoLoi('Câu hỏi có dãy số giống số CCCD hoặc số điện thoại. Hãy xoá dãy số đó rồi gửi; trợ lý không cần thông tin cá nhân.'); el.ta.focus(); return; }
   // Lần đầu (hoặc hộp đổi phiên bản): hiện "Thông báo về dữ liệu cá nhân"; chưa bấm "Tôi đã hiểu" thì không gửi gì,
   // câu hỏi vẫn nằm trong ô.
@@ -401,7 +393,7 @@ function theTraLoiHTML({ kq, q, ma, gio }) {
   return h + '</article>';
 }
 
-/* ---------- Góp ý (AI chưa mở: không gửi đi đâu) ---------- */
+/* ---------- Góp ý (đang nâng cấp: không gửi đi đâu) ---------- */
 function moGopY(nut) {
   const o = $('#gop-y');
   if (o.firstChild) { o.innerHTML = ''; nut.setAttribute('aria-expanded', 'false'); return; }
@@ -434,7 +426,7 @@ function moGopY(nut) {
     else if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) m = 'Email chưa đúng dạng. Sửa lại hoặc để trống.';
     else if (em && !dongY) m = 'Muốn để lại email thì đánh dấu ô đồng ý, hoặc xoá email.';
     if (m) { loi.textContent = m; loi.hidden = false; return; }
-    // AI chưa mở: không gửi đi đâu, không lưu
+    // đang nâng cấp: không gửi đi đâu, không lưu
     o.innerHTML = '';
     nut.setAttribute('aria-expanded', 'false');
     baoThe(CAM_ON_GY);
@@ -495,7 +487,8 @@ async function taoAnh(t) {
     { f: 'italic 400 24px', c: '#46534F', t: DONG_DUOI, lh: 34, sau: 18 },
     { gach: true },
     { f: '700 40px', c: '#111816', t: TEN_TRANG, lh: 52 },
-    { f: '400 26px', c: '#46534F', t: 'trả lời tự động, có kiểm tra trích dẫn', lh: 36, sau: 14 },
+    // Board 16/12: ảnh ghi nhãn tình trạng (trang-thai.json) dưới tên trang
+    { f: '400 26px', c: '#46534F', t: dongTinhTrang(tt), lh: 36, sau: 14 },
     { f: '400 24px', c: '#46534F', t: `${t.gio} · Mã câu ${t.ma}`, lh: 34, sau: 18 },
     { gach: true },
     { f: '600 24px', c: '#0B5550', t: 'Câu bạn hỏi', lh: 34 },
@@ -569,12 +562,7 @@ function khiBam(e) {
   const mo = t.closest('[data-mo]');
   if (mo) { moFaq(mo.dataset.mo); return; }
   const cdBtn = t.closest('[data-cd]');
-  if (cdBtn && (cdBtn.classList.contains('sg') || cdBtn.closest('.ftabs'))) {
-    const cd = cdBtn.dataset.cd;
-    const laSg = cdBtn.classList.contains('sg');
-    chonChuDe(laSg && chuDe === cd ? '' : cd, laSg);
-    return;
-  }
+  if (cdBtn && cdBtn.closest('.ftabs')) { chonChuDe(cdBtn.dataset.cd); return; }
   const chip = t.closest('.chip');
   if (chip) {
     const ds = canCuTheo.get(chip.dataset.uid) || [];
@@ -620,7 +608,6 @@ function khiBam(e) {
 
 /* ---------- Khởi động ---------- */
 async function khoiDong() {
-  veTinhHuong();
   el.ta.addEventListener('input', khiGo);
   el.ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) gui(e); });
   el.form.addEventListener('submit', gui);
@@ -652,10 +639,6 @@ async function khoiDong() {
       hep: HEP,
     });
   } catch { boTri = null; /* lớp trang trí, lỗi thì bỏ qua */ }
-  const goiYMt = el.ta.placeholder;
-  const datGoiY = () => { el.ta.placeholder = HEP.matches ? GOI_Y_DT : goiYMt; };
-  if (HEP.addEventListener) HEP.addEventListener('change', datGoiY);
-  datGoiY();
   apDungTrangThai();
   datPha('idle');
   khiGo();

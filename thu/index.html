@@ -116,7 +116,7 @@
       <div class="ro"><dt>Đang tra</dt><dd data-ro="vb">chưa có câu hỏi</dd></div>
       <div class="ro"><dt>Đoạn tìm thấy</dt><dd data-ro="doan">chưa có</dd></div>
     </dl>
-    <div class="nk"><p class="nk-h"><span>Nhật ký tra cứu</span><span class="mau-nhan">dữ liệu mẫu</span></p><div class="log"></div></div>
+    <div class="nk"><p class="nk-h"><span>Nhật ký tra cứu</span></p><div class="log"></div></div>
     <p class="an-cap">Khung này cho thấy các bước tra văn bản. Chỉ để xem, không cần bấm.</p>
   </div></div>
 
@@ -124,7 +124,7 @@
     <header class="qa-head">
       <h1 class="qa-t" id="tieu-de">Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH</h1>
       <p class="status">
-        <span class="st-b" id="st-nhan">Thử nghiệm</span>
+        <span class="st-b" id="st-nhan">Đang nâng cấp, dữ liệu mẫu</span>
         <span class="st-h" id="st-lich">Lịch hoạt động dự kiến: hằng ngày, giờ sẽ thông báo</span>
         <span class="st-h" id="st-kho" hidden></span>
       </p>
@@ -137,9 +137,8 @@
 
     <form class="ask" id="o-hoi" novalidate autocomplete="off">
       <label class="ask-l" for="cau-hoi">Bạn muốn hỏi gì?</label>
-      <p class="ask-tip" id="goi-y">Nói rõ loại nhà và quy mô, ví dụ: nhà trọ 3 tầng, 10 phòng.</p>
       <div class="ask-box">
-        <textarea id="cau-hoi" rows="2" maxlength="400" aria-describedby="st-nhan goi-y rieng-tu dem" placeholder="Gõ câu hỏi bằng lời thường, như khi hỏi cán bộ…"></textarea>
+        <textarea id="cau-hoi" rows="2" maxlength="400" aria-describedby="st-nhan rieng-tu dem" placeholder="Hỏi bằng lời thường, nói rõ loại nhà và quy mô. Ví dụ: nhà trọ 3 tầng, 10 phòng…"></textarea>
         <button type="submit" class="send" id="gui"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span id="gui-chu">Gửi câu hỏi</span></button>
       </div>
       <div class="ask-meta"><span id="rieng-tu">Không nhập các thông tin cá nhân, dữ liệu nhạy cảm.</span><span class="cnt" id="dem">0/400 ký tự</span></div>
@@ -149,7 +148,7 @@
 
     <!-- Điện thoại (≤760px): khung phân tích gọn ngay dưới ô hỏi; js/bo-tri.js chuyển HUD (.an) vào đây -->
     <div class="an-dt" id="an-dt" hidden>
-      <button type="button" class="an-dt-nut" id="an-dt-nut" aria-expanded="false" aria-controls="an-dt-than"><span class="an-dt-t">Quá trình tra cứu</span><span class="an-dt-tom" id="an-dt-tom"></span><span class="mau-nhan">dữ liệu mẫu</span></button>
+      <button type="button" class="an-dt-nut" id="an-dt-nut" aria-expanded="false" aria-controls="an-dt-than"><span class="an-dt-t">Quá trình tra cứu</span><span class="an-dt-tom" id="an-dt-tom"></span></button>
       <div class="an-dt-than" id="an-dt-than"></div>
     </div>
 
@@ -166,10 +165,7 @@
 
     <div class="result" id="ket-qua" hidden></div>
 
-    <div class="sugg" id="tinh-huong">
-      <p class="sugg-l" id="th-l">Hoặc chọn hoàn cảnh của bạn để xem câu hỏi thường gặp:</p>
-      <div class="sugg-g" role="group" aria-labelledby="th-l"></div>
-    </div>
+    <p class="den-cd"><a href="#faq">Xem câu hỏi thường gặp theo chủ đề ngay bên dưới</a></p>
 
     <div class="empty" id="mo-ta">
       <p class="e-t">Câu trả lời sẽ hiện ở đây, gồm:</p>
@@ -221,8 +217,7 @@
     </section>
     <section class="mien-tru" aria-labelledby="mt-h">
       <h2 id="mt-h">Miễn trừ trách nhiệm</h2>
-      <p>Công cụ tham khảo thử nghiệm, không phải văn bản trả lời của cơ quan.</p>
-      <p>Trang này đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 90 ngày để cải thiện chất lượng.</p>
+      <p>Trang và công cụ tham khảo đang ở giai đoạn thử nghiệm, phục vụ mục đích cộng đồng, không phải trang chính thức hay văn bản trả lời của cơ quan Cảnh sát PCCC và CNCH. Câu hỏi được xử lý bởi dịch vụ trí tuệ nhân tạo và được lưu tối đa 90 ngày để cải thiện chất lượng.</p>
       <p class="dlcn-dong">Dữ liệu thu thập, kể cả địa chỉ IP, mã trình duyệt, chỉ dùng để trả lời, nâng cấp trang và chống tấn công mạng, chống lạm dụng. Địa chỉ IP, mã trình duyệt được lưu trữ nội bộ, tự động xoá sau 24 giờ. Chi tiết hiện khi anh/chị dùng Trợ lý AI.</p>
     </section>
     <p class="nguon-tin">Nguồn tin và ảnh: Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM (pccc-congan.hochiminhcity.gov.vn). <span id="tin-cap-nhat">Cập nhật tự động lúc …</span></p>
