@@ -38,7 +38,7 @@ test('docVanBan: lọc dòng sai khuôn, chỉ nhận còn/sắp có hiệu lự
 });
 
 test('nhomVanBan: Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định, Văn bản hợp nhất rồi loại khác; giữ thứ tự trong nhóm', () => {
-  assert.deepEqual(THU_TU_LOAI, ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Văn bản hợp nhất']);
+  assert.deepEqual(THU_TU_LOAI, ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Nghị quyết', 'Văn bản hợp nhất']);
   const ds = [vb({ loai: 'Quyết định', so_hieu: 'Q' }), vb({ loai: 'Khác', so_hieu: 'K' }), vb({ loai: 'Văn bản hợp nhất', so_hieu: 'H' }), vb({ loai: 'Thông tư', so_hieu: 'T1' }),
     vb({ loai: 'Luật', so_hieu: 'L' }), vb({ loai: 'Thông tư', so_hieu: 'T2' }), vb({ loai: 'QCVN-TCVN', so_hieu: 'Q1' }), vb({ loai: 'Nghị định', so_hieu: 'N' })];
   const n = nhomVanBan(ds);

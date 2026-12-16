@@ -4,7 +4,7 @@ Chạy: python tools/xuat_van_ban.py <bảng phân loại .csv> [--ra thu/du-lie
       (đường dẫn bảng phân loại truyền bằng tham số; kho công khai không ghi đường dẫn máy)
 
 - Chỉ xuất dòng trang_thai ∈ {CON-HIEU-LUC, SAP-CO-HIEU-LUC}, dung_cho_tro_ly = trich-dan, loại là văn bản
-  QPPL hoặc QCVN-TCVN (Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định, Văn bản hợp nhất); bỏ tài liệu,
+  QPPL hoặc QCVN-TCVN (Luật, Nghị định, Thông tư, QCVN-TCVN, Quyết định, Nghị quyết, Văn bản hợp nhất); bỏ tài liệu,
   công văn, nội bộ, dự thảo, tham khảo. Dòng còn/sắp hiệu lực + trích dẫn mà loại lạ: in cảnh báo, không bỏ âm thầm.
 - Gộp các tệp cùng một văn bản (cột trung_voi ghi tên tệp trùng, hoặc cùng loại + cùng số hiệu gốc trước phần
   ngoặc cuối) thành một mục; mục giữ dòng có mô tả đầy đủ (không phải "Bản PDF…"), trường trống lấy từ dòng
@@ -34,7 +34,9 @@ KHO = Path(__file__).resolve().parents[1]
 RA_MAC_DINH = KHO / "thu" / "du-lieu" / "van-ban.json"
 
 TRANG_THAI = {"CON-HIEU-LUC", "SAP-CO-HIEU-LUC"}
-LOAI = ["Luật", "Nghị định", "Thông tư", "QCVN-TCVN", "Quyết định", "Văn bản hợp nhất"]
+LOAI = ["Luật", "Nghị định", "Thông tư", "QCVN-TCVN", "Quyết định", "Nghị quyết", "Văn bản hợp nhất"]
+# Board 16/12: nghị quyết HĐND chỉ lên trang khi kho có tệp văn bản (NQ 23/2017 TP.HCM không tệp: trợ lý vẫn dùng, trang không hiện)
+CAN_TEP = {"Nghị quyết"}
 TRUONG = ["so_hieu", "loai", "co_quan", "ngay_ban_hanh", "ngay_hieu_luc", "mo_ta", "trang_thai", "nhan_canh_bao"]
 TRUONG_NGAY = ["ma_van_ban", "ngay_hieu_luc_iso", "ngay_het_hieu_luc_iso"]  # V9; rỗng thì không ghi khoá
 MA = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -87,7 +89,8 @@ def _sach(s) -> str:
 
 def _nhan(d: dict) -> bool:
     return (d.get("trang_thai") in TRANG_THAI and d.get("dung_cho_tro_ly") == "trich-dan"
-            and d.get("loai") in LOAI and not THU_MUC_LOAI_BO.search(d.get("thu_muc_de_xuat") or ""))
+            and d.get("loai") in LOAI and not THU_MUC_LOAI_BO.search(d.get("thu_muc_de_xuat") or "")
+            and not (d.get("loai") in CAN_TEP and not (d.get("duong_dan_tuong_doi") or "").strip()))
 
 
 def _gop(ds: list[dict]) -> list[list[dict]]:

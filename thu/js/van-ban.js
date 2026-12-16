@@ -6,7 +6,7 @@
 import { boDau } from './loi.js';
 import { homNayVN, laNgayISO, ngayNen, thamKhaoNgay, trangThaiNgay } from './hieu-luc.js';
 
-export const THU_TU_LOAI = ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Văn bản hợp nhất'];
+export const THU_TU_LOAI = ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Nghị quyết', 'Văn bản hợp nhất'];
 const TRANG_THAI = ['CON-HIEU-LUC', 'SAP-CO-HIEU-LUC'];
 const TRUONG = ['so_hieu', 'loai', 'co_quan', 'ngay_ban_hanh', 'ngay_hieu_luc', 'mo_ta', 'trang_thai', 'nhan_canh_bao', 'linh_vuc',
   'ma_van_ban', 'ngay_hieu_luc_iso', 'ngay_het_hieu_luc_iso'];

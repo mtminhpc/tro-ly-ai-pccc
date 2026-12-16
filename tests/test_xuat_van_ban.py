@@ -158,6 +158,17 @@ def test_van_ban_hop_nhat_duoc_xuat_xep_sau_quyet_dinh(tmp_path):
     assert ds[1]["so_hieu"] == "02/2026/VBHN-NĐ-BTP (hợp nhất NĐ 189/2025/NĐ-CP)"
 
 
+def test_nghi_quyet_hdnd_chi_xuat_khi_co_tep(tmp_path):
+    """Board 16/12: NQ 57/2026 TP.HCM (có tệp) lên trang; NQ 23/2017 (không tệp) không lên trang."""
+    p = ghi_csv(tmp_path, [
+        dong(258, loai="Nghị quyết", so_hieu="57/2026/NQ-HĐND (TP.HCM)", duong_dan_tuong_doi="bo sung\\nq57.pdf"),
+        dong(263, loai="Nghị quyết", so_hieu="23/2017/NQ-HĐND (TP.HCM)", duong_dan_tuong_doi=""),
+        dong(14, loai="Quyết định", so_hieu="728/QĐ-BCA"),
+    ])
+    ds = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    assert [x["so_hieu"] for x in ds] == ["728/QĐ-BCA", "57/2026/NQ-HĐND (TP.HCM)"]
+
+
 def test_dong_con_hieu_luc_trich_dan_loai_la_thi_in_canh_bao(tmp_path, capsys):
     """Mọi dòng còn/sắp hiệu lực + trích dẫn đều được xuất, hoặc in cảnh báo (không bỏ âm thầm)."""
     p = ghi_csv(tmp_path, [
