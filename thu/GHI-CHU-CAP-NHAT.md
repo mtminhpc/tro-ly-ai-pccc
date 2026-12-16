@@ -1,11 +1,14 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## TL1 — cập nhật dữ liệu 16/12/2026
+- Câu hỏi thường gặp: 36 câu (thêm thoát nạn khi cháy, sạc xe điện trong nhà ở và chung cư, bếp gas trong nhà ở, pháo); cập nhật căn cứ số 114 và bình chữa cháy cho nhà ở riêng lẻ.
+
 ## TL1 — 16/12/2026 (bản trình diễn, giai đoạn thử nghiệm)
 
 **Đã có**
 - Trang tra cứu kiểu cổng thông tin cơ quan: dòng gọi 114, tên đơn vị, menu, ngày và chữ chạy.
 - Khung hỏi gọn: nhãn "Đang nâng cấp, dữ liệu mẫu" cùng dòng lịch hoạt động dự kiến (8h00–12h00 và 15h00–17h00 hằng ngày), gợi ý cách hỏi nằm trong ô hỏi.
-- Câu hỏi thường gặp theo chủ đề: 32 câu đã duyệt, mỗi câu có căn cứ; bấm căn cứ để xem nguyên văn điều khoản.
+- Câu hỏi thường gặp theo chủ đề: các câu đã duyệt, mỗi câu có căn cứ; bấm căn cứ để xem nguyên văn điều khoản.
 - 4 câu minh hoạ cho khung trình diễn quá trình tra cứu.
 - Tin tức PCCC và Hướng dẫn cộng đồng tự cập nhật, đọc toàn bài ngay trên trang, ghi rõ nguồn.
 - Danh mục văn bản pháp luật còn hoặc sắp có hiệu lực, xếp theo loại và ngày ban hành, có ô lọc.

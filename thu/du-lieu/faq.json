@@ -692,6 +692,12 @@
     {
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 2 điểm a",
+     "trich": "Có phương tiện phòng cháy, chữa cháy phù hợp với khả năng, điều kiện thực tế để sẵn sàng chữa cháy, thoát nạn"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
      "vi_tri": "Điều 23 khoản 1",
      "trich": "Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật"
     },
@@ -744,7 +750,7 @@
      "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân vi phạm hành chính"
     }
    ],
-   "luu_y": "Loại, số lượng bình theo QCVN 10:2025/BCA và TCVN 7435-1. Nếu để xảy ra cháy, mức phạt hành vi không trang bị tăng gấp hai lần (khoản 10 Điều 20 NĐ 106/2025). Phụ lục IV NĐ 105/2025 sẽ được thay bằng Phụ lục IV NĐ 347/2026 khi Luật sửa đổi Luật PCCC có hiệu lực; nội dung về bình chữa cháy giữ nguyên."
+   "luu_y": "Với nhà, công trình thuộc phạm vi QCVN 10:2025/BCA, loại, số lượng bình tính theo QCVN 10 (QCVN dẫn chiếu TCVN 7435-1); nhà ở riêng lẻ chỉ để ở trang bị theo khoản 2, khoản 5 Điều 20 Luật PCCC và CNCH. Nếu để xảy ra cháy, mức phạt hành vi không trang bị tăng gấp hai lần (khoản 10 Điều 20 NĐ 106/2025). Từ 01/3/2027 (khi Luật sửa đổi, bổ sung Luật PCCC và CNCH 2026, số 42/2026/QH16, có hiệu lực), Phụ lục IV NĐ 105/2025 được thay bằng Phụ lục IV NĐ 347/2026; nội dung về bình chữa cháy giữ nguyên."
   },
   {
    "ma": "F23",
@@ -963,6 +969,18 @@
      "trich": "Bình chữa cháy được bố trí ở vị trí dễ thấy, dễ lấy … Không được để bình chữa cháy tập trung một chỗ … Bình chữa cháy phải luôn sẵn sàng để sử dụng ngay lập tức … Nơi mà những người theo đường thoát nạn dễ dàng nhìn thấy … Gần lối ra, vào phòng, cầu thang bộ, hành lang và lối đi … Gần các thiết bị sinh nhiệt … Ở những vị trí khuất sau cửa ra, vào, trong tủ không quan sát được bình chữa cháy hoặc hốc sâu … Nơi có thể gây cản trở lối thoát nạn"
     },
     {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 2 điểm a",
+     "trich": "Có phương tiện phòng cháy, chữa cháy phù hợp với khả năng, điều kiện thực tế để sẵn sàng chữa cháy, thoát nạn"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 5",
+     "trich": "Đối với nhà ở tại thành phố trực thuộc trung ương thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy theo quy định của pháp luật, quy chuẩn kỹ thuật trong hoạt động phòng cháy, chữa cháy thì phải trang bị bình chữa cháy"
+    },
+    {
      "ma_van_ban": "nd-106-2025",
      "van_ban": "NĐ 106/2025/NĐ-CP",
      "vi_tri": "Điều 21 khoản 1",
@@ -975,7 +993,7 @@
      "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
     }
    ],
-   "luu_y": "Bình chữa cháy nên có màu đỏ. Số lượng, loại bình tính theo TCVN 7435-1 mà QCVN 10:2025/BCA dẫn chiếu; tổ chức vi phạm bị phạt gấp đôi."
+   "luu_y": "Bình chữa cháy nên có màu đỏ. Với nhà, công trình thuộc phạm vi QCVN 10:2025/BCA, số lượng, loại bình tính theo TCVN 7435-1 mà QCVN 10 dẫn chiếu; nhà ở riêng lẻ chỉ để ở trang bị theo khoản 2, khoản 5 Điều 20 Luật PCCC và CNCH. Tổ chức vi phạm bị phạt gấp đôi."
   },
   {
    "ma": "F30",
@@ -1023,6 +1041,12 @@
      "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất … Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114"
     },
     {
+     "ma_van_ban": "tt-37-2025-bca",
+     "van_ban": "TT 37/2025/TT-BCA",
+     "vi_tri": "Điều 5 khoản 3",
+     "trich": "Thông tin báo cháy, báo tình huống cứu nạn, cứu hộ được tiếp nhận: qua Hệ thống tổng đài tiếp nhận cuộc gọi từ số điện thoại 113, 114, 115"
+    },
+    {
      "ma_van_ban": "nd-106-2025",
      "van_ban": "NĐ 106/2025/NĐ-CP",
      "vi_tri": "Điều 27 khoản 4",
@@ -1035,7 +1059,7 @@
      "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
     }
    ],
-   "luu_y": "Luật nghiêm cấm báo cháy giả, báo tình huống cứu nạn, cứu hộ giả (khoản 6 Điều 14 Luật PCCC và CNCH)."
+   "luu_y": "Luật nghiêm cấm báo cháy giả, báo tình huống cứu nạn, cứu hộ giả (khoản 6 Điều 14 Luật PCCC và CNCH). Từ 01/3/2027, Luật sửa đổi, bổ sung Luật PCCC và CNCH 2026 bỏ số 114 khỏi khoản 2 Điều 6 Luật PCCC và CNCH (đổi thành \"thiết lập thống nhất trong cả nước\"); tổng đài 114 vẫn tiếp nhận tin báo cháy theo khoản 3 Điều 5 Thông tư 37/2025/TT-BCA."
   },
   {
    "ma": "F32",
@@ -1129,6 +1153,198 @@
     }
    ],
    "luu_y": "Ngoài phạt tiền, người vi phạm bị buộc khắc phục: tháo gương, mở cửa theo chiều thoát nạn, di chuyển vật cản, duy trì đèn chiếu sáng sự cố và chỉ dẫn thoát nạn, duy trì hoặc bảo đảm đủ lối thoát nạn. Riêng hành vi không có đủ lối thoát nạn của nhà, công trình (điểm b khoản 5 Điều 24 NĐ 106/2025) còn có thể bị đình chỉ hoạt động từ 01 tháng đến 03 tháng. Khoản 3 Điều 24 (khóa cửa, không duy trì cửa trên lối thoát nạn) đã bị NĐ 69/2026 bãi bỏ, nay không còn mức phạt riêng; hành vi này có thể bị xét theo không duy trì lối thoát nạn (điểm a khoản 4 hoặc 5 Điều 24). Luật cấm cản trở, làm mất tác dụng của lối thoát nạn. Không lắp đèn chiếu sáng sự cố, chỉ dẫn thoát nạn bị phạt từ 10.000.000 đồng đến 15.000.000 đồng; lắp không bảo đảm quy định từ 5.000.000 đồng đến 7.000.000 đồng (khoản 5, khoản 3 Điều 20 NĐ 106/2025). Không duy trì đèn mà để xảy ra cháy thì phạt gấp hai lần (khoản 7 Điều 21)."
+  },
+  {
+   "ma": "F33",
+   "chu_de": "khac",
+   "hoi": "Khi xảy ra cháy trong nhà ở, chung cư, người dân cần làm gì để thoát nạn an toàn?",
+   "tra_loi": "Báo ngay cho lực lượng PCCC, Công an hoặc UBND cấp xã gần nhất, gọi 114; ưu tiên cứu người; tham gia chữa cháy trong điều kiện, khả năng cho phép và chấp hành người chỉ huy chữa cháy. Bộ Công an khuyến cáo: báo người xung quanh, cháy lớn thì thoát ra ngay; dùng khăn ướt che mũi miệng, cúi thấp người, đi theo lối thoát nạn, thang bộ; tuyệt đối không dùng thang máy, không quay lại lấy đồ; thử cửa bằng mu bàn tay, cửa nóng thì không mở. Bị kẹt thì đóng cửa, bịt khe bằng vải ướt, ra cửa sổ, ban công ra hiệu và báo vị trí cho lực lượng cứu nạn.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 6 khoản 1, khoản 2",
+     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất … Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114"
+    },
+    {
+     "ma_van_ban": "tt-37-2025-bca",
+     "van_ban": "TT 37/2025/TT-BCA",
+     "vi_tri": "Điều 5 khoản 3",
+     "trich": "Thông tin báo cháy, báo tình huống cứu nạn, cứu hộ được tiếp nhận: qua Hệ thống tổng đài tiếp nhận cuộc gọi từ số điện thoại 113, 114, 115"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 5 khoản 5",
+     "trich": "ưu tiên cứu người, cứu tài sản"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 25 khoản 1",
+     "trich": "Người phát hiện cháy, cơ quan, tổ chức, hộ gia đình, cá nhân gần nơi xảy ra cháy có trách nhiệm tham gia chữa cháy trong điều kiện, khả năng cho phép"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 7 điểm b, điểm đ",
+     "trich": "Tìm hiểu kiến thức về phòng cháy, chữa cháy, cứu nạn, cứu hộ và kỹ năng thoát nạn … chấp hành yêu cầu, quyết định của người chỉ huy chữa cháy, người chỉ huy cứu nạn, cứu hộ khi tham gia chữa cháy, cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 2 điểm b",
+     "trich": "Bố trí, duy trì lối thoát nạn, lối ra khẩn cấp hoặc lối đi bảo đảm việc thoát nạn"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 14 khoản 10",
+     "trich": "cản trở lối thoát nạn; làm mất tác dụng của lối thoát nạn, đường thoát nạn, ngăn cháy lan"
+    }
+   ],
+   "luu_y": "Pháp luật quy định báo cháy, ưu tiên cứu người, giữ lối thoát nạn; các kỹ năng cụ thể (khăn ướt, cúi thấp, không dùng thang máy, thử cửa, khi bị kẹt) là khuyến cáo chính thức của Bộ Công an, không phải điều khoản luật nên không có câu trích nguyên văn: bài \"Người dân cần trang bị những kỹ năng cần thiết để xử lý khi có cháy\", Cổng Thông tin điện tử Bộ Công an, 13/5/2023, https://bocongan.gov.vn/bai-viet/nguoi-dan-can-trang-bi-nhung-ky-nang-can-thiet-de-xu-ly-khi-co-chay-d22-t35134. Phòng PC07 Công an TP.HCM hướng dẫn tương tự: che mũi miệng, cúi thấp người, di chuyển theo lối thoát nạn, không quay lại lấy đồ đạc. Phòng ngừa từ trước: nhà ở phải bố trí, duy trì lối thoát nạn; không khóa, chắn lối thoát nạn. Khoản 2 Điều 20 Luật PCCC và CNCH (lối thoát nạn) áp cho nhà ở không thuộc khoản 3, 4 Điều 20 (thường là nhà ở riêng lẻ); chung cư theo quy chuẩn kỹ thuật hoặc Điều 23 Luật PCCC và CNCH. Từ 01/3/2027, Luật sửa đổi, bổ sung Luật PCCC và CNCH 2026 bỏ số 114 khỏi khoản 2 Điều 6 Luật PCCC và CNCH (đổi thành \"thiết lập thống nhất trong cả nước\"); tổng đài 114 vẫn tiếp nhận tin báo cháy theo khoản 3 Điều 5 Thông tư 37/2025/TT-BCA."
+  },
+  {
+   "ma": "F34",
+   "chu_de": "khac",
+   "hoi": "Sạc xe máy điện, xe đạp điện trong nhà ở hoặc chung cư có được không, cần lưu ý gì?",
+   "tra_loi": "Được, nhưng chỉ dùng bộ sạc bảo đảm quy chuẩn kỹ thuật quốc gia; nơi sạc trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy; khu vực sạc tập trung còn phải có giải pháp ngăn cháy và phương tiện chữa cháy; không để xe cản trở lối thoát nạn. Chung cư: từ 15/12/2026, khu vực sạc ưu tiên ngoài trời, trên mặt đất; chủ sở hữu chung cư hiện hữu phải rà soát khu để, sạc, đổi pin xe điện trong 6 tháng, chưa đạt thì cải tạo. Cục Cảnh sát PCCC và CNCH khuyến cáo: dùng bộ sạc chính hãng; không sạc qua đêm; sạc nơi khô ráo, thoáng, xa vật dễ cháy.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 24 khoản 1 điểm d",
+     "trich": "Chỉ được sử dụng thiết bị sạc điện cho xe động cơ điện bảo đảm quy chuẩn kỹ thuật quốc gia; nơi sạc điện cho xe động cơ điện trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy; khu vực sạc điện cho xe động cơ điện tập trung trong nhà còn phải có giải pháp ngăn cháy và trang bị phương tiện chữa cháy phù hợp, bảo đảm tiêu chuẩn"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 14 khoản 10",
+     "trich": "cản trở lối thoát nạn; làm mất tác dụng của lối thoát nạn, đường thoát nạn, ngăn cháy lan"
+    },
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "mục 2.10.2.1",
+     "trich": "Phải theo thứ tự ưu tiên: ngoài trời, trên mặt đất, tầng bán hầm, tầng hầm 1 rồi đến các tầng hầm tiếp theo"
+    },
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "Điều 2 khoản 1, khoản 2 Thông tư 31/2026/TT-BXD",
+     "trich": "Thông tư này có hiệu lực kể từ ngày 15 tháng 12 năm 2026 … Đối với khu vực để xe điện, khu vực sạc xe điện, khu vực đổi pin tại nhà chung cư hiện hữu, trong thời hạn 6 tháng kể từ ngày Thông tư này có hiệu lực thi hành, chủ sở hữu nhà chung cư theo quy định của pháp luật nhà ở hoặc tổ chức, cá nhân được ủy quyền phải hoàn thành việc rà soát … trường hợp chưa tuân thủ các quy định của quy chuẩn này thì phải thực hiện sửa chữa, cải tạo công trình"
+    }
+   ],
+   "luu_y": "Cục C07 còn khuyến cáo không sạc khi không có người lớn ở nhà, pin phồng, nứt thì thay. Các lời khuyên cụ thể (không sạc qua đêm, vị trí sạc, dấu hiệu pin) là khuyến cáo của Cục Cảnh sát PCCC và CNCH, không phải điều khoản luật: bài \"An toàn phòng, chống cháy khi sạc xe điện\", mục Hướng dẫn cộng đồng, 24/5/2024, https://canhsatpccc.gov.vn/vi/news/huong-dan-cong-dong/an-toan-phong-chong-chay-khi-sac-xe-dien-614. Khu vực sạc tập trung trong nhà không có giải pháp ngăn cháy bị phạt nặng (xem câu sạc xe trong nhà trọ). Phần chung cư căn cứ Sửa đổi 01:2026 QCVN 04:2021/BXD ban hành kèm Thông tư 31/2026/TT-BXD (hiệu lực 15/12/2026); yêu cầu chi tiết khu vực sạc chung (khoang cháy riêng, báo cháy, chữa cháy tự động…) xem câu về chung cư bố trí chỗ sạc."
+  },
+  {
+   "ma": "F35",
+   "chu_de": "khac",
+   "hoi": "Dùng bếp gas, bình gas trong nhà ở cần lưu ý gì để phòng cháy, nổ?",
+   "tra_loi": "Nhà ở phải bố trí bếp đun nấu bảo đảm an toàn, không để vật, chất dễ cháy, nổ gần nguồn lửa, nguồn nhiệt; chủ hộ thường xuyên tự kiểm tra, khắc phục nguy cơ cháy, nổ. Gas là hàng hóa nguy hiểm, khí dễ cháy. Công an TP.HCM khuyến cáo: mua gas ở cửa hàng rõ địa chỉ, không nhận bình móp, hư hỏng; đặt bình đứng, nơi thông thoáng, xa nguồn lửa; thường xuyên kiểm tra van, dây dẫn, không dùng lửa dò rò rỉ; nấu xong khóa van. Ngửi thấy mùi gas: không bật, tắt điện, không dùng lửa, điện thoại; khóa van nếu an toàn, ra ngoài và gọi 114.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 1 điểm b",
+     "trich": "Bố trí bếp đun nấu, nơi thờ cúng, đốt vàng mã bảo đảm an toàn; không để vật, chất dễ cháy, nổ gần nguồn lửa, nguồn nhiệt"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 6 điểm a, điểm c",
+     "trich": "Thực hiện quy định tại Điều 20 và Điều 21 của Luật này … Thường xuyên tự kiểm tra, phát hiện và khắc phục kịp thời nguy cơ gây cháy, nổ, tai nạn, sự cố"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 7 điểm c",
+     "trich": "Bảo đảm an toàn trong sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt, chất dễ cháy, nổ"
+    },
+    {
+     "ma_van_ban": "nd-161-2024",
+     "van_ban": "NĐ 161/2024/NĐ-CP",
+     "vi_tri": "Phụ lục I",
+     "trich": "441 KHÍ DẦU MỎ, HÓA LỎNG 1075 2 2.1"
+    },
+    {
+     "ma_van_ban": "nd-161-2024",
+     "van_ban": "NĐ 161/2024/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1 điểm b",
+     "trich": "Loại 2. Khí … Nhóm 2.1: Khí dễ cháy"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 6 khoản 2",
+     "trich": "Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114"
+    },
+    {
+     "ma_van_ban": "tt-37-2025-bca",
+     "van_ban": "TT 37/2025/TT-BCA",
+     "vi_tri": "Điều 5 khoản 3",
+     "trich": "Thông tin báo cháy, báo tình huống cứu nạn, cứu hộ được tiếp nhận: qua Hệ thống tổng đài tiếp nhận cuộc gọi từ số điện thoại 113, 114, 115"
+    }
+   ],
+   "luu_y": "Các lời khuyên cụ thể về bình gas, xử lý rò rỉ là khuyến cáo của Phòng PC07 Công an TP.HCM, không phải điều khoản luật: bài \"Khuyến cáo quan trọng sau vụ nổ nghiêm trọng ở TP.HCM\", 24/11/2026, https://pccc-congan.hochiminhcity.gov.vn/w/khuyen-cao-quan-trong-sau-vu-no-nghiem-trong-o-2611240524 và bài \"An toàn PCCC gas từ bếp gia đình đến cửa hàng kinh doanh, quán ăn\". Gas đang cháy ở chỗ rò rỉ thì không cố dập khi chưa ngắt được nguồn gas. Nhà ở có bán gas xem câu về cửa hàng gas. Từ 01/3/2027, Luật sửa đổi, bổ sung Luật PCCC và CNCH 2026 bỏ số 114 khỏi khoản 2 Điều 6 Luật PCCC và CNCH (đổi thành \"thiết lập thống nhất trong cả nước\"); tổng đài 114 vẫn tiếp nhận tin báo cháy theo khoản 3 Điều 5 Thông tư 37/2025/TT-BCA."
+  },
+  {
+   "ma": "F36",
+   "chu_de": "khac",
+   "hoi": "Người dân có được đốt pháo, bắn pháo hoa vào dịp Tết, đám cưới không? Vi phạm bị phạt thế nào?",
+   "tra_loi": "Pháo nổ, kể cả pháo hoa nổ, bị nghiêm cấm mua bán, tàng trữ, vận chuyển, sử dụng, trừ tổ chức, doanh nghiệp thuộc Bộ Công an, Bộ Quốc phòng được giao nhiệm vụ. Pháo hoa không gây tiếng nổ: người có năng lực hành vi dân sự đầy đủ được dùng dịp lễ, tết, sinh nhật, cưới hỏi, hội nghị, khai trương, ngày kỷ niệm, hoạt động văn hóa, nghệ thuật, và chỉ được mua tại nơi được phép kinh doanh pháo hoa. Phạt cá nhân: sử dụng pháo hoa không đúng quy định từ 2.000.000 đồng đến 5.000.000 đồng; sử dụng trái phép pháo nổ từ 20.000.000 đồng đến 40.000.000 đồng; tổ chức gấp 02 lần.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-58-2026",
+     "van_ban": "NĐ 58/2026/NĐ-CP",
+     "vi_tri": "Điều 3 khoản 1 (sửa khoản 1 Điều 5 NĐ 137/2020)",
+     "trich": "Nghiên cứu, chế tạo, sản xuất, mua bán, xuất khẩu, nhập khẩu, tàng trữ, vận chuyển, sử dụng hoặc chiếm đoạt pháo nổ; trừ trường hợp tổ chức, doanh nghiệp thuộc Bộ Công an, Bộ Quốc phòng được Bộ trưởng Bộ Công an hoặc Bộ trưởng Bộ Quốc phòng giao nhiệm vụ nghiên cứu, sản xuất, nhập khẩu, xuất khẩu, cung cấp, vận chuyển, sử dụng pháo hoa nổ"
+    },
+    {
+     "ma_van_ban": "nd-137-2020",
+     "van_ban": "NĐ 137/2020/NĐ-CP",
+     "vi_tri": "Điều 3 khoản 1 điểm a, điểm b",
+     "trich": "Pháo nổ gây ra tiếng rít, tiếng nổ và hiệu ứng màu sắc trong không gian được gọi là pháo hoa nổ … Pháo hoa là sản phẩm được chế tạo, sản xuất thủ công hoặc công nghiệp, khi có tác động của xung kích thích cơ, nhiệt, hóa hoặc điện tạo ra các hiệu ứng âm thanh, ánh sáng, màu sắc trong không gian, không gây ra tiếng nổ"
+    },
+    {
+     "ma_van_ban": "nd-137-2020",
+     "van_ban": "NĐ 137/2020/NĐ-CP",
+     "vi_tri": "Điều 5 khoản 2",
+     "trich": "Nghiên cứu, chế tạo, sản xuất, mua bán, xuất khẩu, nhập khẩu, tàng trữ, vận chuyển, sử dụng trái phép pháo hoa, thuốc pháo"
+    },
+    {
+     "ma_van_ban": "nd-137-2020",
+     "van_ban": "NĐ 137/2020/NĐ-CP",
+     "vi_tri": "Điều 17",
+     "trich": "Cơ quan, tổ chức, cá nhân có năng lực hành vi dân sự đầy đủ được sử dụng pháo hoa trong các trường hợp sau: Lễ, tết, sinh nhật, cưới hỏi, hội nghị, khai trương, ngày kỷ niệm và trong hoạt động văn hóa, nghệ thuật … Cơ quan, tổ chức, cá nhân khi sử dụng pháo hoa chỉ được mua pháo hoa tại các tổ chức, doanh nghiệp được phép sản xuất, kinh doanh pháo hoa"
+    },
+    {
+     "ma_van_ban": "nd-58-2026",
+     "van_ban": "NĐ 58/2026/NĐ-CP",
+     "vi_tri": "Điều 3 khoản 16 (sửa điểm a khoản 2 Điều 14 NĐ 137/2020)",
+     "trich": "Việc kinh doanh pháo hoa do tổ chức, doanh nghiệp thuộc Bộ Công an, Bộ Quốc phòng thực hiện và phải được cơ quan Công an có thẩm quyền cấp Giấy chứng nhận đủ điều kiện về an ninh, trật tự"
+    },
+    {
+     "ma_van_ban": "nd-282-2025",
+     "van_ban": "NĐ 282/2025/NĐ-CP",
+     "vi_tri": "Điều 13 khoản 1 điểm b",
+     "trich": "Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với một trong những hành vi sau đây … Sử dụng pháo hoa không đúng quy định của pháp luật"
+    },
+    {
+     "ma_van_ban": "nd-282-2025",
+     "van_ban": "NĐ 282/2025/NĐ-CP",
+     "vi_tri": "Điều 13 khoản 4 điểm đ",
+     "trich": "Phạt tiền từ 20.000.000 đồng đến 40.000.000 đồng đối với một trong những hành vi sau đây … Sử dụng trái phép hoặc chiếm đoạt pháo nổ, pháo hoa nổ, thuốc pháo"
+    },
+    {
+     "ma_van_ban": "nd-282-2025",
+     "van_ban": "NĐ 282/2025/NĐ-CP",
+     "vi_tri": "Điều 5 khoản 2",
+     "trich": "Mức phạt tiền quy định tại Chương II Nghị định này là mức phạt được áp dụng đối với hành vi vi phạm hành chính của cá nhân. Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Từ 15/3/2026 (NĐ 58/2026/NĐ-CP), việc kinh doanh pháo hoa chỉ do tổ chức, doanh nghiệp thuộc Bộ Công an, Bộ Quốc phòng thực hiện. Bắn pháo hoa nổ chỉ do cơ quan có thẩm quyền tổ chức (Điều 11, 12 NĐ 137/2020, đã sửa bởi NĐ 58/2026). Mua bán, tàng trữ, vận chuyển trái phép pháo nổ chưa đến mức truy cứu trách nhiệm hình sự thì xử phạt theo nghị định về buôn bán hàng cấm (khoản 6 Điều 13 NĐ 282/2025); số lượng lớn có thể bị truy cứu hình sự. Mua bán, tàng trữ, vận chuyển pháo hoa trái phép bị phạt theo số kg (khoản 5 Điều 13 NĐ 282/2025). NĐ 137/2020/NĐ-CP đã được sửa bởi NĐ 56/2023/NĐ-CP và NĐ 58/2026/NĐ-CP; câu này trích theo bản sửa mới nhất (các điểm NĐ 56/2023 sửa về pháo đã được NĐ 58/2026 sửa tiếp hoặc không liên quan câu hỏi)."
   }
  ]
 }
