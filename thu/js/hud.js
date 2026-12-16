@@ -78,7 +78,7 @@ export function taoHud(canvas, dsVanBan) {
     return T;
   }
   const T = {
-    idx: tag('chỉ mục', `${vb.length} văn bản`, { minor: true }),
+    idx: tag('chỉ mục', vb.length ? `${vb.length} văn bản` : 'đang nạp', { minor: true }),
     guard: tag('bộ lọc lạc đề', 'đang chờ'),
     hub: tag('hợp nhất', 'đang đối chiếu', { minor: true }),
   };
@@ -296,7 +296,7 @@ export function taoHud(canvas, dsVanBan) {
       datRo(vb.length ? vb[0].nhan : `${vb.length} văn bản`, 'đang tìm');
       if (!RM.matches && vb.length > 1) {
         let i = 0;
-        roT = setInterval(() => { if (document.hidden) return; i = (i + 1) % vb.length; datRo(vb[i].nhan, null); }, 380);
+        roT = setInterval(() => { if (document.hidden || !vb.length) return; i = (i + 1) % vb.length; datRo(vb[i].nhan, null); }, 380);
       } else if (vb.length > 1) datRo(`${vb.length} văn bản`, null);
       return;
     }
@@ -402,11 +402,12 @@ export function taoHud(canvas, dsVanBan) {
     /** Nạp danh sách văn bản sau khi dữ liệu tải xong (khung đã hiện từ trước). */
     datVanBan(ds) {
       nhanVanBan(ds);
-      for (const { t } of docTags) { t.el.remove(); tags.splice(tags.indexOf(t), 1); }
+      for (const { t } of docTags) { t.el.remove(); const j = tags.indexOf(t); if (j >= 0) tags.splice(j, 1); }
       docTags = taoTheVb();
       T.idx.set('chỉ mục', `${vb.length} văn bản`);
       if (khoi && khoi.k.classList.contains('cho')) { const h = khoi.k.querySelector('.nk-q'); if (h) h.textContent = chuCho(); }
       W = 0; resize();
+      setStrip(P.state);
     },
     bat() {
       hotDocs = new Set();

@@ -79,6 +79,8 @@ let henDoc = 0;
 let tt = docTrangThai(null);
 let chuDe = '';
 let hud = null;
+/** Lượt tải dữ liệu đầu (faq, câu mẫu, trạng thái); gửi câu hỏi sớm thì chờ lượt này. */
+let daTai = Promise.resolve();
 let boTri = null; // điện thoại: HUD trong khung gọn dưới ô hỏi (js/bo-tri.js)
 let dangHoi = false;
 let choDongY = false;
@@ -300,6 +302,9 @@ async function gui(e) {
   if (!dongY) { el.ta.focus(); return; }
   if (tt.tamDung || dangHoi) return;
   dangHoi = true;
+  // gửi sớm (dữ liệu câu mẫu chưa về): chờ tải xong rồi mới tra, để nhật ký và kết quả khớp nhau
+  await daTai;
+  if (tt.tamDung) { dangHoi = false; return; }
   el.gui.disabled = true;
   el.guiChu.textContent = 'Đang trả lời…';
   anLoi();
@@ -659,7 +664,8 @@ async function khoiDong() {
 
   // Khung trình diễn dựng NGAY (không chờ tải dữ liệu), danh sách văn bản nạp sau khi tải xong
   try { hud = taoHud(el.canvas, []); } catch { hud = null; /* lớp trang trí, lỗi thì bỏ qua */ }
-  const [rf, rm, rt] = await Promise.allSettled([taiFaq(), taiMinhHoa(), taiJson('../trang-thai.json')]);
+  daTai = Promise.allSettled([taiFaq(), taiMinhHoa(), taiJson('../trang-thai.json')]);
+  const [rf, rm, rt] = await daTai;
   tt = docTrangThai(rt.status === 'fulfilled' ? rt.value : null);
   apDungTrangThai();
   if (rm.status === 'fulfilled') { mh = rm.value.cau; mhMau = rm.value.mau === true; mhDaTai = true; }
