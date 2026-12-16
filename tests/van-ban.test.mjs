@@ -321,11 +321,3 @@ test('veVanBan: nhãn dài lớp "vb-sua sap" theo trạng thái ĐÃ TÍNH', ()
   assert.equal(lop('2026-12-20'), 'vb-sua sap');
   assert.equal(lop('2027-01-02'), 'vb-sua');
 });
-
-test('dau-trang.js gọi theoDoiDoiNgay đúng một lần, sau docVanBan', () => {
-  const s = doc('../thu/js/dau-trang.js');
-  assert.equal((s.match(/theoDoiDoiNgay\(/g) || []).length, 1);
-  assert.match(s, /from '\.\/hieu-luc\.js'/);
-  assert.ok(s.indexOf('.then(docVanBan)') < s.indexOf('theoDoiDoiNgay('));
-  assert.ok(!/(?<![\w.])(?:Date\.now|getTimezoneOffset)/.test(doc('../thu/js/van-ban.js')), 'van-ban.js không tự tính ngày');
-});

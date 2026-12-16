@@ -1,5 +1,11 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## TL3 — 16/12/2026 (câu hỏi thường gặp theo ngày hiệu lực)
+- Câu hỏi thường gặp tự ẩn căn cứ hết hiệu lực và tự đổi sang căn cứ, câu trả lời mới đúng ngày theo giờ Việt Nam.
+- Bốn câu về phạt không trang bị bình chữa cháy, báo cháy, thoát nạn khi cháy và dùng bếp gas đã đặt sẵn ngày chuyển 01/03/2027.
+- Câu về nơi báo cháy: viết gọn lại ý gọi 114, thêm căn cứ Thông tư 37/2025/TT-BCA.
+- Trang để mở qua đêm tự tải lại cả ở mục câu hỏi, trừ khi đang gõ dở hoặc đang chờ trả lời.
+
 ## TL2 — 16/12/2026 (văn bản tự chuyển hiệu lực theo ngày)
 - Mục "Văn bản pháp luật" tự tính hiệu lực theo ngày giờ Việt Nam mỗi lần mở trang: văn bản sắp có hiệu lực tự thành còn hiệu lực đúng ngày; văn bản hết hiệu lực tự ẩn; bản hợp nhất quá ngày cuối hiện nhãn "Tham khảo".
 - Câu đầu nhãn tự sinh: sắp có hiệu lực, còn hiệu lực đến hết ngày…, sẽ bị sửa đổi / đã bị sửa đổi từ ngày…, đã có hiệu lực từ ngày…; nhãn ngắn "Sắp sửa đổi dd/mm/yyyy".

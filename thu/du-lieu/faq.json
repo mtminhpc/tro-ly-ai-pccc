@@ -1,5 +1,5 @@
 {
- "phien_ban": "TL1",
+ "phien_ban": "TL3",
  "cap_nhat": "2026-12-16",
  "cau": [
   {
@@ -711,13 +711,15 @@
      "ma_van_ban": "nd-105-2025",
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Phụ lục IV mục 1.2",
-     "trich": "Phương tiện chữa cháy thông dụng: vòi, ống hút chữa cháy; lăng chữa cháy; đầu nối; ba chạc chữa cháy; hai chạc chữa cháy; ezectơ; trụ nước chữa cháy; cột lấy nước chữa cháy; thang chữa cháy; bình chữa cháy các loại"
+     "trich": "Phương tiện chữa cháy thông dụng: vòi, ống hút chữa cháy; lăng chữa cháy; đầu nối; ba chạc chữa cháy; hai chạc chữa cháy; ezectơ; trụ nước chữa cháy; cột lấy nước chữa cháy; thang chữa cháy; bình chữa cháy các loại",
+     "den_ngay": "2027-02-28"
     },
     {
      "ma_van_ban": "nd-347-2026",
      "van_ban": "NĐ 347/2026/NĐ-CP",
      "vi_tri": "Phụ lục IV mục 2",
-     "trich": "Phương tiện chữa cháy thông dụng: vòi, ống hút chữa cháy; lăng chữa cháy; đầu nối; ba chạc chữa cháy; hai chạc chữa cháy; ezectơ; trụ nước chữa cháy; cột lấy nước chữa cháy; thang chữa cháy; bình chữa cháy các loại"
+     "trich": "Phương tiện chữa cháy thông dụng: vòi, ống hút chữa cháy; lăng chữa cháy; đầu nối; ba chạc chữa cháy; hai chạc chữa cháy; ezectơ; trụ nước chữa cháy; cột lấy nước chữa cháy; thang chữa cháy; bình chữa cháy các loại",
+     "tu_ngay": "2027-03-01"
     },
     {
      "ma_van_ban": "nd-106-2025",
@@ -1032,19 +1034,33 @@
    "ma": "F31",
    "chu_de": "khac",
    "hoi": "Phát hiện cháy thì báo ở đâu? Không báo hoặc báo cháy giả có bị phạt không?",
-   "tra_loi": "Người phát hiện cháy phải báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất. Số điện thoại báo cháy, báo cứu nạn, cứu hộ thống nhất cả nước là 114. Cố ý báo cháy giả, hoặc không báo cháy, bị phạt từ 10.000.000 đồng đến 15.000.000 đồng (mức cho cá nhân; tổ chức gấp 02 lần).",
+   "tra_loi": "Người phát hiện cháy phải báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất. Gọi số 114 để báo cháy, báo cứu nạn, cứu hộ. Cố ý báo cháy giả, hoặc không báo cháy, bị phạt từ 10.000.000 đồng đến 15.000.000 đồng (mức cho cá nhân; tổ chức gấp 02 lần).",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
      "vi_tri": "Điều 6 khoản 1, khoản 2",
-     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất … Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114"
+     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất … Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114",
+     "den_ngay": "2027-02-28"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 6 khoản 1",
+     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất",
+     "tu_ngay": "2027-03-01"
     },
     {
      "ma_van_ban": "tt-37-2025-bca",
      "van_ban": "TT 37/2025/TT-BCA",
      "vi_tri": "Điều 5 khoản 3",
      "trich": "Thông tin báo cháy, báo tình huống cứu nạn, cứu hộ được tiếp nhận: qua Hệ thống tổng đài tiếp nhận cuộc gọi từ số điện thoại 113, 114, 115"
+    },
+    {
+     "ma_van_ban": "tt-37-2025-bca",
+     "van_ban": "TT 37/2025/TT-BCA",
+     "vi_tri": "Điều 39 khoản 2 điểm a",
+     "trich": "Chỉ đạo, tổ chức việc tích hợp số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ 114"
     },
     {
      "ma_van_ban": "nd-106-2025",
@@ -1164,7 +1180,15 @@
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
      "vi_tri": "Điều 6 khoản 1, khoản 2",
-     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất … Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114"
+     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất … Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114",
+     "den_ngay": "2027-02-28"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 6 khoản 1",
+     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất",
+     "tu_ngay": "2027-03-01"
     },
     {
      "ma_van_ban": "tt-37-2025-bca",
@@ -1278,7 +1302,8 @@
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
      "vi_tri": "Điều 6 khoản 2",
-     "trich": "Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114"
+     "trich": "Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114",
+     "den_ngay": "2027-02-28"
     },
     {
      "ma_van_ban": "tt-37-2025-bca",
