@@ -10,6 +10,7 @@
 // trang (js/bai.js, địa chỉ #<mục>/<mã> chia sẻ được, nút quay lại trình duyệt dùng được). Chân trang ghi giờ cập nhật tin.
 import { docTin, dongChuChay, gioCapNhat, gioDuLieu, veDanhSach } from './tin.js';
 import { docVanBan, veVanBan, veThanhLoai } from './van-ban.js';
+import { homNayVN, theoDoiDoiNgay } from './hieu-luc.js';
 import { docHash, duongBai, docBai, veBai } from './bai.js';
 
 const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -308,6 +309,8 @@ function moVanBan() {
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(docVanBan)
     .then((d) => {
+      // trạng thái đã tính một lần theo ngày lúc nạp; trang mở qua đêm thì tải lại khi tab hiện lại (HL-THEO-NGAY)
+      theoDoiDoiNgay(homNayVN());
       if (g) g.textContent = gioDuLieu(d.capNhat);
       if (!d.vanBan.length) { tt.textContent = 'Chưa có danh sách văn bản. Mời xem lại sau.'; return; }
       tt.hidden = true;

@@ -2,22 +2,63 @@
 // Board 15/12 khuya: dễ lướt — nhóm theo loại, trong nhóm ngày ban hành mới nhất trước; thanh chọn loại; ô lọc nhanh
 // gõ không dấu; mỗi văn bản một dòng gọn (số hiệu, tên ngắn, ngày, nhãn ngắn) mở ra thấy đủ.
 // Chèn chữ bằng textContent, không chèn HTML.
+// HL-THEO-NGAY (TL2): trạng thái, cờ tham khảo, câu đầu nhãn tính MỘT LẦN khi nạp theo ngày giờ VN (quy tắc ở hieu-luc.js).
 import { boDau } from './loi.js';
+import { homNayVN, laNgayISO, ngayNen, thamKhaoNgay, trangThaiNgay } from './hieu-luc.js';
 
 export const THU_TU_LOAI = ['Luật', 'Nghị định', 'Thông tư', 'QCVN-TCVN', 'Quyết định', 'Văn bản hợp nhất'];
 const TRANG_THAI = ['CON-HIEU-LUC', 'SAP-CO-HIEU-LUC'];
-const TRUONG = ['so_hieu', 'loai', 'co_quan', 'ngay_ban_hanh', 'ngay_hieu_luc', 'mo_ta', 'trang_thai', 'nhan_canh_bao', 'linh_vuc'];
+const TRUONG = ['so_hieu', 'loai', 'co_quan', 'ngay_ban_hanh', 'ngay_hieu_luc', 'mo_ta', 'trang_thai', 'nhan_canh_bao', 'linh_vuc',
+  'ma_van_ban', 'ngay_hieu_luc_iso', 'ngay_het_hieu_luc_iso'];
+const LOAI_HOP_NHAT = 'Văn bản hợp nhất';
+const MA = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const TEN_NGAN = 90;
 const chuoi = (x) => (typeof x === 'string' ? x.replace(/\s+/g, ' ').trim() : '');
 
-/** Đọc và lọc van-ban.json; sai khuôn thì danh sách rỗng. */
-export function docVanBan(d) {
-  const kq = { capNhat: chuoi(d?.cap_nhat), vanBan: [] };
+const dmy = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+
+function docSuaDoi(x) {
+  if (!Array.isArray(x)) return [];
+  return x.filter((s) => s && typeof s === 'object' && chuoi(s.boi) && laNgayISO(s.tu_ngay))
+    .map((s) => ({ boi: chuoi(s.boi), tu_ngay: s.tu_ngay }));
+}
+
+/** Câu đầu nhãn do máy sinh (thiết kế 4.4): mẫu đầu tiên khớp trong M1–M6; không khớp thì ''. */
+export function cauDauNhan(v, h) {
+  const hl = v.ngay_hieu_luc_iso, het = v.ngay_het_hieu_luc_iso, hopNhat = v.loai === LOAI_HOP_NHAT;
+  if (v.trang_thai === 'SAP-CO-HIEU-LUC' && hl) return `SẮP CÓ HIỆU LỰC ${dmy(hl)}, chưa áp dụng.`;
+  if (hopNhat && het && h <= het) return `BẢN HỢP NHẤT ĐÚNG ĐẾN ${dmy(het)}.`;
+  if (hopNhat && het) return `BẢN HỢP NHẤT CHỈ ĐÚNG ĐẾN ${dmy(het)}, nay chỉ để tham khảo.`;
+  if (het && h <= het) return `CÒN HIỆU LỰC ĐẾN HẾT ${dmy(het)}.`;
+  if (v.sap_sua) return `SẼ BỊ SỬA ĐỔI từ ${dmy(v.sap_sua)}.`;
+  if (v.vua_sua) return `ĐÃ BỊ SỬA ĐỔI từ ${dmy(v.vua_sua)}.`;
+  if (v.trang_thai_goc === 'SAP-CO-HIEU-LUC' && v.trang_thai === 'CON-HIEU-LUC' && hl) return `ĐÃ CÓ HIỆU LỰC từ ${dmy(hl)}.`;
+  return '';
+}
+
+/** Đọc, lọc van-ban.json và tính theo ngày h (mặc định: hôm nay giờ VN, không lùi quá ngày xuất); một vòng O(n).
+ *  Văn bản hết hiệu lực theo ngày bị bỏ; bản hợp nhất không bao giờ bị bỏ vì ngày (quá ngày cuối: cờ tham khảo). */
+export function docVanBan(d, h = ngayNen(homNayVN(), d?.cap_nhat)) {
+  const kq = { capNhat: chuoi(d?.cap_nhat), vanBan: [], h };
   if (!Array.isArray(d?.van_ban)) return kq;
+  const capNgay = laNgayISO(kq.capNhat.slice(0, 10)) ? kq.capNhat.slice(0, 10) : '';
   for (const x of d.van_ban.slice(0, 500)) {
     if (!x || typeof x !== 'object') continue;
     const v = Object.fromEntries(TRUONG.map((k) => [k, chuoi(x[k])]));
     if (!v.so_hieu || !v.loai || !TRANG_THAI.includes(v.trang_thai)) continue;
+    if (!MA.test(v.ma_van_ban)) v.ma_van_ban = '';
+    for (const k of ['ngay_hieu_luc_iso', 'ngay_het_hieu_luc_iso']) if (!laNgayISO(v[k])) v[k] = '';
+    v.sua_doi = docSuaDoi(x.sua_doi);
+    const hopNhat = v.loai === LOAI_HOP_NHAT;
+    v.trang_thai_goc = v.trang_thai;
+    v.trang_thai = trangThaiNgay(v.ngay_hieu_luc_iso, v.ngay_het_hieu_luc_iso, h, v.trang_thai, hopNhat);
+    if (!TRANG_THAI.includes(v.trang_thai)) continue;
+    v.tham_khao = thamKhaoNgay(v.ngay_het_hieu_luc_iso, h, hopNhat);
+    const ngay = v.sua_doi.map((s) => s.tu_ngay).sort();
+    v.sap_sua = ngay.find((n) => n > h) || '';
+    v.vua_sua = capNgay ? (ngay.filter((n) => n > capNgay && n <= h).pop() || '') : '';
+    v.nhan_goc = v.nhan_canh_bao;
+    v.nhan_canh_bao = [cauDauNhan(v, h), v.nhan_goc].filter(Boolean).join(' ');
     kq.vanBan.push(v);
   }
   return kq;
@@ -43,10 +84,16 @@ export function nhomVanBan(ds) {
     .map((loai) => ({ loai, ds: [...m.get(loai)].sort((a, b) => khoaNgay(b.ngay_ban_hanh) - khoaNgay(a.ngay_ban_hanh)) }));
 }
 
-/** Nhãn ngắn cho dòng gọn; lời cảnh báo đầy đủ hiện khi mở dòng. */
+/** Nhãn ngắn cho dòng gọn (thiết kế 4.4); lời cảnh báo đầy đủ hiện khi mở dòng. Luật cũ áp lên phần chữ người soạn. */
 export function nhanNgan(v) {
-  if (v.trang_thai === 'SAP-CO-HIEU-LUC') return { chu: v.ngay_hieu_luc ? `Sắp hiệu lực ${v.ngay_hieu_luc}` : 'Sắp hiệu lực', kieu: 'sap' };
-  const n = v.nhan_canh_bao;
+  if (v.trang_thai === 'SAP-CO-HIEU-LUC') {
+    const ngay = v.ngay_hieu_luc_iso ? dmy(v.ngay_hieu_luc_iso) : v.ngay_hieu_luc;
+    return { chu: ngay ? `Sắp hiệu lực ${ngay}` : 'Sắp hiệu lực', kieu: 'sap' };
+  }
+  if (v.tham_khao) return { chu: 'Tham khảo', kieu: 'khac' };
+  if (v.sap_sua) return { chu: `Sắp sửa đổi ${dmy(v.sap_sua)}`, kieu: 'sap' };
+  if (v.vua_sua) return { chu: 'Đã sửa đổi', kieu: 'sua' };
+  const n = 'nhan_goc' in v ? v.nhan_goc : v.nhan_canh_bao;
   if (!n) return null;
   if (/^ĐÃ BỊ SỬA/.test(n)) return { chu: 'Đã sửa đổi', kieu: 'sua' };
   if (/^VĂN BẢN SỬA ĐỔI/.test(n)) return { chu: 'Văn bản sửa đổi', kieu: 'sdoi' };
