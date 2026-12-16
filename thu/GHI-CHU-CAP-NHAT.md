@@ -1,5 +1,11 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## TL2 — 16/12/2026 (văn bản tự chuyển hiệu lực theo ngày)
+- Mục "Văn bản pháp luật" tự tính hiệu lực theo ngày giờ Việt Nam mỗi lần mở trang: văn bản sắp có hiệu lực tự thành còn hiệu lực đúng ngày; văn bản hết hiệu lực tự ẩn; bản hợp nhất quá ngày cuối hiện nhãn "Tham khảo".
+- Câu đầu nhãn tự sinh: sắp có hiệu lực, còn hiệu lực đến hết ngày…, sẽ bị sửa đổi / đã bị sửa đổi từ ngày…, đã có hiệu lực từ ngày…; nhãn ngắn "Sắp sửa đổi dd/mm/yyyy".
+- Trang để mở qua đêm: khi xem lại sang ngày mới thì tự tải lại một lần.
+- Danh mục 68 văn bản (thêm 14, bớt 2 so với TL1), có thêm loại Nghị quyết (Nghị quyết HĐND TP.HCM 57/2026).
+
 ## TL1 — cập nhật dữ liệu 16/12/2026
 - Câu hỏi thường gặp: 36 câu (thêm thoát nạn khi cháy, sạc xe điện trong nhà ở và chung cư, bếp gas trong nhà ở, pháo); cập nhật căn cứ số 114 và bình chữa cháy cho nhà ở riêng lẻ.
 

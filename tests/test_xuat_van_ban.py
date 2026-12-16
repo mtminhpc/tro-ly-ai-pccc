@@ -125,6 +125,15 @@ def test_bo_so_dong_noi_bo_cua_bang_phan_loai(tmp_path):
     assert ds["3/2024/QH15"]["nhan_canh_bao"] == "Luật 42/2026/QH16 (từ 01/03/2027) — đối chiếu"
 
 
+def test_bo_so_dong_noi_bo_dang_khoang(tmp_path):
+    # v10 stt QĐ 1609: "(thuộc QĐ 1074/QĐ-BXD, dòng 255-256)"
+    assert xuat_van_ban.bo_dong_noi_bo("nhà trọ (thuộc QĐ 1074/QĐ-BXD, dòng 255-256); hạn") == "nhà trọ (thuộc QĐ 1074/QĐ-BXD); hạn"
+    assert xuat_van_ban.bo_dong_noi_bo("X (dòng 12–14, 20)") == "X"
+    # v10 stt 236 (không có tệp trong cây): câu nội bộ không hiện cho người dân
+    assert xuat_van_ban.bo_dong_noi_bo("Được thay bằng QCVN 01:2026/BXD từ 01/01/2027; chưa có tệp (chỉ dẫn mốc chuyển).") \
+        == "Được thay bằng QCVN 01:2026/BXD từ 01/01/2027."
+
+
 def test_bo_so_dong_noi_bo_dang_phay_va_o_dong_ngoai_ngoac(tmp_path):
     p = ghi_csv(tmp_path, [
         dong(1, nhan_canh_bao="Có VB HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026, dòng 231): trợ lý ưu tiên trích bản hợp nhất"),
@@ -147,6 +156,17 @@ def test_van_ban_hop_nhat_duoc_xuat_xep_sau_quyet_dinh(tmp_path):
     ds = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
     assert [x["loai"] for x in ds] == ["Quyết định", "Văn bản hợp nhất"]
     assert ds[1]["so_hieu"] == "02/2026/VBHN-NĐ-BTP (hợp nhất NĐ 189/2025/NĐ-CP)"
+
+
+def test_nghi_quyet_hdnd_chi_xuat_khi_co_tep(tmp_path):
+    """Board 16/12: NQ 57/2026 TP.HCM (có tệp) lên trang; NQ 23/2017 (không tệp) không lên trang."""
+    p = ghi_csv(tmp_path, [
+        dong(258, loai="Nghị quyết", so_hieu="57/2026/NQ-HĐND (TP.HCM)", duong_dan_tuong_doi="bo sung\\nq57.pdf"),
+        dong(263, loai="Nghị quyết", so_hieu="23/2017/NQ-HĐND (TP.HCM)", duong_dan_tuong_doi=""),
+        dong(14, loai="Quyết định", so_hieu="728/QĐ-BCA"),
+    ])
+    ds = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    assert [x["so_hieu"] for x in ds] == ["728/QĐ-BCA", "57/2026/NQ-HĐND (TP.HCM)"]
 
 
 def test_dong_con_hieu_luc_trich_dan_loai_la_thi_in_canh_bao(tmp_path, capsys):
@@ -246,3 +266,93 @@ def test_bo_cau_dan_noi_bo_cho_tro_ly_va_cay_thu_muc(tmp_path):
         "NĐ 189/2025/NĐ-CP (kèm số VBHN); bản gốc trong cây chưa hợp nhất"))])
     x = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"][0]
     assert x["nhan_canh_bao"] == "CÓ VĂN BẢN HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026)"
+
+
+# ---------- HL-THEO-NGAY Đợt 1: trường ngày ISO, ma_van_ban, sua_doi (không tính trạng thái, P11) ----------
+COT_V10 = COT + ["muc_lien_quan", "ngay_hieu_luc_iso", "ngay_het_hieu_luc_iso", "sua_doi_boi_iso", "ma_van_ban"]
+V9_STT7 = ("NĐ 217/2026/NĐ-CP (Điều 74, sau đó bị NĐ 347 bãi bỏ)@2026-07-01; NĐ 347/2026/NĐ-CP@2026-09-15; "
+           "NĐ 347/2026/NĐ-CP (khoản 2 Điều 10 và khoản 2 Điều 26 NĐ 347, Điều 23, khoản 17 Điều 1, khoản 8 Điều 40, "
+           "bãi bỏ khoản 5 Điều 6, khoản 2 Điều 7, khoản 9 Điều 39, điểm d, e khoản 3 Điều 41, khoản 3 Điều 44, "
+           "khoản 5 Điều 46, Phụ lục IV, Phụ lục V, mẫu PC24)@2027-03-01")
+V9_STT251 = ("NĐ 105/2025/NĐ-CP (Điều 44)@2025-07-01; NĐ 220/2026/NĐ-CP (phần bảo hiểm xây dựng)@2026-07-01; "
+             "NĐ 347/2026/NĐ-CP (Điều 28 sửa Điều 44 NĐ 105)@2026-09-15; NĐ 347/2026/NĐ-CP (Điều 30 khoản 2 bãi bỏ "
+             "khoản 3 Điều 44 NĐ 105)@2027-03-01")
+
+
+def ghi_v10(tmp_path, ds):
+    p = tmp_path / "v10.csv"
+    with p.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COT_V10, quoting=csv.QUOTE_ALL)
+        w.writeheader()
+        w.writerows([{c: d.get(c, "") for c in COT_V10} for d in ds])
+    return p
+
+
+def test_xuat_truong_ngay_iso_ma_va_sua_doi(tmp_path):
+    p = ghi_v10(tmp_path, [dong(15, so_hieu="55/2024/QH15", ma_van_ban="luat-55-2024", ngay_hieu_luc_iso="2025-07-01",
+                                sua_doi_boi_iso="Luật 42/2026/QH16@2027-03-01; Luật 118/2025/QH15@2026-07-01"),
+                           dong(12, so_hieu="15/2012/QH13", ma_van_ban="luat-15-2012", ngay_hieu_luc_iso="2013-07-01",
+                                ngay_het_hieu_luc_iso="2027-12-31")])
+    ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
+    a = ds["55/2024/QH15"]
+    assert a["ma_van_ban"] == "luat-55-2024" and a["ngay_hieu_luc_iso"] == "2025-07-01"
+    assert "ngay_het_hieu_luc_iso" not in a
+    assert a["sua_doi"] == [{"boi": "Luật 118/2025/QH15", "tu_ngay": "2026-07-01"},
+                            {"boi": "Luật 42/2026/QH16", "tu_ngay": "2027-03-01"}]
+    assert ds["15/2012/QH13"]["ngay_het_hieu_luc_iso"] == "2027-12-31" and "sua_doi" not in ds["15/2012/QH13"]
+
+
+def test_sua_doi_chuoi_that_tach_at_cuoi(tmp_path):
+    p = ghi_v10(tmp_path, [dong(7, loai="Nghị định", so_hieu="105/2025/NĐ-CP", ma_van_ban="nd-105-2025",
+                                sua_doi_boi_iso=V9_STT7),
+                           dong(251, loai="Nghị định", so_hieu="67/2023/NĐ-CP", ma_van_ban="nd-67-2023",
+                                sua_doi_boi_iso=V9_STT251)])
+    ds = {x["so_hieu"]: x for x in xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]}
+    s7 = ds["105/2025/NĐ-CP"]["sua_doi"]
+    assert [x["tu_ngay"] for x in s7] == ["2026-07-01", "2026-09-15", "2027-03-01"]
+    assert s7[2]["boi"].endswith("mẫu PC24)") and "@" not in s7[2]["boi"]
+    assert len(ds["67/2023/NĐ-CP"]["sua_doi"]) == 4
+
+
+def test_sua_doi_gop_moi_dong_cung_van_ban_bo_trung(tmp_path):
+    p = ghi_v10(tmp_path, [
+        dong(233, loai="Nghị định", so_hieu="161/2024/NĐ-CP", duong_dan_tuong_doi="a.docx", ma_van_ban="nd-161-2024",
+             sua_doi_boi_iso="NĐ 105/2025/NĐ-CP (Điều 44 khoản 4)@2025-07-01"),
+        dong(249, loai="Nghị định", so_hieu="161/2024/NĐ-CP (phần 2)", duong_dan_tuong_doi="b.pdf", ma_van_ban="nd-161-2024",
+             mo_ta="Bản PDF phần 2", sua_doi_boi_iso="NĐ 105/2025/NĐ-CP (Điều 44 khoản 4)@2025-07-01; X@2027-01-01")])
+    x = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"]
+    assert len(x) == 1 and [s["tu_ngay"] for s in x[0]["sua_doi"]] == ["2025-07-01", "2027-01-01"]
+
+
+def test_sua_doi_bo_tham_chieu_noi_bo(tmp_path):
+    p = ghi_v10(tmp_path, [dong(1, ma_van_ban="a", sua_doi_boi_iso="Luật 42/2026/QH16 (xem dòng 60)@2027-03-01")])
+    assert xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"][0]["sua_doi"] == [{"boi": "Luật 42/2026/QH16", "tu_ngay": "2027-03-01"}]
+
+
+def test_ngay_sai_khuon_khong_ghi_tep(tmp_path, capsys):
+    import pytest
+    for k, v in [("ngay_hieu_luc_iso", "2027-02-30"), ("ngay_het_hieu_luc_iso", "31/12/2026"),
+                 ("sua_doi_boi_iso", "Luật 42@01/03/2027"), ("ma_van_ban", "Luat 55"),
+                 ("ngay_het_hieu_luc_iso", "2020-01-01")]:
+        p = ghi_v10(tmp_path, [dong(1, **{"ma_van_ban": "a", "ngay_hieu_luc_iso": "2025-07-01", k: v})])
+        with pytest.raises(ValueError):
+            xuat_van_ban.xuat(p, bay_gio=LUC)
+        ra = tmp_path / "van-ban.json"
+        assert xuat_van_ban.main([str(p), "--ra", str(ra)]) == 1 and not ra.exists()
+    assert "stt 1" in capsys.readouterr().err
+
+
+def test_khong_ghi_khoa_rong(tmp_path):
+    p = ghi_v10(tmp_path, [dong(1)])
+    x = xuat_van_ban.xuat(p, bay_gio=LUC)["van_ban"][0]
+    assert not {"ma_van_ban", "ngay_hieu_luc_iso", "ngay_het_hieu_luc_iso", "sua_doi"} & set(x)
+
+
+def test_khong_tinh_trang_thai_theo_ngay(tmp_path):
+    p = ghi_v10(tmp_path, [dong(236, loai="QCVN-TCVN", so_hieu="QCVN 01:2021/BXD", ma_van_ban="qcvn-01-2021-bxd",
+                                ngay_hieu_luc_iso="2021-07-05", ngay_het_hieu_luc_iso="2026-12-31"),
+                           dong(234, loai="QCVN-TCVN", so_hieu="QCVN 01:2026/BXD", ma_van_ban="qcvn-01-2026-bxd",
+                                trang_thai="SAP-CO-HIEU-LUC", ngay_hieu_luc_iso="2027-01-01")])
+    ds = xuat_van_ban.xuat(p, bay_gio=datetime(2030, 1, 1, tzinfo=VN))["van_ban"]
+    assert {x["so_hieu"]: x["trang_thai"] for x in ds} == {"QCVN 01:2021/BXD": "CON-HIEU-LUC",
+                                                            "QCVN 01:2026/BXD": "SAP-CO-HIEU-LUC"}

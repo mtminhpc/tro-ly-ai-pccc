@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-15T20:43:56+07:00",
+ "cap_nhat": "2026-12-16T17:08:30+07:00",
  "van_ban": [
   {
    "so_hieu": "40/2026/QH16",
@@ -9,8 +9,10 @@
    "ngay_hieu_luc": "01/01/2028",
    "mo_ta": "Luật Xử lý vi phạm hành chính (mới), 131 điều; thay Luật 15/2012 và các luật sửa đổi",
    "trang_thai": "SAP-CO-HIEU-LUC",
-   "nhan_canh_bao": "SẮP CÓ HIỆU LỰC - chưa áp dụng (riêng khoản 1 Điều 131: tình tiết giảm nhẹ mới và trường hợp không xử phạt mới đã áp dụng từ ngày Luật được công bố)",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Thay Luật Xử lý vi phạm hành chính 15/2012/QH13 (đã sửa đổi) từ 01/01/2028 (Điều 130). Riêng khoản 1 Điều 131 (tình tiết giảm nhẹ mới và trường hợp không xử phạt mới) đã áp dụng từ ngày Luật được công bố, trước ngày hiệu lực chung.",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-40-2026",
+   "ngay_hieu_luc_iso": "2028-01-01"
   },
   {
    "so_hieu": "42/2026/QH16",
@@ -18,10 +20,12 @@
    "co_quan": "Quốc hội",
    "ngay_ban_hanh": "20/11/2026",
    "ngay_hieu_luc": "01/03/2027",
-   "mo_ta": "Luật sửa đổi, bổ sung một số điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ, Luật PCCC và CNCH (sửa Điều 4, 11, 14, 18, 22, 41, 44, 45... Luật 55/2024)",
+   "mo_ta": "Luật sửa đổi, bổ sung một số điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ, Luật PCCC và CNCH. Sửa Luật 55/2024: khoản 3 Điều 4; điểm a khoản 2 Điều 11; khoản 5 Điều 14; Điều 18 (thay toàn bộ: chủ đầu tư tự nghiệm thu, bỏ kiểm tra nghiệm thu của Công an); điểm c khoản 2 Điều 22; khoản 5 Điều 41; Điều 44 (bỏ cấp phép lưu thông, thay bằng kê khai); khoản 2, 5, 7 Điều 55; thay cụm từ khoản 2 Điều 6 (bỏ số 114) và điểm b khoản 6 Điều 55; bổ sung cụm từ khoản 5 Điều 8; bãi bỏ khoản 19 Điều 2, khoản 3 Điều 22, khoản 10 Điều 41, khoản 4 Điều 55",
    "trang_thai": "SAP-CO-HIEU-LUC",
-   "nhan_canh_bao": "SẮP CÓ HIỆU LỰC - chưa áp dụng",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Sửa Luật 55/2024/QH15: Điều 18 bỏ kiểm tra kết quả nghiệm thu PCCC của cơ quan Công an; Điều 44 bỏ cấp giấy phép lưu thông phương tiện PCCC, chuyển sang kê khai; không thực hiện thủ tục phục hồi hoạt động; khoản 2 Điều 6 thay cụm “quy định thống nhất trong cả nước là 114” bằng “thiết lập thống nhất trong cả nước”. Các nội dung cũ này chỉ áp dụng đến hết 28/02/2027. Không nhầm với Luật 42/2024/QH15 về vũ khí, vật liệu nổ.",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-42-2026",
+   "ngay_hieu_luc_iso": "2027-03-01"
   },
   {
    "so_hieu": "118/2025/QH15",
@@ -32,7 +36,9 @@
    "mo_ta": "Luật sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự. Điều 10 sửa Luật PCCC và CNCH 55/2024 (khoản 4 Điều 7; thay/bỏ cụm từ tại Điều 9, 26, 35, 37)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI Luật PCCC 55/2024/QH15 (Điều 10: khoản 4 Điều 7; Điều 9, 26, 35, 37; hiệu lực 01/07/2026) — dùng kèm Luật 55/2024",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-118-2025",
+   "ngay_hieu_luc_iso": "2026-07-01"
   },
   {
    "so_hieu": "135/2025/QH15",
@@ -43,7 +49,9 @@
    "mo_ta": "Luật Xây dựng 2025. Điều 93 khoản 2 sửa một số điểm của khoản 1 Điều 17 Luật PCCC và CNCH 55/2024 (điểm b; thay cụm từ tại điểm d, đ)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI Luật PCCC 55/2024/QH15 (Điều 93 khoản 2: khoản 1 Điều 17; hiệu lực 01/07/2026) — dùng kèm Luật 55/2024",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-135-2025",
+   "ngay_hieu_luc_iso": "2026-07-01"
   },
   {
    "so_hieu": "88/2025/QH15",
@@ -53,8 +61,11 @@
    "ngay_hieu_luc": "01/07/2025",
    "mo_ta": "Luật sửa đổi, bổ sung một số điều của Luật Xử lý vi phạm hành chính",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI Luật Xử lý vi phạm hành chính 15/2012/QH13 — dùng kèm Luật 15/2012; hết hiệu lực cùng Luật 15/2012 khi Luật 40/2026/QH16 có hiệu lực (01/01/2028)",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-88-2025",
+   "ngay_hieu_luc_iso": "2025-07-01",
+   "ngay_het_hieu_luc_iso": "2027-12-31"
   },
   {
    "so_hieu": "55/2024/QH15",
@@ -64,8 +75,24 @@
    "ngay_hieu_luc": "01/07/2025",
    "mo_ta": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15 (Điều 10: khoản 4 Điều 7; Điều 9, 26, 35, 37; hiệu lực 01/07/2026), Luật 135/2025/QH15 (Điều 93 khoản 2: sửa khoản 1 Điều 17; hiệu lực 01/07/2026) và Luật 42/2026/QH16 (từ 01/03/2027) — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Luật 118/2025/QH15 (Điều 10: khoản 4 Điều 7; Điều 9, 26, 35, 37; hiệu lực 01/07/2026) và Luật 135/2025/QH15 (Điều 93 khoản 2: sửa khoản 1 Điều 17; hiệu lực 01/07/2026); Luật 42/2026/QH16 sửa đổi từ 01/03/2027 (khoản 3 Điều 4; điểm a khoản 2 Điều 11; khoản 5 Điều 14; Điều 18 bỏ kiểm tra nghiệm thu; điểm c khoản 2 Điều 22; khoản 5 Điều 41; Điều 44 bỏ cấp phép lưu thông; khoản 2, 5, 7 Điều 55; bỏ số 114 ở khoản 2 Điều 6; bãi bỏ khoản 19 Điều 2, khoản 3 Điều 22, khoản 10 Điều 41, khoản 4 Điều 55). Bản hợp nhất VBHN 58 đúng đến hết 28/02/2027. Nội dung kiểm tra nghiệm thu, giấy phép lưu thông, phục hồi hoạt động, số 114 chỉ áp dụng đến hết 28/02/2027 — đối chiếu VB sửa đổi trước khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-55-2024",
+   "ngay_hieu_luc_iso": "2025-07-01",
+   "sua_doi": [
+    {
+     "boi": "Luật 118/2025/QH15",
+     "tu_ngay": "2026-07-01"
+    },
+    {
+     "boi": "Luật 135/2025/QH15",
+     "tu_ngay": "2026-07-01"
+    },
+    {
+     "boi": "Luật 42/2026/QH16",
+     "tu_ngay": "2027-03-01"
+    }
+   ]
   },
   {
    "so_hieu": "67/2020/QH14",
@@ -75,8 +102,11 @@
    "ngay_hieu_luc": "01/01/2022",
    "mo_ta": "Luật sửa đổi, bổ sung một số điều của Luật Xử lý vi phạm hành chính",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI Luật Xử lý vi phạm hành chính 15/2012/QH13 — dùng kèm Luật 15/2012; hết hiệu lực cùng Luật 15/2012 khi Luật 40/2026/QH16 có hiệu lực (01/01/2028)",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-67-2020",
+   "ngay_hieu_luc_iso": "2022-01-01",
+   "ngay_het_hieu_luc_iso": "2027-12-31"
   },
   {
    "so_hieu": "31/VBHN-VPQH (Luật Tiêu chuẩn và Quy chuẩn kỹ thuật 68/2006/QH11)",
@@ -86,8 +116,15 @@
    "ngay_hieu_luc": "",
    "mo_ta": "Văn bản hợp nhất Luật Tiêu chuẩn và Quy chuẩn kỹ thuật (2019)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Bản hợp nhất năm 2019, chưa gồm phần Luật 70/2025/QH15 sửa Luật 68/2006/QH11 từ 01/01/2026: chỉ để tham khảo, khi trích phải đối chiếu Luật 70/2025/QH15",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "vbhn-31-vpqh",
+   "sua_doi": [
+    {
+     "boi": "Luật 70/2025/QH15",
+     "tu_ngay": "2026-01-01"
+    }
+   ]
   },
   {
    "so_hieu": "15/2012/QH13",
@@ -97,8 +134,21 @@
    "ngay_hieu_luc": "01/07/2013",
    "mo_ta": "Luật Xử lý vi phạm hành chính (bản gốc 2012)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Luật 54/2014, 18/2017, 67/2020, 09/2022, 11/2022, 56/2024, 88/2025, 116/2025, 120/2025, 11/2026 (VẪN CÒN HIỆU LỰC đến hết 31/12/2027; hết hiệu lực từ 01/01/2028 khi Luật 40/2026/QH16 có hiệu lực, Điều 130) — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Luật 54/2014, 18/2017, 67/2020, 09/2022, 11/2022, 56/2024, 88/2025, 116/2025, 120/2025, 11/2026. Được thay bằng Luật 40/2026/QH16 từ 01/01/2028 (Điều 130); riêng tình tiết giảm nhẹ mới và trường hợp không xử phạt mới của Luật 40/2026/QH16 đã áp dụng từ ngày Luật được công bố (khoản 1 Điều 131) — đối chiếu VB sửa đổi trước khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "luat-15-2012",
+   "ngay_hieu_luc_iso": "2013-07-01",
+   "ngay_het_hieu_luc_iso": "2027-12-31",
+   "sua_doi": [
+    {
+     "boi": "Luật 67/2020/QH14",
+     "tu_ngay": "2022-01-01"
+    },
+    {
+     "boi": "Luật 88/2025/QH15",
+     "tu_ngay": "2025-07-01"
+    }
+   ]
   },
   {
    "so_hieu": "347/2026/NĐ-CP",
@@ -108,8 +158,10 @@
    "ngay_hieu_luc": "15/09/2026",
    "mo_ta": "Sửa đổi NĐ 169/2025, NĐ 105/2025, NĐ 106/2025, NĐ 282/2025 (PCCC, thẩm định, mẫu biểu, bảo hiểm cháy nổ...)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "ĐÃ CÓ HIỆU LỰC từ 15/09/2026; riêng khoản 2 Điều 10, Điều 21, khoản 2 Điều 26, khoản 2, 3 Điều 30, khoản 2, 6 Điều 31, khoản 4 Điều 40 có hiệu lực từ 01/03/2027 (cùng Luật 42/2026). Sửa 4 nghị định: NĐ 169/2025, NĐ 105/2025, NĐ 106/2025 (Điều 32 sửa khoản 3, 4 Điều 18), NĐ 282/2025; Điều 39 bãi bỏ Điều 74 NĐ 217/2026",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-347-2026",
+   "ngay_hieu_luc_iso": "2026-09-15"
   },
   {
    "so_hieu": "311/2026/NĐ-CP",
@@ -120,7 +172,22 @@
    "mo_ta": "Sửa đổi, bổ sung một số điều của NĐ 189/2025/NĐ-CP (thẩm quyền xử phạt vi phạm hành chính): Điều 6, Điều 7, khoản 5 Điều 8, Điều 11, Điều 16, Điều 17",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI NĐ 189/2025/NĐ-CP (Điều 6, 7, khoản 5 Điều 8, Điều 11, 16, 17; hiệu lực 26/09/2026) — dùng kèm NĐ 189",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-311-2026",
+   "ngay_hieu_luc_iso": "2026-09-26"
+  },
+  {
+   "so_hieu": "220/2026/NĐ-CP",
+   "loai": "Nghị định",
+   "co_quan": "Chính phủ (KT. Thủ tướng, Phó Thủ tướng Nguyễn Văn Thắng)",
+   "ngay_ban_hanh": "22/06/2026",
+   "ngay_hieu_luc": "01/07/2026",
+   "mo_ta": "Sửa đổi, bổ sung NĐ 67/2023/NĐ-CP phần bảo hiểm bắt buộc trong hoạt động xây dựng: Điều 32, 33, điểm m, n khoản 2 Điều 34, Điều 37, 38, 45, 58; Điều 8 thay Phụ lục III (biểu phí công trình) và Mẫu số 3 Phụ lục X; Điều 9 thay cụm từ (kể cả tên NĐ: “hoạt động đầu tư xây dựng” thành “hoạt động xây dựng”). Bản quét 37 trang",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "CHỈ sửa phần bảo hiểm xây dựng của NĐ 67/2023; không sửa bảo hiểm cháy nổ (Chương III) — dùng kèm NĐ 67/2023",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-220-2026",
+   "ngay_hieu_luc_iso": "2026-07-01"
   },
   {
    "so_hieu": "217/2026/NĐ-CP",
@@ -131,7 +198,15 @@
    "mo_ta": "Quy định chi tiết một số điều của Luật Xây dựng về quản lý hoạt động xây dựng. Điều 74 sửa, bãi bỏ một số điều của NĐ 105/2025 (khoản 1 Điều 6; thay/bỏ cụm từ tại Điều 6, 9, 41, 42; bãi bỏ khoản 3 Điều 44)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "Điều 74 sửa NĐ 105/2025 (Điều 74 sau đó bị NĐ 347/2026 Điều 39 bãi bỏ từ 15/09/2026) — đối chiếu NĐ 105 và NĐ 347 trước khi trích",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-217-2026",
+   "ngay_hieu_luc_iso": "2026-07-01",
+   "sua_doi": [
+    {
+     "boi": "NĐ 347/2026/NĐ-CP (Điều 39 bãi bỏ Điều 74)",
+     "tu_ngay": "2026-09-15"
+    }
+   ]
   },
   {
    "so_hieu": "69/2026/NĐ-CP",
@@ -141,8 +216,10 @@
    "ngay_hieu_luc": "20/04/2026",
    "mo_ta": "Sửa đổi NĐ 106/2025 (xử phạt PCCC, CNCH); thêm Điều 36a; mức phạt đến 40 triệu đồng với thiết bị không đạt",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Điều 24: vi phạm đã kết thúc trước 20/04/2026 áp dụng nghị định có hiệu lực tại thời điểm vi phạm",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-69-2026",
+   "ngay_hieu_luc_iso": "2026-04-20"
   },
   {
    "so_hieu": "58/2026/NĐ-CP",
@@ -153,7 +230,9 @@
    "mo_ta": "Sửa đổi, bổ sung một số điều của các nghị định về điều kiện an ninh, trật tự ngành nghề kinh doanh có điều kiện (NĐ 96/2016), quản lý và sử dụng con dấu (NĐ 99/2016), quản lý, sử dụng pháo (NĐ 137/2020), NĐ 154/2024 (Luật Cư trú, Luật Căn cước). Điều 3 sửa NĐ 137/2020: các Điều 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20; bãi bỏ khoản 3 Điều 12",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI NĐ 137/2020/NĐ-CP (pháo; Điều 3 NĐ 58) và NĐ 96/2016, NĐ 99/2016, NĐ 154/2024 — dùng kèm NĐ 137; NĐ 58/2026 sửa tiếp các điều NĐ 56/2023 đã sửa",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-58-2026",
+   "ngay_hieu_luc_iso": "2026-03-15"
   },
   {
    "so_hieu": "296/2025/NĐ-CP",
@@ -164,7 +243,9 @@
    "mo_ta": "Quy định về cưỡng chế thi hành quyết định xử phạt VPHC (thay NĐ 166/2013)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-296-2025",
+   "ngay_hieu_luc_iso": "2026-01-01"
   },
   {
    "so_hieu": "282/2025/NĐ-CP",
@@ -175,7 +256,15 @@
    "mo_ta": "Quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình (thay NĐ 144/2021 ở phần an ninh trật tự)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "Chỉ thay phần an ninh trật tự của NĐ 144/2021; xử phạt PCCC theo NĐ 106/2025 (NĐ 282 không điều chỉnh xử phạt PCCC, không trích cho hành vi PCCC). ĐÃ BỊ SỬA ĐỔI bởi NĐ 347/2026 — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-282-2025",
+   "ngay_hieu_luc_iso": "2025-12-15",
+   "sua_doi": [
+    {
+     "boi": "NĐ 347/2026/NĐ-CP (Chương IV, Điều 33-38)",
+     "tu_ngay": "2026-09-15"
+    }
+   ]
   },
   {
    "so_hieu": "189/2025/NĐ-CP",
@@ -186,7 +275,15 @@
    "mo_ta": "Quy định chi tiết về thẩm quyền xử phạt VPHC (hướng dẫn Luật XLVPHC)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 311/2026/NĐ-CP (06/08/2026; hiệu lực 26/09/2026; sửa Điều 6, Điều 7, khoản 5 Điều 8, Điều 11, Điều 16, Điều 17 NĐ 189). CÓ VĂN BẢN HỢP NHẤT 02/2026/VBHN-NĐ-BTP (21/08/2026)",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-189-2025",
+   "ngay_hieu_luc_iso": "2025-07-01",
+   "sua_doi": [
+    {
+     "boi": "NĐ 311/2026/NĐ-CP",
+     "tu_ngay": "2026-09-26"
+    }
+   ]
   },
   {
    "so_hieu": "190/2025/NĐ-CP",
@@ -197,7 +294,9 @@
    "mo_ta": "Sửa đổi, bổ sung một số điều của NĐ 118/2021 (đã sửa theo NĐ 68/2025) và NĐ 120/2021",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-190-2025",
+   "ngay_hieu_luc_iso": "2025-07-01"
   },
   {
    "so_hieu": "105/2025/NĐ-CP",
@@ -207,8 +306,24 @@
    "ngay_hieu_luc": "01/07/2025",
    "mo_ta": "Quy định chi tiết một số điều và biện pháp thi hành Luật PCCC và CNCH",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 347/2026/NĐ-CP (hiệu lực 15/09/2026: thay Phụ lục III, IV; bãi bỏ Phụ lục V và mẫu PC15, 16, 17, 19, 20, 21; thay PC01, PC11, PC12; thêm PC24; các điều kê khai/lưu thông phương tiện PCCC chỉ hiệu lực từ 01/03/2027) và NĐ 217/2026/NĐ-CP Điều 74 (hiệu lực 01/07/2026; Điều 74 sau đó bị NĐ 347/2026 Điều 39 bãi bỏ) — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 347/2026/NĐ-CP (từ 15/09/2026: thay Phụ lục III; thay PC01, PC11, PC12; bãi bỏ Điều 10 và mẫu PC15, 16, 17, 19, 20, 21. Từ 01/03/2027: thay Phụ lục IV, bãi bỏ Phụ lục V, thêm PC24, thay Điều 23, bãi bỏ khoản 5 Điều 6, khoản 2 Điều 7, khoản 9 Điều 39, điểm d, e khoản 3 Điều 41, khoản 3 Điều 44, khoản 5 Điều 46; sửa khoản 17 Điều 1, khoản 8 Điều 40. Đến hết 28/02/2027 Phụ lục IV, V NĐ 105/2025 vẫn áp dụng) và NĐ 217/2026/NĐ-CP Điều 74 (hiệu lực 01/07/2026; Điều 74 sau đó bị NĐ 347/2026 Điều 39 bãi bỏ) — đối chiếu VB sửa đổi trước khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-105-2025",
+   "ngay_hieu_luc_iso": "2025-07-01",
+   "sua_doi": [
+    {
+     "boi": "NĐ 217/2026/NĐ-CP (Điều 74, sau đó bị NĐ 347 bãi bỏ)",
+     "tu_ngay": "2026-07-01"
+    },
+    {
+     "boi": "NĐ 347/2026/NĐ-CP",
+     "tu_ngay": "2026-09-15"
+    },
+    {
+     "boi": "NĐ 347/2026/NĐ-CP (thay Điều 23 và Phụ lục IV, sửa khoản 17 Điều 1, khoản 8 Điều 40, bãi bỏ khoản 5 Điều 6, khoản 2 Điều 7, khoản 9 Điều 39, điểm d, e khoản 3 Điều 41, khoản 3 Điều 44, khoản 5 Điều 46 và Phụ lục V, thêm mẫu PC24)",
+     "tu_ngay": "2027-03-01"
+    }
+   ]
   },
   {
    "so_hieu": "106/2025/NĐ-CP",
@@ -218,8 +333,20 @@
    "ngay_hieu_luc": "01/07/2025",
    "mo_ta": "Quy định xử phạt VPHC trong lĩnh vực PCCC và CNCH",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 69/2026/NĐ-CP (hiệu lực 20/04/2026) và NĐ 347/2026/NĐ-CP (Điều 32 sửa Điều 18; hiệu lực 15/09/2026) — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 69/2026/NĐ-CP (hiệu lực 20/04/2026) và NĐ 347/2026/NĐ-CP (Điều 32 sửa khoản 3, 4 Điều 18; hiệu lực 15/09/2026) — đối chiếu VB sửa đổi trước khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-106-2025",
+   "ngay_hieu_luc_iso": "2025-07-01",
+   "sua_doi": [
+    {
+     "boi": "NĐ 69/2026/NĐ-CP",
+     "tu_ngay": "2026-04-20"
+    },
+    {
+     "boi": "NĐ 347/2026/NĐ-CP (Điều 32 sửa khoản 3, 4 Điều 18)",
+     "tu_ngay": "2026-09-15"
+    }
+   ]
   },
   {
    "so_hieu": "68/2025/NĐ-CP",
@@ -230,7 +357,55 @@
    "mo_ta": "Sửa đổi, bổ sung một số điều của NĐ 118/2021",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-68-2025",
+   "ngay_hieu_luc_iso": "2025-05-02"
+  },
+  {
+   "so_hieu": "161/2024/NĐ-CP",
+   "loai": "Nghị định",
+   "co_quan": "Chính phủ",
+   "ngay_ban_hanh": "18/12/2024",
+   "ngay_hieu_luc": "01/01/2025",
+   "mo_ta": "Quy định Danh mục hàng hóa nguy hiểm, vận chuyển hàng hóa nguy hiểm và trình tự, thủ tục cấp giấy phép, cấp giấy chứng nhận hoàn thành chương trình tập huấn cho người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm trên đường bộ. Phụ lục I: danh mục hàng nguy hiểm (TT 441 KHÍ DẦU MỎ, HÓA LỎNG, UN 1075, loại, nhóm hàng 2, nhãn hiệu 2.1, số hiệu nguy hiểm 23)",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "Lĩnh vực khác — chỉ trích phần hàng hóa nguy hiểm liên quan khí đốt/LPG (Phụ lục I dòng TT 441, UN 1075; Điều 4, 5). ĐÃ BỊ SỬA ĐỔI bởi NĐ 105/2025/NĐ-CP Điều 44 khoản 4 (bãi bỏ khoản 1 Điều 14 và Điều 19; sửa đổi khoản 3 Điều 14, khoản 1, 3, 4 Điều 23, điểm b khoản 7 và khoản 13 Điều 31) — đối chiếu VB sửa đổi trước khi trích; Phụ lục I (danh mục) không bị sửa",
+   "linh_vuc": "Lĩnh vực khác",
+   "ma_van_ban": "nd-161-2024",
+   "ngay_hieu_luc_iso": "2025-01-01",
+   "sua_doi": [
+    {
+     "boi": "NĐ 105/2025/NĐ-CP (Điều 44 khoản 4)",
+     "tu_ngay": "2025-07-01"
+    }
+   ]
+  },
+  {
+   "so_hieu": "67/2023/NĐ-CP",
+   "loai": "Nghị định",
+   "co_quan": "Chính phủ",
+   "ngay_ban_hanh": "06/09/2023",
+   "ngay_hieu_luc": "06/09/2023",
+   "mo_ta": "Bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới, bảo hiểm cháy nổ bắt buộc, bảo hiểm bắt buộc trong hoạt động đầu tư xây dựng; thay NĐ 03/2021, 23/2018, 97/2021. Bảo hiểm cháy nổ là Chương III (Điều 23-31), phí ở Phụ lục II (bản quét 126 trang)",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 105/2025 (Điều 44 khoản 1), NĐ 347/2026 (Điều 28) và NĐ 220/2026 (chỉ bảo hiểm xây dựng). Bảo hiểm cháy nổ = Chương III (Điều 23-31) — đối chiếu VB sửa đổi trước khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-67-2023",
+   "ngay_hieu_luc_iso": "2023-09-06",
+   "sua_doi": [
+    {
+     "boi": "NĐ 105/2025/NĐ-CP (Điều 44 khoản 1)",
+     "tu_ngay": "2025-07-01"
+    },
+    {
+     "boi": "NĐ 220/2026/NĐ-CP (phần bảo hiểm xây dựng)",
+     "tu_ngay": "2026-07-01"
+    },
+    {
+     "boi": "NĐ 347/2026/NĐ-CP (Điều 28 sửa khoản 1 Điều 44 NĐ 105)",
+     "tu_ngay": "2026-09-15"
+    }
+   ]
   },
   {
    "so_hieu": "56/2023/NĐ-CP",
@@ -241,7 +416,15 @@
    "mo_ta": "Sửa đổi, bổ sung một số điều của NĐ 96/2016 (điều kiện ANTT ngành nghề kinh doanh có điều kiện), NĐ 99/2016 (con dấu), NĐ 137/2020 (pháo). Điều 3 sửa NĐ 137/2020: khoản 4 Điều 10; khoản 8 Điều 11; khoản 2, 3 Điều 12; khoản 3 Điều 13; khoản 1 và bổ sung khoản 4 Điều 15; Điều 16; Điều 18; Điều 22; thay Phụ lục I-IV",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "ĐÃ BỊ SỬA TIẾP bởi NĐ 58/2026/NĐ-CP ở nhiều điều sửa NĐ 137/2020 (Điều 10, 11, 12, 13, 15, 16, 18) — đối chiếu NĐ 58/2026 trước khi trích; dùng kèm NĐ 137",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-56-2023",
+   "ngay_hieu_luc_iso": "2023-08-15",
+   "sua_doi": [
+    {
+     "boi": "NĐ 58/2026/NĐ-CP",
+     "tu_ngay": "2026-03-15"
+    }
+   ]
   },
   {
    "so_hieu": "118/2021/NĐ-CP",
@@ -251,8 +434,20 @@
    "ngay_hieu_luc": "01/01/2022",
    "mo_ta": "Quy định chi tiết một số điều và biện pháp thi hành Luật Xử lý vi phạm hành chính (bản gốc); kèm phụ lục mẫu",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP và NĐ 190/2025/NĐ-CP — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 68/2025/NĐ-CP và NĐ 190/2025/NĐ-CP — đối chiếu VB sửa đổi trước khi trích. Là nghị định quy định chi tiết Luật 15/2012/QH13 (Luật này hết hiệu lực từ 01/01/2028): từ ngày đó kiểm văn bản thay thế (nghị định hướng dẫn Luật 40/2026/QH16) trước khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-118-2021",
+   "ngay_hieu_luc_iso": "2022-01-01",
+   "sua_doi": [
+    {
+     "boi": "NĐ 68/2025/NĐ-CP",
+     "tu_ngay": "2025-05-02"
+    },
+    {
+     "boi": "NĐ 190/2025/NĐ-CP",
+     "tu_ngay": "2025-07-01"
+    }
+   ]
   },
   {
    "so_hieu": "137/2020/NĐ-CP",
@@ -263,7 +458,32 @@
    "mo_ta": "Quản lý, sử dụng pháo",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi NĐ 56/2023/NĐ-CP (Điều 3) và NĐ 58/2026/NĐ-CP (Điều 3); cả hai đã có trong cây. Bản gốc chưa hợp nhất; NĐ 58/2026 sửa tiếp nhiều điều NĐ 56/2023 đã sửa (Điều 10, 11, 12, 13, 15, 16, 18) — đối chiếu cả hai VB sửa đổi, ưu tiên NĐ 58/2026, trước khi trích",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nd-137-2020",
+   "ngay_hieu_luc_iso": "2021-01-11",
+   "sua_doi": [
+    {
+     "boi": "NĐ 56/2023/NĐ-CP",
+     "tu_ngay": "2023-08-15"
+    },
+    {
+     "boi": "NĐ 58/2026/NĐ-CP",
+     "tu_ngay": "2026-03-15"
+    }
+   ]
+  },
+  {
+   "so_hieu": "46/2026/TT-BXD",
+   "loai": "Thông tư",
+   "co_quan": "Bộ Xây dựng (KT. Bộ trưởng, Thứ trưởng Nguyễn Tường Văn)",
+   "ngay_ban_hanh": "30/06/2026",
+   "ngay_hieu_luc": "01/01/2027",
+   "mo_ta": "Thông tư ban hành QCVN 01:2026/BXD về Quy hoạch đô thị và nông thôn; thay TT 01/2021/TT-BXD (QCVN 01:2021/BXD). Căn cứ có NĐ 22/2026/NĐ-CP ngày 16/01/2026",
+   "trang_thai": "SAP-CO-HIEU-LUC",
+   "nhan_canh_bao": "Ban hành QCVN 01:2026/BXD; thay Thông tư 01/2021/TT-BXD ban hành QCVN 01:2021/BXD (Điều 2).",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-46-2026-bxd",
+   "ngay_hieu_luc_iso": "2027-01-01"
   },
   {
    "so_hieu": "62/2026/TT-BCA",
@@ -274,7 +494,22 @@
    "mo_ta": "Quy định về phân cấp, cắt giảm, đơn giản hóa thủ tục hành chính thuộc phạm vi quản lý của Bộ Công an. Điều 8 sửa Điều 9 TT 36/2025/TT-BCA (thẩm quyền thẩm định thiết kế PCCC)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "VĂN BẢN SỬA ĐỔI TT 36/2025/TT-BCA (Điều 8 sửa Điều 9; hiệu lực 01/07/2026) — dùng kèm TT 36",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-62-2026-bca",
+   "ngay_hieu_luc_iso": "2026-05-18"
+  },
+  {
+   "so_hieu": "63/2025/TT-BXD",
+   "loai": "Thông tư",
+   "co_quan": "Bộ Xây dựng (KT. Bộ trưởng, Thứ trưởng Nguyễn Văn Sinh)",
+   "ngay_ban_hanh": "30/12/2025",
+   "ngay_hieu_luc": "16/02/2026",
+   "mo_ta": "Hướng dẫn điểm b khoản 6 và điểm b khoản 11 Điều 23 NĐ 105/2025: thẩm quyền cấp phép lưu thông, kiểm tra chất lượng, chỉ định thử nghiệm vật liệu, cấu kiện ngăn cháy, chống cháy",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "Hướng dẫn điểm b khoản 6, điểm b khoản 11 Điều 23 NĐ 105/2025 (cấp phép lưu thông, kiểm tra chất lượng, chỉ định thử nghiệm vật liệu, cấu kiện ngăn cháy, chống cháy). Từ 01/03/2027 (ngày Luật 42/2026/QH16 có hiệu lực), Điều 21 NĐ 347/2026 thay toàn bộ Điều 23 NĐ 105/2025 (căn cứ của Thông tư này) và chuyển sang kê khai thông tin: từ ngày đó kiểm văn bản thay thế (Điều 23 mới của NĐ 105/2025 và văn bản hướng dẫn mới, nếu có) trước khi trích.",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-63-2025-bxd",
+   "ngay_hieu_luc_iso": "2026-02-16"
   },
   {
    "so_hieu": "109/2025/TT-BCA",
@@ -285,7 +520,9 @@
    "mo_ta": "Quy định phân công trách nhiệm, phối hợp, quy trình xác minh, giải quyết vụ cháy (điều tra nguyên nhân cháy); thay TT 88/2024",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-109-2025-bca",
+   "ngay_hieu_luc_iso": "2026-01-15"
   },
   {
    "so_hieu": "103/2025/TT-BCA",
@@ -296,7 +533,9 @@
    "mo_ta": "Thông tư ban hành QCVN 10:2025/BCA về trang bị, bố trí phương tiện PCCC, CNCH cho nhà và công trình",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "Kèm QCVN 10:2025/BCA (quy định BẮT BUỘC)",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-103-2025-bca",
+   "ngay_hieu_luc_iso": "2025-12-30"
   },
   {
    "so_hieu": "39/2025/TT-BCA",
@@ -307,7 +546,9 @@
    "mo_ta": "Quy định các biểu mẫu sử dụng để xử phạt VPHC thuộc thẩm quyền của CAND",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-39-2025-bca",
+   "ngay_hieu_luc_iso": "2025-07-20"
   },
   {
    "so_hieu": "36/2025/TT-BCA",
@@ -318,7 +559,15 @@
    "mo_ta": "Quy định chi tiết một số điều của Luật PCCC và CNCH và NĐ 105/2025; thay TT 149/2020, 150/2020, 17/2021, 32/2024",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi TT 62/2026/TT-BCA (Điều 8 sửa Điều 9 TT 36 về thẩm quyền thẩm định thiết kế PCCC của cơ quan Công an; hiệu lực 01/07/2026) — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-36-2025-bca",
+   "ngay_hieu_luc_iso": "2025-07-01",
+   "sua_doi": [
+    {
+     "boi": "TT 62/2026/TT-BCA (Điều 8 sửa Điều 9)",
+     "tu_ngay": "2026-07-01"
+    }
+   ]
   },
   {
    "so_hieu": "37/2025/TT-BCA",
@@ -329,7 +578,9 @@
    "mo_ta": "Quy định nhiệm vụ công tác PCCC và CNCH của lực lượng CAND; thay TT 139, 140, 141/2020, 82/2021, 06/2022, 02/2023, 55/2024",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-37-2025-bca",
+   "ngay_hieu_luc_iso": "2025-07-01"
   },
   {
    "so_hieu": "38/2025/TT-BCA",
@@ -340,7 +591,22 @@
    "mo_ta": "Quy định thực hiện dân chủ trong công tác PCCC và CNCH của lực lượng CAND; thay TT 18/2020/TT-BCA",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tt-38-2025-bca",
+   "ngay_hieu_luc_iso": "2025-07-01"
+  },
+  {
+   "so_hieu": "QCVN 01:2026/BXD (kèm TT 46/2026/TT-BXD)",
+   "loai": "QCVN-TCVN",
+   "co_quan": "Bộ Xây dựng",
+   "ngay_ban_hanh": "30/06/2026",
+   "ngay_hieu_luc": "01/01/2027",
+   "mo_ta": "Quy chuẩn kỹ thuật quốc gia về Quy hoạch đô thị và nông thôn, thay QCVN 01:2021/BXD. Có yêu cầu liên quan PCCC: khoảng cách giữa công trình (2.5.1.1 dưới 46 m; 2.5.1.2 từ 46 m trở lên), khoảng cách an toàn PCCC và bán kính quay xe (1.5.5.12), mạng lưới trụ sở đội CS PCCC (2.5.13: không quá 3 km ở trung tâm, không quá 5 km ở khu vực khác), đường cho xe chữa cháy theo Sửa đổi 01:2023 QCVN 06:2022",
+   "trang_thai": "SAP-CO-HIEU-LUC",
+   "nhan_canh_bao": "Đến hết 31/12/2026 áp QCVN 01:2021/BXD; từ 01/01/2027 áp bản này thay cho QCVN 01:2021/BXD, trừ quy hoạch đã được phê duyệt hoặc đã được thẩm định trước ngày đó thì tiếp tục thực hiện đến hết thời hạn quy hoạch (mục 5.4.1, 5.4.2); điều chỉnh quy hoạch sau ngày đó phải theo bản này.",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-01-2026-bxd",
+   "ngay_hieu_luc_iso": "2027-01-01"
   },
   {
    "so_hieu": "Sửa đổi 01:2026 QCVN 04:2021/BXD (TT 31/2026/TT-BXD)",
@@ -351,7 +617,9 @@
    "mo_ta": "Sửa đổi QCVN 04:2021/BXD Nhà chung cư: khu đỗ, sạc, đổi pin xe điện",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+   "ngay_hieu_luc_iso": "2026-12-15"
   },
   {
    "so_hieu": "QCVN 10:2025/BCA (kèm TT 103/2025/TT-BCA)",
@@ -361,8 +629,10 @@
    "ngay_hieu_luc": "30/12/2025",
    "mo_ta": "Quy chuẩn kỹ thuật quốc gia về trang bị, bố trí phương tiện PCCC và CNCH cho nhà và công trình",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "QUY ĐỊNH BẮT BUỘC (thay vai trò bắt buộc của TCVN 3890:2023)",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "QUY ĐỊNH BẮT BUỘC về trang bị, bố trí phương tiện PCCC; TCVN 3890 chỉ còn là tài liệu tham khảo (thư mục tham khảo [3])",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-10-2025-bca",
+   "ngay_hieu_luc_iso": "2025-12-30"
   },
   {
    "so_hieu": "TCVN 13967:2024",
@@ -372,8 +642,9 @@
    "ngay_hieu_luc": "",
    "mo_ta": "Nhà ở riêng lẻ - Yêu cầu chung về thiết kế",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "TIÊU CHUẨN TỰ NGUYỆN, được phép dùng 9.1.2 để tính số tầng (QCVN 10:2025 cho phép, áp cho nhà ở riêng lẻ kết hợp sản xuất, kinh doanh; QCVN 06 Sửa đổi 1:2023 chỉ nói “có thể áp dụng”). Không bắt buộc cả tiêu chuẩn; dùng 9.1.2 thì phải làm đúng 9.1.2. Phần bắt buộc với nhà ở là Luật 55/2024 Điều 20",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-13967-2024"
   },
   {
    "so_hieu": "QCVN 03:2023/BCA (TT 56/2023/TT-BCA)",
@@ -384,7 +655,9 @@
    "mo_ta": "Phương tiện phòng cháy và chữa cháy; thay QCVN 03:2021/BCA",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-03-2023-bca",
+   "ngay_hieu_luc_iso": "2024-04-01"
   },
   {
    "so_hieu": "Sửa đổi 1:2023 QCVN 06:2022/BXD (TT 09/2023/TT-BXD)",
@@ -395,7 +668,9 @@
    "mo_ta": "Sửa đổi 1:2023 QCVN 06:2022/BXD An toàn cháy cho nhà và công trình",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-06-2022-bxd-sua-doi-1-2023",
+   "ngay_hieu_luc_iso": "2023-12-01"
   },
   {
    "so_hieu": "QCVN 06:2022/BXD (TT 06/2022/TT-BXD)",
@@ -405,19 +680,43 @@
    "ngay_hieu_luc": "16/01/2023",
    "mo_ta": "Quy chuẩn kỹ thuật quốc gia về An toàn cháy cho nhà và công trình",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Sửa đổi 1:2023 QCVN 06:2022/BXD (TT 09/2023/TT-BXD); chưa thấy Sửa đổi 2 ban hành — đối chiếu VB sửa đổi trước khi trích",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "ĐÃ BỊ SỬA ĐỔI bởi Sửa đổi 1:2023 QCVN 06:2022/BXD (TT 09/2023/TT-BXD). Có bản hợp nhất VBHN 92/2026/VBHN-TT-BXD (28/09/2026; hợp nhất TT 06/2022 và TT 09/2023, không đổi nội dung): nên trích theo bản hợp nhất nhưng ghi số hiệu gốc QCVN 06:2022/BXD (kèm Sửa đổi 1:2023); đến 16/12/2026 chưa thấy Sửa đổi 2",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-06-2022-bxd",
+   "ngay_hieu_luc_iso": "2023-01-16",
+   "sua_doi": [
+    {
+     "boi": "Sửa đổi 1:2023 QCVN 06:2022/BXD (TT 09/2023/TT-BXD)",
+     "tu_ngay": "2023-12-01"
+    }
+   ]
   },
   {
    "so_hieu": "QCVN 04:2021/BCA (TT 125/2021/TT-BCA)",
    "loai": "QCVN-TCVN",
    "co_quan": "Bộ Công an",
    "ngay_ban_hanh": "30/12/2021",
-   "ngay_hieu_luc": "",
+   "ngay_hieu_luc": "01/03/2022",
    "mo_ta": "Pháo hoa",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Pháo hoa: KHÔNG thuộc nhóm ngoại lệ TCVN 3890 (chỉ có ở mục 1.3.18 trong danh sách tài liệu viện dẫn, không có điều khoản bắt làm theo)",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-04-2021-bca",
+   "ngay_hieu_luc_iso": "2022-03-01"
+  },
+  {
+   "so_hieu": "QCVN 01:2021/BXD (TT 01/2021/TT-BXD)",
+   "loai": "QCVN-TCVN",
+   "co_quan": "Bộ Xây dựng",
+   "ngay_ban_hanh": "19/05/2021",
+   "ngay_hieu_luc": "05/07/2021",
+   "mo_ta": "Quy chuẩn kỹ thuật quốc gia về Quy hoạch xây dựng (có nội dung khoảng cách an toàn PCCC, giao thông chữa cháy ở mức quy hoạch); thay QCVN 01:2019/BXD (TT 22/2019/TT-BXD)",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "Được thay bằng QCVN 01:2026/BXD từ 01/01/2027.",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-01-2021-bxd",
+   "ngay_hieu_luc_iso": "2021-07-05",
+   "ngay_het_hieu_luc_iso": "2026-12-31"
   },
   {
    "so_hieu": "QCVN 01:2020/BCT (TT 15/2020/TT-BCT)",
@@ -427,8 +726,10 @@
    "ngay_hieu_luc": "01/01/2021",
    "mo_ta": "Yêu cầu thiết kế cửa hàng xăng dầu",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "NGOẠI LỆ TCVN 3890: Điều 12 khoản 2 yêu cầu trang bị phương tiện chữa cháy ban đầu theo TCVN 3890:2009; tài liệu viện dẫn thay thế thì áp dụng bản mới nhất => áp TCVN 3890:2023; phần này PHẢI làm theo QCVN này (cửa hàng xăng dầu)",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-01-2020-bct",
+   "ngay_hieu_luc_iso": "2021-01-01"
   },
   {
    "so_hieu": "QCVN 02:2020/BCA (TT 52/2020/TT-BCA)",
@@ -439,7 +740,9 @@
    "mo_ta": "Trạm bơm nước chữa cháy",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-02-2020-bca",
+   "ngay_hieu_luc_iso": "2020-10-04"
   },
   {
    "so_hieu": "QCVN 02:2019/BCT (TT 35/2019/TT-BCT)",
@@ -450,7 +753,9 @@
    "mo_ta": "An toàn trạm nạp khí dầu mỏ hóa lỏng",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-02-2019-bct",
+   "ngay_hieu_luc_iso": "2020-07-01"
   },
   {
    "so_hieu": "QCVN 01:2019/BCT (TT 32/2019/TT-BCT)",
@@ -460,8 +765,10 @@
    "ngay_hieu_luc": "01/07/2020",
    "mo_ta": "An toàn trong sản xuất, thử nghiệm, bảo quản, vận chuyển, sử dụng, tiêu hủy vật liệu nổ công nghiệp",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "VẬT LIỆU NỔ CÔNG NGHIỆP (không phải LPG). NGOẠI LỆ TCVN 3890: phụ lục PCCC dẫn Bảng 3 TCVN 3890:2009 về khối lượng chất chữa cháy; tài liệu viện dẫn sửa đổi, thay thế thì áp dụng bản mới nhất => áp TCVN 3890:2023; phần trang bị bình chữa cháy ban đầu PHẢI làm theo QCVN này",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-01-2019-bct",
+   "ngay_hieu_luc_iso": "2020-07-01"
   },
   {
    "so_hieu": "QCVN 01:2019/BCA (TT 52/2019/TT-BCA)",
@@ -471,8 +778,10 @@
    "ngay_hieu_luc": "18/12/2019",
    "mo_ta": "Hệ thống PCCC cho kho chứa, cảng xuất nhập, trạm phân phối khí đốt (bản chính thức, gồm Thông tư ban hành 52/2019/TT-BCA và toàn văn QCVN)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "Bản chính thức QCVN 01:2019/BCA kèm TT 52/2019/TT-BCA — dùng để trích dẫn",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Bản chính thức QCVN 01:2019/BCA kèm TT 52/2019/TT-BCA — dùng để trích dẫn. NGOẠI LỆ TCVN 3890: mục 2.1.1 (và 2.1.5, trạm điện động lực) ghi trang bị “về nguyên tắc” theo TCVN 3890:2009; mục 1.3 chỉ nói “sửa đổi, bổ sung”, không có chữ “thay thế”, nên việc áp TCVN 3890:2023 thay bản 2009 chưa chắc: nên hỏi Cảnh sát PCCC bản áp dụng",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qcvn-01-2019-bca",
+   "ngay_hieu_luc_iso": "2019-12-18"
   },
   {
    "so_hieu": "QCVN 17:2018/BXD (TT 04/2018/TT-BXD)",
@@ -483,7 +792,22 @@
    "mo_ta": "Xây dựng và lắp đặt phương tiện quảng cáo ngoài trời",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "Lĩnh vực khác — chỉ trích điều khoản PCCC: Mục 2.1.5 “An toàn cháy” (an toàn PCCC, thoát nạn, cứu hộ cứu nạn khi đặt biển quảng cáo); các mục chiếu sáng, cấp điện, chống sét có yêu cầu chống cháy nổ",
-   "linh_vuc": "Lĩnh vực khác"
+   "linh_vuc": "Lĩnh vực khác",
+   "ma_van_ban": "qcvn-17-2018-bxd",
+   "ngay_hieu_luc_iso": "2018-11-01"
+  },
+  {
+   "so_hieu": "QCVN 12:2014/BXD",
+   "loai": "QCVN-TCVN",
+   "co_quan": "Bộ Xây dựng",
+   "ngay_ban_hanh": "29/12/2014",
+   "ngay_hieu_luc": "01/07/2015",
+   "mo_ta": "Hệ thống điện của nhà ở và nhà công cộng",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "Lĩnh vực khác — chỉ trích điều khoản PCCC: mục 2.1.9, 2.3.6, 2.5.2, 2.5.3. Còn hiệu lực theo kiểm tra ngày 16/12/2026 (chưa thấy văn bản bãi bỏ hoặc thay thế). Đang có dự thảo quy chuẩn mới về hệ thống điện, chưa ban hành: kiểm văn bản thay thế trước khi trích",
+   "linh_vuc": "Lĩnh vực khác",
+   "ma_van_ban": "qcvn-12-2014-bxd",
+   "ngay_hieu_luc_iso": "2015-07-01"
   },
   {
    "so_hieu": "TCVN 9888-1:2013",
@@ -493,8 +817,9 @@
    "ngay_hieu_luc": "",
    "mo_ta": "Bảo vệ chống sét - Phần 1: Nguyên tắc chung (IEC 62305-1)",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "TCVN TỰ NGUYỆN; còn hiệu lực theo kiểm tra ngày 16/12/2026 (chưa thấy quyết định hủy hoặc thay). IEC 62305 đã có bản 2024 nhưng chưa thấy TCVN tương ứng",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-9888-1-2013"
   },
   {
    "so_hieu": "TCVN 9888-2:2013",
@@ -504,8 +829,9 @@
    "ngay_hieu_luc": "",
    "mo_ta": "Bảo vệ chống sét - Phần 2: Quản lý rủi ro",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "TCVN TỰ NGUYỆN; còn hiệu lực theo kiểm tra ngày 16/12/2026 (chưa thấy quyết định hủy hoặc thay). IEC 62305 đã có bản 2024 nhưng chưa thấy TCVN tương ứng",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-9888-2-2013"
   },
   {
    "so_hieu": "TCVN 9888-3:2013",
@@ -515,8 +841,9 @@
    "ngay_hieu_luc": "",
    "mo_ta": "Bảo vệ chống sét - Phần 3: Thiệt hại vật chất đến kết cấu và nguy hiểm tính mạng",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "TCVN TỰ NGUYỆN; còn hiệu lực theo kiểm tra ngày 16/12/2026 (chưa thấy quyết định hủy hoặc thay). IEC 62305 đã có bản 2024 nhưng chưa thấy TCVN tương ứng",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-9888-3-2013"
   },
   {
    "so_hieu": "TCVN 9888-4:2013",
@@ -526,8 +853,9 @@
    "ngay_hieu_luc": "",
    "mo_ta": "Bảo vệ chống sét - Phần 4: Hệ thống điện và điện tử bên trong kết cấu",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "TCVN TỰ NGUYỆN; còn hiệu lực theo kiểm tra ngày 16/12/2026 (chưa thấy quyết định hủy hoặc thay). IEC 62305 đã có bản 2024 nhưng chưa thấy TCVN tương ứng",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-9888-4-2013"
   },
   {
    "so_hieu": "TCVN 9385:2012",
@@ -538,7 +866,8 @@
    "mo_ta": "Chống sét cho công trình xây dựng - Hướng dẫn thiết kế, kiểm tra và bảo trì hệ thống",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-9385-2012"
   },
   {
    "so_hieu": "TCVN 6396-73:2010",
@@ -549,7 +878,8 @@
    "mo_ta": "Thang máy - Hoạt động của thang máy khi có tín hiệu cháy",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-6396-73-2010"
   },
   {
    "so_hieu": "TCVN 7435-1:2004",
@@ -559,30 +889,35 @@
    "ngay_hieu_luc": "",
    "mo_ta": "Bình chữa cháy xách tay và xe đẩy - Phần 1: Lựa chọn và bố trí",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "BẮT BUỘC điều 6, 7 (và điều 5 theo 2.6.4) cho nhà, công trình thuộc phạm vi QCVN 10:2025/BCA. Nhà ở riêng lẻ chỉ để ở: theo Luật 55/2024 Điều 20 khoản 2, 5; không khẳng định tính số bình theo TCVN 7435-1 cho tới khi có ý kiến C07/PC07",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "tcvn-7435-1-2004"
   },
   {
-   "so_hieu": "TCVN 7435-2:2004",
-   "loai": "QCVN-TCVN",
-   "co_quan": "Bộ Khoa học và Công nghệ",
-   "ngay_ban_hanh": "2004",
-   "ngay_hieu_luc": "",
-   "mo_ta": "Bình chữa cháy xách tay và xe đẩy - Phần 2: Kiểm tra và bảo dưỡng",
+   "so_hieu": "1609/QĐ-BCT",
+   "loai": "Quyết định",
+   "co_quan": "Bộ Công Thương (KT. Bộ trưởng, Thứ trưởng Trương Thanh Hoài)",
+   "ngay_ban_hanh": "01/07/2026",
+   "ngay_hieu_luc": "01/07/2026",
+   "mo_ta": "Ban hành các giải pháp kỹ thuật nâng cao an toàn PCCC cho các cơ sở, công trình không bảo đảm yêu cầu PCCC và không có khả năng khắc phục theo TCVN/QCVN tại thời điểm đưa vào hoạt động đến trước ngày Luật PCCC và CNCH 2024 có hiệu lực, thuộc thẩm quyền quản lý của Bộ Công Thương. 5 phụ lục: 1 khoảng cách an toàn và đường cho xe chữa cháy; 2 thoát nạn; 3 bậc chịu lửa, ngăn cháy lan; 4 chống khói; 5 trang bị phương tiện (Bộ Công an soạn). Bản quét 32 trang, không có lớp chữ",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Chỉ áp cho cơ sở thuộc quản lý Bộ Công Thương theo pháp luật xây dựng và nằm trong danh sách UBND tỉnh công bố (Điều 2); KHÔNG phải căn cứ cho nhà ở, nhà trọ, nhà ở kết hợp kinh doanh (thuộc QĐ 1074/QĐ-BXD); hạn UBND tỉnh 01/07/2028; là giải pháp thay thế, không thay quy chuẩn. Luật 42/2026/QH16 sửa Điều 55 Luật 55/2024 từ 01/03/2027: đối chiếu Luật 42/2026/QH16 khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qd-1609-bct",
+   "ngay_hieu_luc_iso": "2026-07-01"
   },
   {
-   "so_hieu": "TCVN 7441:2004",
-   "loai": "QCVN-TCVN",
-   "co_quan": "Bộ Khoa học và Công nghệ",
-   "ngay_ban_hanh": "2004",
-   "ngay_hieu_luc": "",
-   "mo_ta": "Hệ thống cung cấp khí dầu mỏ hóa lỏng tại nơi tiêu thụ - Thiết kế, lắp đặt, vận hành",
+   "so_hieu": "1074/QĐ-BXD (phần 1, thân QĐ)",
+   "loai": "Quyết định",
+   "co_quan": "Bộ Xây dựng (KT. Bộ trưởng, Thứ trưởng Phạm Minh Hà)",
+   "ngay_ban_hanh": "29/06/2026",
+   "ngay_hieu_luc": "29/06/2026",
+   "mo_ta": "Ban hành các giải pháp kỹ thuật nâng cao an toàn PCCC cho các cơ sở, công trình không bảo đảm yêu cầu PCCC và không có khả năng khắc phục theo TCVN/QCVN tại thời điểm đưa vào hoạt động đến trước ngày Luật PCCC và CNCH 2024 có hiệu lực, thuộc thẩm quyền quản lý của Bộ Xây dựng. Căn cứ: điểm b khoản 6 Điều 55 Luật 55/2024/QH15 và điểm a khoản 3 Điều 41 NĐ 105/2025",
    "trang_thai": "CON-HIEU-LUC",
-   "nhan_canh_bao": "",
-   "linh_vuc": "PCCC"
+   "nhan_canh_bao": "Chỉ áp cho công trình ĐỒNG THỜI: (a) thuộc danh sách cơ sở không bảo đảm PCCC và không có khả năng khắc phục do UBND cấp tỉnh lập, công bố (điểm a khoản 6 Điều 55 Luật 55/2024); (b) thuộc quản lý của Bộ Xây dựng; (c) thuộc diện quản lý PCCC theo Phụ lục I NĐ 105/2025. Là giải pháp thay thế, KHÔNG thay quy chuẩn; UBND tỉnh hoàn thành chậm nhất 01/07/2028. Luật 42/2026/QH16 sửa Điều 55 Luật 55/2024 (căn cứ của Quyết định này) từ 01/03/2027: đối chiếu Luật 42/2026/QH16 khi trích",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qd-1074-bxd",
+   "ngay_hieu_luc_iso": "2026-06-29"
   },
   {
    "so_hieu": "728/QĐ-BCA",
@@ -593,7 +928,58 @@
    "mo_ta": "Công bố Danh mục VBQPPL hết hiệu lực toàn bộ hoặc một phần thuộc lĩnh vực quản lý nhà nước của Bộ Công an (tính đến 31/12/2025): 75 văn bản hết hiệu lực toàn bộ, 76 hết một phần",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "Văn bản công bố danh mục hết hiệu lực (dùng tra cứu hiệu lực); không sửa đổi văn bản nào",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "qd-728-bca",
+   "ngay_hieu_luc_iso": "2026-02-05"
+  },
+  {
+   "so_hieu": "57/2026/NQ-HĐND (TP.HCM)",
+   "loai": "Nghị quyết",
+   "co_quan": "HĐND TP. Hồ Chí Minh (Chủ tịch Võ Văn Minh)",
+   "ngay_ban_hanh": "22/09/2026",
+   "ngay_hieu_luc": "01/10/2026",
+   "mo_ta": "CHỈ ÁP DỤNG TẠI TP.HCM. Ngừng cung cấp điện, nước đối với công trình, cơ sở vi phạm (có PCCC): Điều 3 khoản 4, 5 công trình thi công khi chưa có, hoặc không đúng, thẩm duyệt/thẩm định thiết kế PCCC, đã bị yêu cầu dừng mà không chấp hành; khoản 6 vũ trường, karaoke không bảo đảm PCCC, đã bị đình chỉ hoặc không chấp hành yêu cầu khắc phục",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "VĂN BẢN ĐỊA PHƯƠNG — CHỈ ÁP DỤNG TẠI TP. HỒ CHÍ MINH; chỉ trích điều khoản liên quan PCCC (Điều 3 khoản 4, 5, 6)",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nq-57-2026-hdnd-hcm",
+   "ngay_hieu_luc_iso": "2026-10-01"
+  },
+  {
+   "so_hieu": "95/2026/VBHN-TT-BXD (hợp nhất QCVN 04:2021/BXD)",
+   "loai": "Văn bản hợp nhất",
+   "co_quan": "Bộ Xây dựng (xác thực: Thứ trưởng Nguyễn Văn Sinh)",
+   "ngay_ban_hanh": "30/09/2026",
+   "ngay_hieu_luc": "",
+   "mo_ta": "Văn bản hợp nhất QCVN 04:2021/BXD Nhà chung cư (TT 03/2021/TT-BXD, hiệu lực 05/07/2021, thay TT 21/2019) với Sửa đổi 01:2026 (TT 31/2026/TT-BXD, hiệu lực 15/12/2026). Công báo số 536-VBHN ngày 06/10/2026",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "BẢN HỢP NHẤT QCVN 04:2021/BXD + Sửa đổi 01:2026 (hiện hành là cặp này từ 15/12/2026): trích theo bản này, ghi số hiệu gốc QCVN 04:2021/BXD (kèm số VBHN 95/2026/VBHN-TT-BXD)",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "vbhn-95-2026-bxd"
+  },
+  {
+   "so_hieu": "92/2026/VBHN-TT-BXD (hợp nhất QCVN 06:2022/BXD)",
+   "loai": "Văn bản hợp nhất",
+   "co_quan": "Bộ Xây dựng (xác thực: KT. Bộ trưởng, Thứ trưởng Phạm Minh Hà)",
+   "ngay_ban_hanh": "28/09/2026",
+   "ngay_hieu_luc": "",
+   "mo_ta": "Văn bản hợp nhất TT 06/2022/TT-BXD (QCVN 06:2022/BXD, hiệu lực 16/01/2023, thay TT 02/2021) và TT 09/2023/TT-BXD (Sửa đổi 1:2023, hiệu lực 01/12/2023); 230 trang, có lớp chữ. Không đổi nội dung quy chuẩn",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "BẢN HỢP NHẤT QCVN 06:2022/BXD + Sửa đổi 1:2023",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "vbhn-92-2026-bxd"
+  },
+  {
+   "so_hieu": "117/2026/VBHN-TT-BCT (hợp nhất QCVN 10:2012/BCT)",
+   "loai": "Văn bản hợp nhất",
+   "co_quan": "Bộ Công Thương",
+   "ngay_ban_hanh": "14/09/2026",
+   "ngay_hieu_luc": "",
+   "mo_ta": "Văn bản hợp nhất TT 49/2012/TT-BCT (QCVN 10:2012/BCT an toàn trạm cấp khí dầu mỏ hóa lỏng, hiệu lực 14/02/2013) với TT 46/2026/TT-BCT (28/08/2026, phần sửa đổi từ 15/11/2026; đính chính QĐ 2312/QĐ-BCT 14/09/2026). Điều 15, 16, 17 bị bãi bỏ. Bản quét 27 trang",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "BẢN HỢP NHẤT QCVN 10:2012/BCT; chỉ trích khi hỏi trạm cấp LPG; thay vai trò bản TT 49/2012 gốc (phần sửa đổi hiệu lực 15/11/2026)",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "vbhn-117-2026-bct"
   },
   {
    "so_hieu": "02/2026/VBHN-NĐ-BTP (hợp nhất NĐ 189/2025/NĐ-CP)",
@@ -604,7 +990,27 @@
    "mo_ta": "Văn bản hợp nhất Nghị định 189/2025/NĐ-CP (quy định chi tiết Luật XLVPHC về thẩm quyền xử phạt VPHC, hiệu lực 01/07/2025) với NĐ 311/2026/NĐ-CP (hiệu lực 26/09/2026)",
    "trang_thai": "CON-HIEU-LUC",
    "nhan_canh_bao": "VĂN BẢN HỢP NHẤT NĐ 189/2025/NĐ-CP (21/08/2026)",
-   "linh_vuc": "PCCC"
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "vbhn-2-2026-btp"
+  },
+  {
+   "so_hieu": "58/VBHN-VPQH (hợp nhất Luật PCCC và CNCH 55/2024/QH15)",
+   "loai": "Văn bản hợp nhất",
+   "co_quan": "Văn phòng Quốc hội (Chủ nhiệm Lê Quang Mạnh)",
+   "ngay_ban_hanh": "23/03/2026",
+   "ngay_hieu_luc": "",
+   "mo_ta": "Văn bản hợp nhất Luật PCCC và CNCH 55/2024/QH15 với Luật 118/2025/QH15 và Luật 135/2025/QH15 (cùng ngày 10/12/2025, hiệu lực 01/07/2026). Bản quét 40 trang",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "Hợp nhất Luật 55/2024/QH15 với Luật 118/2025/QH15 và Luật 135/2025/QH15; chưa gồm phần Luật 42/2026/QH16 sửa từ 01/03/2027, nên khi trích từ ngày đó phải đối chiếu thêm Luật 42/2026/QH16",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "vbhn-58-vpqh",
+   "ngay_het_hieu_luc_iso": "2027-02-28",
+   "sua_doi": [
+    {
+     "boi": "Luật 42/2026/QH16",
+     "tu_ngay": "2027-03-01"
+    }
+   ]
   }
  ]
 }
