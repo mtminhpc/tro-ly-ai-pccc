@@ -17,6 +17,9 @@ function kiemKhoang(nhan, x, tu, den) {
 
 function kiemDs(ten, ds, tienTo) {
   const ma = new Set();
+  // bản đã rút hoặc đã bị bản sau thay tính tới ngày xuất: không còn hiện nên không cần căn cứ còn hiệu lực
+  const daQua = (c) => c.cau_den_ngay < ds.cap_nhat
+    || ds.cau.some((x) => x.ma === c.ma && x.cau_tu_ngay <= ds.cap_nhat && x.cau_tu_ngay > (c.cau_tu_ngay || ''));
   assert.ok(Array.isArray(ds.cau) && ds.cau.length > 0, `${ten}: có câu`);
   for (const c of ds.cau) {
     assert.ok(c.ma?.startsWith(tienTo), `${ten}: mã ${c.ma}`);
@@ -33,11 +36,13 @@ function kiemDs(ten, ds, tienTo) {
       assert.deepEqual(Object.keys(k).filter((x) => !KHOA_CC.includes(x)), [], `${ten} ${ban}: khoá căn cứ lạ`);
       kiemKhoang(`${ten} ${ban} ${k.ma_van_ban}`, k, 'tu_ngay', 'den_ngay');
     }
+    assert.doesNotMatch(JSON.stringify(c), /\bBoard\b|\bClaude\b|OneDrive|[A-Z]:\\\\/, `${ten} ${ban}: chữ nội bộ hoặc đường dẫn máy`);
+    if (daQua(c)) continue;
     const dau = c.cau_tu_ngay || ds.cap_nhat;
     assert.ok(c.can_cu.some((k) => trongKhoang(k.tu_ngay, k.den_ngay, dau)), `${ten} ${ban}: hết căn cứ ngay ngày đầu`);
   }
   const hien = new Set(chuanHoaCau(ds.cau, ds.cap_nhat).map((c) => c.ma));
-  for (const c of ds.cau) if (!(c.cau_tu_ngay > ds.cap_nhat)) assert.ok(hien.has(c.ma), `${ten} ${c.ma}: không hiện ngày xuất`);
+  for (const c of ds.cau) if (!daQua(c) && !(c.cau_tu_ngay > ds.cap_nhat)) assert.ok(hien.has(c.ma), `${ten} ${c.ma}: không hiện ngày xuất`);
 }
 
 test('kiemDs: rác làm test đỏ, hai bản khác ngày thì qua', () => {
@@ -45,11 +50,18 @@ test('kiemDs: rác làm test đỏ, hai bản khác ngày thì qua', () => {
   const c = { ma: 'F01', chu_de: 'khac', hoi: '?', tra_loi: '!', luu_y: '', can_cu: [k] };
   const ds = (...cau) => ({ cap_nhat: '2026-12-16', cau });
   kiemDs('thử', ds(c, { ...c, cau_tu_ngay: '2027-03-01' }), 'F');
+  // xuất lại sau ngày mốc: bản cũ đã bị thay hết căn cứ, câu đã rút
+  const cu = { ...c, can_cu: [{ ...k, den_ngay: '2027-02-28' }] };
+  kiemDs('thử', { cap_nhat: '2027-03-10', cau: [cu, { ...c, cau_tu_ngay: '2027-03-01' }] }, 'F');
+  kiemDs('thử', { cap_nhat: '2027-04-10', cau: [{ ...cu, cau_den_ngay: '2027-03-31' }] }, 'F');
+  assert.throws(() => kiemDs('thử', { cap_nhat: '2027-03-10', cau: [cu, { ...c, cau_tu_ngay: '2027-04-01' }] }, 'F'));
   for (const rac of [
     ds(c, c), ds({ ...c, cau_tu_ngay: '2027-13-01' }), ds({ ...c, la: 1 }), ds({ ...c, can_cu: [{ ...k, la: 1 }] }),
     ds({ ...c, can_cu: [{ ...k, tu_ngay: '2027-03-01', den_ngay: '2027-02-28' }] }),
     ds({ ...c, can_cu: [{ ...k, den_ngay: '2026-12-01' }] }),
     ds({ ...c, cau_tu_ngay: '2027-03-01', can_cu: [{ ...k, den_ngay: '2027-02-28' }] }),
+    ds({ ...c, luu_y: 'Board duyệt' }), ds({ ...c, luu_y: 'theo Claude' }), ds({ ...c, tra_loi: 'C:\\Users\\a' }),
+    ds({ ...c, can_cu: [{ ...k, trich: 'OneDrive' }] }),
   ]) assert.throws(() => kiemDs('thử', rac, 'F'), JSON.stringify(rac));
 });
 

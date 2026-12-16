@@ -612,7 +612,7 @@ function khiBam(e) {
 /* ---------- Khởi động ---------- */
 async function khoiDong() {
   // câu hỏi và văn bản tính theo ngày lúc nạp; trang mở qua đêm thì tải lại khi tab hiện lại, trừ khi đang gõ dở
-  theoDoiDoiNgay(homNayVN(), { banRon: () => Boolean(el.ta.value.trim() || $('#gy-nd')?.value.trim()) });
+  theoDoiDoiNgay(homNayVN(), { banRon: () => Boolean(dangHoi || el.ta.value.trim() || $('#gy-nd')?.value.trim() || $('#gy-em')?.value.trim()) });
   el.ta.addEventListener('input', khiGo);
   el.ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) gui(e); });
   el.form.addEventListener('submit', gui);

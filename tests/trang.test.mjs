@@ -317,7 +317,8 @@ test('trang.js gọi theoDoiDoiNgay đúng một lần, có banRon; dau-trang.js
   const doc = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
   const s = doc('../thu/js/trang.js');
   assert.equal((s.match(/theoDoiDoiNgay\(/g) || []).length, 1);
-  assert.match(s, /theoDoiDoiNgay\(homNayVN\(\), \{ banRon: /);
+  const ron = s.match(/theoDoiDoiNgay\(homNayVN\(\), \{ banRon: (.*) \}\);/)?.[1] ?? '';
+  for (const x of ['dangHoi', 'el.ta.value', '#gy-nd', '#gy-em']) assert.ok(ron.includes(x), `banRon xét ${x}`);
   assert.ok(s.indexOf('async function khoiDong()') < s.indexOf('theoDoiDoiNgay(homNayVN()'));
   assert.ok(!doc('../thu/js/dau-trang.js').includes('theoDoiDoiNgay'));
   assert.ok(!/(?<![\w.])(?:Date\.now|getTimezoneOffset)/.test(doc('../thu/js/van-ban.js')), 'van-ban.js không tự tính ngày');
