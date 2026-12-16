@@ -393,7 +393,7 @@ export function taoHud(canvas, dsVanBan) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { W = 0; resize(); });
 
   // Lúc đầu: một khối chờ cho biết các bước sẽ chạy khi có câu hỏi
-  const chuCho = () => (vb.length ? 'Chờ câu hỏi. Kho có ' + vb.length + ' văn bản (dữ liệu mẫu).' : 'Chờ câu hỏi.');
+  const chuCho = () => (vb.length ? 'Chờ câu hỏi. Kho có ' + vb.length + ' văn bản.' : 'Chờ câu hỏi.');
   khoi = taoKhoi(chuCho(), true);
   setStrip('idle');
   resize();

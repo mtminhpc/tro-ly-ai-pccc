@@ -209,8 +209,6 @@ button:disabled{cursor:not-allowed}
 .is-answer .ro dd{color:var(--fire-t)}
 .nk{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 14px 4px;border-top:1px solid var(--line)}
 .nk-h{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:0 0 4px;font:600 16px/1.3 var(--sans);color:#EEF5F3}
-/* Board 15/12: nói thật AI chưa mở bằng nhãn nhỏ "dữ liệu mẫu" (thay chữ cũ trong khung) */
-.mau-nhan{flex:none;padding:1px 8px;border:1px solid rgba(255,176,122,.55);border-radius:10px;font:500 13px/1.3 var(--sans);color:var(--fire-t)}
 .log{flex:1;min-height:0;overflow:hidden;font:16px/1.4 var(--sans);color:#6F8A84}
 .nk-k{padding:6px 0 8px}
 .nk-k + .nk-k{border-top:1px dashed var(--line2)}
@@ -239,20 +237,17 @@ button:disabled{cursor:not-allowed}
 .is-search .wait{order:-1;margin-top:18px;margin-bottom:4px}
 .wait,.result,.faq,.help,.qa,.an-dt{scroll-margin-top:60px}
 .qa-t{margin:0;font:700 clamp(26px,3vw,31px)/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink)}
-.qa-s{margin:4px 0 0;font-size:17px;color:var(--ink2)}
-.qa-note{margin:2px 0 0;font:400 16px/1.5 var(--sans);color:var(--ink2)}
-.status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 0 0;padding:8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:16px}
-.st-b{display:inline-flex;align-items:center;padding:1px 10px;border:1.5px solid var(--pri);border-radius:3px;font-weight:600;color:var(--pri)}
+/* Board 16/12: nhãn tình trạng + lịch hoạt động chung một dòng (khổ hẹp thì xuống dòng, không cắt chữ) */
+.status{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:14px 0 0;padding:8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14.5px}
+.st-b{display:inline-flex;align-items:center;padding:1px 8px;border:1.5px solid var(--pri);border-radius:3px;font-weight:600;color:var(--pri)}
 .is-paused .st-b{border-color:var(--canh-d);color:var(--canh-d)}
-.st-h,.st-mau{color:var(--ink2)}
-/* chỉ hiện trên điện thoại (lịch hoạt động trong "Cần hỏi ngay?", câu "Công cụ tham khảo…" ở chân trang) */
+.st-h{color:var(--ink2)}
+/* chỉ hiện trên điện thoại (lịch hoạt động trong "Cần hỏi ngay?") */
 .chi-dt{display:none}
 
-.demo{margin:6px 0 4px;padding:8px 14px;background:#FFF4E2;border-left:3px solid #C98A1C;font:600 16.5px/1.4 var(--sans);color:#4A3408}
-.ask{margin-top:20px}
-.ask-l{display:block;font:600 19px/1.3 var(--sans)}
-.ask-tip{margin:6px 0 10px;font-size:16px;color:var(--ink2);transition:background-color .6s}
-.ask-tip.flash{background:#FFF0D9;color:var(--ink)}
+.ask{margin-top:18px}
+/* Board 16/12: ô hỏi gọn như điện thoại, nhãn chỉ cho máy đọc màn hình, gợi ý nằm trong chữ mờ */
+.ask-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ask-box{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .ask textarea{display:block;width:100%;min-height:118px;resize:vertical;background:#fff;border:1.5px solid var(--edge);border-radius:6px;padding:13px 15px;font:17px/1.5 var(--sans);color:var(--ink)}
 .ask textarea::placeholder{color:#6B7075}
@@ -264,6 +259,8 @@ button:disabled{cursor:not-allowed}
 .ask-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:16px;color:var(--ink2)}
 .cnt{font-variant-numeric:tabular-nums}
 .cnt.near{color:var(--canh-d);font-weight:600}
+/* bộ đếm chỉ hiện khi đang gõ (máy tính và điện thoại) */
+.cnt.trong{visibility:hidden}
 .ask-err{margin:10px 0 0;padding:10px 14px;background:#FBE7DC;border-left:3px solid var(--canh);font-size:16px;color:#5A1E03}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:6px;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font:600 16.5px/1.2 var(--sans);text-align:left;text-decoration:none}
@@ -279,14 +276,10 @@ button:disabled{cursor:not-allowed}
 .fm-l button::after{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;border-top:2px solid var(--pri);border-right:2px solid var(--pri);transform:translateY(-50%) rotate(45deg)}
 .fm-l button:hover{color:var(--pri)}
 
-.sugg{margin-top:22px}
-.sugg-l{margin:0 0 8px;font-size:16.5px;color:var(--ink2)}
-.sugg-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sg{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;background:var(--surface);border:1.5px solid var(--edge2);border-radius:6px;text-align:left;font:600 16px/1.25 var(--sans);color:var(--ink)}
-.sg:hover{border-color:var(--pri);color:var(--pri)}
-.sg[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
-.sg[aria-pressed="true"] svg{color:#fff}
-.ill-s,.sg svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--pri)}
+.ill-s{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--pri)}
+/* Board 16/12: một dòng liên kết xuống câu hỏi thường gặp theo chủ đề (thay lưới 9 nút hoàn cảnh) */
+.den-cd{margin:18px 0 0;font-size:16.5px}
+.den-cd a{color:var(--pri);font-weight:600;text-underline-offset:3px}
 
 /* Tạm ngưng / thông báo */
 .off{margin-top:20px;padding:20px 22px;background:var(--surface);border:1px solid var(--rule2);border-radius:6px}
@@ -347,7 +340,6 @@ button:disabled{cursor:not-allowed}
 .c-note .c-h{margin-top:0;color:var(--canh-d)}
 .c-note p{margin:0;font-size:17px;max-width:64ch}
 .c-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule2)}
-.c-foot .demo{margin:0 0 10px}
 .c-disc{margin:0;font:16px/1.6 var(--sans);color:var(--ink2);max-width:72ch}
 .c-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .c-act button{min-height:46px;padding:0 15px;border:1.5px solid var(--edge2);border-radius:6px;background:#fff;font:600 16px/1.2 var(--sans);color:var(--ink)}
@@ -469,7 +461,6 @@ button:disabled{cursor:not-allowed}
   .p1{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
   .p1 .qa{padding:26px 24px 30px}
   .p1 .stage{--sh:240px}
-  .sugg-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ftabs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ft-all{grid-column:1/-1;min-height:52px!important;flex-direction:row!important;align-items:center!important;gap:10px!important}
   .dau-duoi{font-size:24px}
@@ -555,7 +546,6 @@ button:disabled{cursor:not-allowed}
   .an-dt-t{flex:none}
   .an-dt-tom{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:400;color:var(--dk2)}
   .p1.is-search .an-dt-tom{color:var(--teal)}
-  .an-dt .mau-nhan{padding:2px 7px;font-size:11px;line-height:1.2}
   .an-dt-than,.an-dt .an,.an-dt .an-in{flex:1;display:flex;flex-direction:column;min-height:0;background:#000}
   .p1 .an-dt .stage{flex:1 1 auto;height:auto;min-height:100px}
   .an-dt .doc{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:6px 14px}
@@ -578,27 +568,19 @@ button:disabled{cursor:not-allowed}
   .qa-t{font-size:15.5px;line-height:1.28;text-wrap:balance}
   .qa,.p1 .qa{padding:10px 16px 26px}
   /* "trả lời tự động…" bỏ; "Công cụ tham khảo…" xuống chân trang; lịch hoạt động xuống "Cần hỏi ngay?" */
-  .qa-s,.qa-note,.status .st-h{display:none}
+  .status .st-h{display:none}
   .status{flex-wrap:nowrap;gap:7px;margin-top:5px;padding:0;border:0;font-size:12.5px;line-height:1.3}
   .st-b{flex:none;padding:1px 6px;border-width:1.3px;font-size:11.5px;line-height:1.3}
-  .st-mau{min-width:0}
-  /* ô hỏi gọn: gợi ý vào chữ mờ; nút gửi 40px cạnh dòng "Không nhập…"; bộ đếm chỉ hiện khi gõ */
+  /* ô hỏi gọn: nút gửi 40px cạnh dòng "Không nhập…"; bộ đếm nằm trong ô */
   .ask{margin-top:9px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
   .ask > *{grid-column:1/-1}
-  .ask-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .ask-tip{display:none}
   .ask-box,.ask-meta{display:contents}
   .ask textarea{grid-column:1/-1;grid-row:1;min-height:66px;resize:none;padding:8px 11px;font-size:15px;line-height:1.45}
   #rieng-tu{grid-column:1;grid-row:2;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--ink2)}
   .send{grid-column:2;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:7px;min-height:40px;min-width:0;width:auto;margin-top:6px;padding:0 14px 0 12px;font-size:14.5px}
   .send svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
   .cnt{grid-column:1/-1;grid-row:1;align-self:end;justify-self:end;z-index:1;margin:0 8px 5px 0;padding:1px 2px;background:#fff;font-size:11px;line-height:1;pointer-events:none}
-  .cnt.trong{visibility:hidden}
-  .sugg{margin-top:14px}
-  .sugg-l{margin-bottom:6px;font-size:13px}
-  .sugg-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .sg{min-height:42px;gap:6px;padding:4px 7px;border-width:1.3px;font-size:12.5px}
-  .sg svg{width:20px;height:20px}
+  .den-cd{display:none}
   .empty{display:none}
   .wait{padding:16px}
   .w-t{font-size:18.5px}
@@ -616,11 +598,9 @@ button:disabled{cursor:not-allowed}
   .c-note{margin-top:12px;padding-left:12px}
   .c-note p{font-size:14px}
   .c-foot{margin-top:12px;padding-top:9px}
-  .c-foot .demo{font-size:13px;padding:6px 10px}
   .c-disc{font-size:12px;line-height:1.5}
   .c-act button{min-height:40px;font-size:13.5px}
   .help li.chi-dt{display:grid}
-  .foot p.chi-dt{display:block}
   .c-act button{flex:1 1 auto}
   .c-act .c-more{flex-basis:100%}
   .fbk{flex:1 1 100%}
@@ -635,7 +615,7 @@ button:disabled{cursor:not-allowed}
   .dlcn-dy{font-size:16px;line-height:1.45;margin-bottom:8px}
 }
 @media (prefers-reduced-motion: reduce){
-  .stage,.tag,.chev,.ask-tip,.faq-list summary::after{transition:none}
+  .stage,.tag,.chev,.faq-list summary::after{transition:none}
   .steps li.now .s-n{animation:none}
   .tin-ray,.nk-k li.moi{animation:none!important}
 }

@@ -85,7 +85,7 @@ test('index.html: khung #an-dt nằm ngay sau ô hỏi, trước khung chờ; n�
   assert.ok(iHoi > 0 && iHoi < iDt && iDt < iCho);
   assert.match(html, /<div class="an-dt" id="an-dt" hidden>/);
   assert.match(html, /<button type="button" class="an-dt-nut" id="an-dt-nut" aria-expanded="false" aria-controls="an-dt-than">/);
-  assert.match(html, /<span class="an-dt-t">Quá trình tra cứu<\/span><span class="an-dt-tom" id="an-dt-tom"><\/span><span class="mau-nhan">dữ liệu mẫu<\/span>/);
+  assert.match(html, /<span class="an-dt-t">Quá trình tra cứu<\/span><span class="an-dt-tom" id="an-dt-tom"><\/span><\/button>/);
   assert.match(html, /<div class="an-dt-than" id="an-dt-than"><\/div>/);
   const css = readFileSync(new URL('../thu/css/trang.css', import.meta.url), 'utf8');
   assert.match(css, /\n\.an-dt\{display:none\}/, 'máy tính không hiện khung điện thoại');

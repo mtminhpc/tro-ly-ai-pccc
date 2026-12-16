@@ -72,7 +72,7 @@ test('Board 15/12: lịch hoạt động dự kiến hằng ngày + tình trạn
   assert.equal(dongLich(docTrangThai({ gio_mo: '07:00 đến 21:00' })), 'Lịch hoạt động dự kiến: từ 07:00 đến 21:00 hằng ngày');
   assert.equal(dongLich(docTrangThai({})), 'Lịch hoạt động dự kiến: hằng ngày, giờ sẽ thông báo');
   assert.equal(dongTinhTrang(docTrangThai({ tinh_trang: 'Đang nâng cấp' })), 'Đang nâng cấp');
-  assert.equal(dongTinhTrang(docTrangThai({})), 'Thử nghiệm');
+  assert.equal(dongTinhTrang(docTrangThai({})), 'Đang nâng cấp, dữ liệu mẫu', 'không tải được trang-thai.json: vẫn báo dữ liệu mẫu');
   assert.equal(dongTinhTrang(docTrangThai({ tam_dung: true, tinh_trang: 'Đang nâng cấp' })), 'Tạm ngưng');
   const lh = dongLienHeDoi(docTrangThai({ dien_thoai_doi: '028 0000', dia_chi_doi: 'Số 46 đường 30/4' }));
   assert.equal(lh, 'Liên hệ trực tiếp tại: Số 46 đường 30/4');
@@ -80,10 +80,10 @@ test('Board 15/12: lịch hoạt động dự kiến hằng ngày + tình trạn
   assert.equal(dongLienHeDoi(docTrangThai({})), 'Liên hệ trực tiếp tại trụ sở Đội');
 });
 
-test('trang-thai.json: không công bố số điện thoại Đội, có tình trạng "Đang nâng cấp"', () => {
+test('trang-thai.json: không công bố số điện thoại Đội, nhãn tình trạng "Đang nâng cấp, dữ liệu mẫu" (Board 16/12)', () => {
   const t = JSON.parse(readFileSync(new URL('../trang-thai.json', import.meta.url), 'utf8'));
   assert.ok(!t.dien_thoai_doi);
-  assert.equal(t.tinh_trang, 'Đang nâng cấp');
+  assert.equal(t.tinh_trang, 'Đang nâng cấp, dữ liệu mẫu');
 });
 
 test('trang-thai.json: giờ dự kiến Board 15/12', async () => {
