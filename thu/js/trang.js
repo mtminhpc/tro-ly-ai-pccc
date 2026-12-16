@@ -38,7 +38,7 @@ const DISC_NGAN = 'Nội dung do hệ thống trí tuệ nhân tạo tổng hợ
 // Dòng ngắn về dữ liệu cá nhân (bản nháp (a), Cách 1 Board chốt 15/12), dưới miễn trừ; chi tiết ở hộp #dlcn
 const DONG_DLCN = 'Dữ liệu thu thập, kể cả địa chỉ IP, mã trình duyệt, chỉ dùng để trả lời, nâng cấp trang và chống tấn công mạng, chống lạm dụng. Địa chỉ IP, mã trình duyệt được lưu trữ nội bộ, tự động xoá sau 24 giờ. Chi tiết hiện khi anh/chị dùng Trợ lý AI.';
 const BAO_KHONG_KHOP = 'Trợ lý AI đang thử nghiệm, mời xem câu hỏi thường gặp';
-const CAM_ON_GY = 'Cảm ơn. AI chưa mở nên góp ý chưa được ghi nhận.';
+const CAM_ON_GY = 'Cảm ơn. Trang đang nâng cấp nên góp ý chưa được ghi nhận.';
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.8 3.8 7.2-8.3"/></svg>';
 
 const $ = (s) => document.querySelector(s);

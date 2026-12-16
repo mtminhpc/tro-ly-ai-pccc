@@ -291,3 +291,10 @@ test('review 0dac6e4: bỏ CSS .demo; chú thích không còn "AI chưa mở"; n
   assert.ok(!docF('../thu/js/trang.js').split('\n')[0].includes('AI chưa mở'));
   assert.match(html, /<span class="st-b" id="st-nhan">Đang nâng cấp, dữ liệu mẫu<\/span>/);
 });
+
+test('Board 16/12: cau cam on gop y khong con "AI chua mo"; dien thoai an dong lien ket xuong cau hoi thuong gap (sat ngay ben duoi)', () => {
+  const js = docF('../thu/js/trang.js');
+  assert.ok(!js.includes('AI chưa mở'));
+  assert.ok(js.includes('Cảm ơn. Trang đang nâng cấp nên góp ý chưa được ghi nhận.'));
+  assert.match(cssAll, /\.den-cd\{display:none\}/);
+});
