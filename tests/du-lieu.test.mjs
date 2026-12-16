@@ -1,25 +1,65 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { laNgayISO, homNayVN, chuanHoaCau, trongKhoang } from '../thu/js/hieu-luc.js';
 
 const CHU_DE = ['nha-tro', 'quan-an', 'cua-hang', 'chung-cu', 'kho-xuong', 'tham-duyet', 'xu-phat', 'thiet-bi', 'khac'];
 const doc = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
+
+const KHOA_CAU = ['ma', 'chu_de', 'hoi', 'tra_loi', 'can_cu', 'luu_y', 'goi_y', 'cau_tu_ngay', 'cau_den_ngay'];
+const KHOA_CC = ['ma_van_ban', 'van_ban', 'vi_tri', 'trich', 'tu_ngay', 'den_ngay'];
+
+/** Trường ngày nếu có phải là ngày ISO thật, đầu không sau cuối (trang coi rác là mở nên phải chặn ở đây). */
+function kiemKhoang(nhan, x, tu, den) {
+  for (const k of [tu, den]) if (k in x) assert.ok(laNgayISO(x[k]), `${nhan}: ${k} = ${x[k]}`);
+  if (x[tu] && x[den]) assert.ok(x[tu] <= x[den], `${nhan}: ${tu} sau ${den}`);
+}
 
 function kiemDs(ten, ds, tienTo) {
   const ma = new Set();
   assert.ok(Array.isArray(ds.cau) && ds.cau.length > 0, `${ten}: có câu`);
   for (const c of ds.cau) {
     assert.ok(c.ma?.startsWith(tienTo), `${ten}: mã ${c.ma}`);
-    assert.ok(!ma.has(c.ma), `${ten}: mã trùng ${c.ma}`);
-    ma.add(c.ma);
+    const ban = `${c.ma}@${c.cau_tu_ngay || ''}`;
+    assert.ok(!ma.has(ban), `${ten}: bản câu trùng ${ban}`);
+    ma.add(ban);
+    assert.deepEqual(Object.keys(c).filter((k) => !KHOA_CAU.includes(k)), [], `${ten} ${ban}: khoá lạ`);
+    kiemKhoang(`${ten} ${ban}`, c, 'cau_tu_ngay', 'cau_den_ngay');
     assert.ok(c.hoi?.trim() && c.tra_loi?.trim(), `${ten} ${c.ma}: hỏi/trả lời`);
     assert.ok(CHU_DE.includes(c.chu_de), `${ten} ${c.ma}: chủ đề ${c.chu_de}`);
     assert.ok(c.can_cu?.length >= 1, `${ten} ${c.ma}: căn cứ`);
     for (const k of c.can_cu) {
       assert.ok(k.trich?.trim() && k.ma_van_ban && k.van_ban && k.vi_tri, `${ten} ${c.ma}: căn cứ đủ trường`);
+      assert.deepEqual(Object.keys(k).filter((x) => !KHOA_CC.includes(x)), [], `${ten} ${ban}: khoá căn cứ lạ`);
+      kiemKhoang(`${ten} ${ban} ${k.ma_van_ban}`, k, 'tu_ngay', 'den_ngay');
     }
+    const dau = c.cau_tu_ngay || ds.cap_nhat;
+    assert.ok(c.can_cu.some((k) => trongKhoang(k.tu_ngay, k.den_ngay, dau)), `${ten} ${ban}: hết căn cứ ngay ngày đầu`);
   }
+  const hien = new Set(chuanHoaCau(ds.cau, ds.cap_nhat).map((c) => c.ma));
+  for (const c of ds.cau) if (!(c.cau_tu_ngay > ds.cap_nhat)) assert.ok(hien.has(c.ma), `${ten} ${c.ma}: không hiện ngày xuất`);
 }
+
+test('kiemDs: rác làm test đỏ, hai bản khác ngày thì qua', () => {
+  const k = { ma_van_ban: 'a', van_ban: 'A', vi_tri: 'Điều 1', trich: 'x' };
+  const c = { ma: 'F01', chu_de: 'khac', hoi: '?', tra_loi: '!', luu_y: '', can_cu: [k] };
+  const ds = (...cau) => ({ cap_nhat: '2026-12-16', cau });
+  kiemDs('thử', ds(c, { ...c, cau_tu_ngay: '2027-03-01' }), 'F');
+  for (const rac of [
+    ds(c, c), ds({ ...c, cau_tu_ngay: '2027-13-01' }), ds({ ...c, la: 1 }), ds({ ...c, can_cu: [{ ...k, la: 1 }] }),
+    ds({ ...c, can_cu: [{ ...k, tu_ngay: '2027-03-01', den_ngay: '2027-02-28' }] }),
+    ds({ ...c, can_cu: [{ ...k, den_ngay: '2026-12-01' }] }),
+    ds({ ...c, cau_tu_ngay: '2027-03-01', can_cu: [{ ...k, den_ngay: '2027-02-28' }] }),
+  ]) assert.throws(() => kiemDs('thử', rac, 'F'), JSON.stringify(rac));
+});
+
+test('cap_nhat của dữ liệu không ở tương lai (ngày nền của trang lấy theo cap_nhat)', () => {
+  const mai = homNayVN(Date.now() + 24 * 3600 * 1000);
+  for (const t of ['faq', 'minh-hoa', 'van-ban']) {
+    const n = doc(`../thu/du-lieu/${t}.json`).cap_nhat.slice(0, 10);
+    assert.ok(laNgayISO(n) && n <= mai, `${t}.json cap_nhat ${n}`);
+  }
+});
 
 test('faq.json đúng khuôn', () => kiemDs('faq', doc('../thu/du-lieu/faq.json'), 'F'));
 

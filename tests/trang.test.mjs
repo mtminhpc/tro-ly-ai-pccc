@@ -298,3 +298,27 @@ test('Board 16/12: cau cam on gop y khong con "AI chua mo"; dien thoai an dong l
   assert.ok(js.includes('Cảm ơn. Trang đang nâng cấp nên góp ý chưa được ghi nhận.'));
   assert.match(cssAll, /\.den-cd\{display:none\}/);
 });
+
+test('trang.js gọi chuanHoaCau đúng 2 chỗ, trong taiFaq và taiMinhHoa', () => {
+  const s = readFileSync(new URL('../thu/js/trang.js', import.meta.url), 'utf8');
+  assert.equal((s.match(/chuanHoaCau\(/g) || []).length, 2);
+  for (const ham of ['taiFaq', 'taiMinhHoa']) {
+    const than = s.match(new RegExp(`async function ${ham}\\(\\) \\{[\\s\\S]*?\\n\\}`))?.[0] || '';
+    assert.match(than, /chuanHoaCau\(d\.cau, ngayNen\(homNayVN\(\), d\.cap_nhat\)\)/, ham);
+  }
+});
+
+test('moFaq: không thấy câu thì return im lặng', () => {
+  const s = readFileSync(new URL('../thu/js/trang.js', import.meta.url), 'utf8');
+  assert.match(s, /function moFaq\(ma\) \{[\s\S]*?if \(!d\) return;/);
+});
+
+test('trang.js gọi theoDoiDoiNgay đúng một lần, có banRon; dau-trang.js không gọi', () => {
+  const doc = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const s = doc('../thu/js/trang.js');
+  assert.equal((s.match(/theoDoiDoiNgay\(/g) || []).length, 1);
+  assert.match(s, /theoDoiDoiNgay\(homNayVN\(\), \{ banRon: /);
+  assert.ok(s.indexOf('async function khoiDong()') < s.indexOf('theoDoiDoiNgay(homNayVN()'));
+  assert.ok(!doc('../thu/js/dau-trang.js').includes('theoDoiDoiNgay'));
+  assert.ok(!/(?<![\w.])(?:Date\.now|getTimezoneOffset)/.test(doc('../thu/js/van-ban.js')), 'van-ban.js không tự tính ngày');
+});

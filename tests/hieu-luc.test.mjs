@@ -1,7 +1,7 @@
 // Bảng ca biên thiết kế HL-THEO-NGAY mục 10 (cùng bảng với cong-cu/tests/test_hieu_luc.py ở kho riêng tư).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { laNgayISO, homNayVN, ngayNen, trongKhoang, trangThaiNgay, thamKhaoNgay, theoDoiDoiNgay } from '../thu/js/hieu-luc.js';
+import { laNgayISO, homNayVN, ngayNen, trongKhoang, trangThaiNgay, thamKhaoNgay, theoDoiDoiNgay, chuanHoaCau } from '../thu/js/hieu-luc.js';
 
 const SAP = 'SAP-CO-HIEU-LUC', CON = 'CON-HIEU-LUC', HET = 'HET-HIEU-LUC';
 
@@ -79,4 +79,49 @@ test('theoDoiDoiNgay: qua ngày thì tải lại một lần, cùng ngày thì k
   go();
   assert.deepEqual(Object.keys(dich.nghe), []);
   assert.deepEqual(Object.keys(taiLieu.nghe), []);
+});
+
+test('theoDoiDoiNgay: đang gõ thì không tải lại, hết gõ thì tải', () => {
+  const dich = giaSuKien(), taiLieu = { ...giaSuKien(), visibilityState: 'visible' };
+  let ban = true, lan = 0;
+  theoDoiDoiNgay('2026-12-31', { homNay: () => '2027-01-01', taiLai: () => { lan++; }, dich, taiLieu, banRon: () => ban });
+  dich.nghe.focus();
+  taiLieu.nghe.visibilitychange();
+  assert.equal(lan, 0, 'chữ đang gõ không bị mất');
+  ban = false;
+  dich.nghe.focus();
+  dich.nghe.focus();
+  assert.equal(lan, 1);
+});
+
+// Bảng ca phiên bản câu (kế hoạch HL Đợt 2), dùng chung với test_chon_cau_bang_ca_chung của nhac_hieu_luc.py
+const cc = (ma, x = {}) => ({ ma_van_ban: ma, van_ban: ma, vi_tri: 'Điều 1', trich: 'x', ...x });
+const BANG_CA = [
+  { ma: 'F21', can_cu: [cc('a', { den_ngay: '2027-02-28' }), cc('b')] },
+  { ma: 'F21', can_cu: [cc('c')], cau_tu_ngay: '2027-03-01' },
+  { ma: 'F40', can_cu: [cc('a', { den_ngay: '2027-02-28' })] },
+  { ma: 'F41', can_cu: [cc('a')], cau_den_ngay: '2027-03-31' },
+  { ma: 'F42', can_cu: [cc('d'), cc('e', { tu_ngay: '2027-03-01' })] },
+  { ma: 'F43', can_cu: [cc('a')], cau_tu_ngay: '2027-03-01' },
+  { ma: 'F44', can_cu: [cc('g')], cau_tu_ngay: '2027-13-01' },
+  { ma: 'F44', can_cu: [cc('h')] },
+];
+
+test('chuanHoaCau: bảng ca chung', () => {
+  const ra = (h) => chuanHoaCau(BANG_CA, h).map((c) => `${c.ma}:${c.can_cu.map((k) => k.ma_van_ban).join('')}`);
+  assert.deepEqual(ra('2027-02-28'), ['F21:ab', 'F40:a', 'F41:a', 'F42:d', 'F44:h']);
+  assert.deepEqual(ra('2027-03-01'), ['F21:c', 'F41:a', 'F42:de', 'F43:a', 'F44:h']);
+  assert.deepEqual(ra('2027-04-01'), ['F21:c', 'F42:de', 'F43:a', 'F44:h']);
+});
+
+test('chuanHoaCau không đổi mảng gốc', () => {
+  const goc = structuredClone(BANG_CA);
+  const kq = chuanHoaCau(BANG_CA, '2027-03-01');
+  kq[0].hoi = 'sửa';
+  kq[0].can_cu.pop();
+  assert.deepEqual(BANG_CA, goc);
+});
+
+test('chuanHoaCau: ds không phải mảng thì []', () => {
+  for (const x of [null, undefined, {}, 'x']) assert.deepEqual(chuanHoaCau(x, '2027-03-01'), []);
 });

@@ -3,6 +3,7 @@ import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTi
 import { taoHud } from './hud.js';
 import { taoBoTriHud } from './bo-tri.js';
 import { taoCongAI, ganHopDLCN, datLienHe } from './dong-y.js';
+import { chuanHoaCau, homNayVN, ngayNen, theoDoiDoiNgay } from './hieu-luc.js';
 
 const CHU_DE = [
   ['nha-tro', 'Nhà trọ'],
@@ -101,11 +102,13 @@ async function taiJson(url) {
 async function taiFaq() {
   const d = await taiJson('du-lieu/faq.json');
   if (!d || !Array.isArray(d.cau)) throw new Error('faq.json sai khuôn');
+  d.cau = chuanHoaCau(d.cau, ngayNen(homNayVN(), d.cap_nhat));
   return d;
 }
 async function taiMinhHoa() {
   const d = await taiJson('du-lieu/minh-hoa.json');
   if (!d || !Array.isArray(d.cau)) throw new Error('minh-hoa.json sai khuôn');
+  d.cau = chuanHoaCau(d.cau, ngayNen(homNayVN(), d.cap_nhat));
   return d;
 }
 
@@ -608,6 +611,8 @@ function khiBam(e) {
 
 /* ---------- Khởi động ---------- */
 async function khoiDong() {
+  // câu hỏi và văn bản tính theo ngày lúc nạp; trang mở qua đêm thì tải lại khi tab hiện lại, trừ khi đang gõ dở
+  theoDoiDoiNgay(homNayVN(), { banRon: () => Boolean(el.ta.value.trim() || $('#gy-nd')?.value.trim()) });
   el.ta.addEventListener('input', khiGo);
   el.ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) gui(e); });
   el.form.addEventListener('submit', gui);

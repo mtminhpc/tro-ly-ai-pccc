@@ -24,12 +24,29 @@ export function ngayNen(homNay, capNhat) {
   return laNgayISO(c) && c > homNay ? c : homNay;
 }
 
-/** tu <= h <= den (khoảng đóng). Mốc không phải ngày ISO coi là mở: rác bị du-lieu.test.mjs chặn trước khi gộp,
- *  nên ở trang chọn mở để không ẩn nhầm nội dung đã duyệt (L9). */
+/** tu <= h <= den (khoảng đóng). Mốc không phải ngày ISO coi là mở: rác bị chặn trước khi gộp bởi tests/du-lieu.test.mjs
+ *  (câu hỏi) và kiemTruongHL trong tests/van-ban.test.mjs (văn bản), nên ở trang chọn mở để không ẩn nhầm nội dung đã duyệt (L9). */
 export function trongKhoang(tu, den, h) {
   if (laNgayISO(tu) && h < tu) return false;
   if (laNgayISO(den) && h > den) return false;
   return true;
+}
+
+/** Câu hỏi thường gặp tại ngày h: mỗi mã một bản (cau_tu_ngay lớn nhất đã tới; trống hoặc rác coi là nhỏ nhất; bằng nhau
+ *  thì bản đứng sau), chỉ giữ căn cứ đang áp dụng, bỏ câu đã rút hoặc hết căn cứ. Không đổi mảng gốc. */
+export function chuanHoaCau(ds, h) {
+  if (!Array.isArray(ds)) return [];
+  const tu = (c) => (laNgayISO(c.cau_tu_ngay) ? c.cau_tu_ngay : '');
+  const ban = new Map(); // mã -> bản đang dùng; khoá giữ thứ tự gặp đầu tiên
+  for (const c of ds) {
+    const cu = ban.get(c.ma);
+    if (!ban.has(c.ma)) ban.set(c.ma, null);
+    if (tu(c) <= h && (!cu || tu(c) >= tu(cu))) ban.set(c.ma, c);
+  }
+  return [...ban.values()]
+    .filter((c) => c && trongKhoang('', c.cau_den_ngay, h))
+    .map((c) => ({ ...c, can_cu: (c.can_cu || []).filter((k) => trongKhoang(k.tu_ngay, k.den_ngay, h)) }))
+    .filter((c) => c.can_cu.length > 0);
 }
 
 /** Trạng thái theo ngày; không kéo lùi trạng thái tĩnh; tĩnh ngoài SAP/CON/HET giữ nguyên; hợp nhất không sang HET. */
@@ -49,12 +66,13 @@ export function thamKhaoNgay(het, h, hopNhat) {
   return Boolean(hopNhat) && laNgayISO(het) && h > het;
 }
 
-/** Trang mở qua đêm: tab hiện lại hoặc được chọn mà đã sang ngày khác thì tải lại đúng một lần. Trả hàm gỡ. */
-export function theoDoiDoiNgay(ngayLucNap, { homNay = homNayVN, taiLai = () => location.reload(), dich = window, taiLieu = document } = {}) {
+/** Trang mở qua đêm: tab hiện lại hoặc được chọn mà đã sang ngày khác thì tải lại đúng một lần.
+ *  banRon() đúng (đang gõ dở) thì lần này chưa tải, xét lại ở lần sau. Trả hàm gỡ. */
+export function theoDoiDoiNgay(ngayLucNap, { homNay = homNayVN, taiLai = () => location.reload(), dich = window, taiLieu = document, banRon = () => false } = {}) {
   let xong = false;
   const kiem = () => {
     if (xong || taiLieu.visibilityState === 'hidden') return;
-    if (homNay() !== ngayLucNap) { xong = true; taiLai(); }
+    if (homNay() !== ngayLucNap && !banRon()) { xong = true; taiLai(); }
   };
   dich.addEventListener('focus', kiem);
   taiLieu.addEventListener('visibilitychange', kiem);
