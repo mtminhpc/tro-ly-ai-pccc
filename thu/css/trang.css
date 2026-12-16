@@ -202,7 +202,7 @@ button:disabled{cursor:not-allowed}
 .stage{flex:none}
 .doc{flex:none;margin:0;padding:8px 14px 9px;border-top:1px solid var(--line)}
 .ro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline;padding:2px 0}
-.ro dt{font:16px/1.45 var(--sans);color:var(--dk2)}
+.ro dt{font:16px/1.45 var(--sans);color:var(--dk2);white-space:nowrap;flex:none}
 /* cột trái hẹp (máy tính bảng, máy tính nhỏ): chữ được xuống dòng, không cắt "chưa có câu hỏi" */
 .ro dd{margin:0;font:600 16px/1.45 var(--sans);color:#ECF6F3;text-align:right;overflow-wrap:anywhere}
 .is-search .ro dd{color:var(--teal)}

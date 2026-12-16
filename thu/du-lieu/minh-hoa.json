@@ -1,3 +1,182 @@
-{"phien_ban": "TL1", "cap_nhat": "2026-12-15", "mau": true, "cau": [
- {"ma": "M01", "chu_de": "nha-tro", "hoi": "[MẪU] Nhà trọ 3 tầng có phải lắp báo cháy không?", "goi_y": ["phong tro co can bao chay"], "tra_loi": "[MẪU] Câu trả lời giữ chỗ, chưa duyệt.", "can_cu": [{"ma_van_ban": "mau", "van_ban": "Văn bản mẫu", "vi_tri": "Điều 1", "trich": "giữ chỗ"}], "luu_y": "Dữ liệu mẫu."}
-]}
+{
+ "phien_ban": "TL1",
+ "cap_nhat": "2026-12-16",
+ "cau": [
+  {
+   "ma": "M01",
+   "chu_de": "quan-an",
+   "hoi": "Mở quán ăn nhỏ trong nhà ở thì có phải làm hồ sơ phòng cháy, chữa cháy không?",
+   "tra_loi": "Tùy diện tích. Quán ăn có tổng diện tích phục vụ kinh doanh từ 100 m² trở lên, hoặc quán trong nhà ở có diện tích phục vụ kinh doanh từ 50 m² trở lên, thuộc diện quản lý về PCCC: chủ quán phải lập, quản lý hồ sơ PCCC, có nội quy, trang bị phương tiện chữa cháy và có phương án chữa cháy. Quán trong nhà ở nhỏ hơn ngưỡng vẫn phải bảo đảm an toàn PCCC của nhà ở kết hợp kinh doanh: điện, bếp an toàn; có biển cấm, biển báo, biển chỉ dẫn; ngăn cách khu kinh doanh có nguy cơ cháy, nổ với khu để ở.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 11",
+     "trich": "Cơ sở kinh doanh dịch vụ ăn uống, cơ sở kinh doanh dịch vụ khác theo quy định của pháp luật có tổng diện tích phục vụ kinh doanh từ 100 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 32",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 3 điểm g",
+     "trich": "Lập, quản lý hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ thuộc phạm vi quản lý"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1",
+     "trich": "Có nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ phù hợp với từng loại hình cơ sở … Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Có phương án chữa cháy, cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 21 khoản 1",
+     "trich": "Các điều kiện an toàn về phòng cháy quy định tại Điều 20 của Luật này … Có biển cấm, biển báo, biển chỉ dẫn theo quy định … Khu vực sản xuất, kinh doanh hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở"
+    }
+   ],
+   "luu_y": "Diện tích tính theo phần phục vụ kinh doanh. Nếu chưa rõ quán thuộc trường hợp nào, liên hệ Công an phường, xã hoặc Đội Chữa cháy và CNCH khu vực.",
+   "goi_y": [
+    "quán ăn nhỏ có phải làm hồ sơ PCCC không",
+    "mo quan com trong nha can lam gi ve phong chay",
+    "quán ăn bao nhiêu mét vuông thì phải quản lý PCCC"
+   ]
+  },
+  {
+   "ma": "M02",
+   "chu_de": "xu-phat",
+   "hoi": "Nhà, cửa hàng không có đủ lối thoát nạn thì bị phạt thế nào?",
+   "tra_loi": "Không duy trì hoặc không có đủ lối thoát nạn, đường thoát nạn của gian phòng, khu vực: phạt từ 20.000.000 đồng đến 30.000.000 đồng. Của nhà, công trình: phạt từ 40.000.000 đồng đến 50.000.000 đồng; không có đủ lối thoát nạn của nhà, công trình còn có thể bị đình chỉ hoạt động từ 01 tháng đến 03 tháng. Khóa cửa trên lối thoát nạn bị Luật nghiêm cấm vì làm mất tác dụng của lối thoát nạn; hành vi này có thể bị xử phạt theo hành vi không duy trì lối thoát nạn nêu trên và bị buộc duy trì lối thoát nạn. Mức trên cho cá nhân, hộ kinh doanh; tổ chức gấp 02 lần.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 4",
+     "trich": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây … Không duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực … Không có đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 5",
+     "trich": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây … Không duy trì lối thoát nạn hoặc đường thoát nạn của nhà, công trình … Không có đủ lối thoát nạn hoặc đường thoát nạn của nhà, công trình"
+    },
+    {
+     "ma_van_ban": "nd-69-2026",
+     "van_ban": "NĐ 69/2026/NĐ-CP",
+     "vi_tri": "Điều 11 (sửa Điều 24 NĐ 106/2025)",
+     "trich": "Bãi bỏ khoản 3 … Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này … Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 14 khoản 10",
+     "trich": "cản trở lối thoát nạn; làm mất tác dụng của lối thoát nạn, đường thoát nạn, ngăn cháy lan"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 3",
+     "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân vi phạm hành chính"
+    }
+   ],
+   "luu_y": "NĐ 69/2026/NĐ-CP đã bãi bỏ khoản 3 Điều 24 NĐ 106/2025 (mức riêng cho khóa cửa, không duy trì cửa trên lối thoát nạn) và sửa điểm d khoản 7: buộc duy trì lối thoát nạn đối với điểm a khoản 4 và điểm a khoản 5. Vì vậy khóa cửa thoát nạn KHÔNG hết bị phạt, mà được xét theo hành vi không duy trì lối thoát nạn, mức cao hơn trước.",
+   "goi_y": [
+    "không có lối thoát nạn bị phạt bao nhiêu",
+    "nha khong du loi thoat hiem bi xu ly the nao",
+    "thiếu lối thoát hiểm có bị đình chỉ hoạt động không"
+   ]
+  },
+  {
+   "ma": "M03",
+   "chu_de": "thiet-bi",
+   "hoi": "Nhà ở gia đình có bắt buộc phải mua bình chữa cháy không?",
+   "tra_loi": "Luật không bắt buộc mọi nhà ở phải có bình chữa cháy, nhưng bắt buộc nhà ở phải có phương tiện phòng cháy, chữa cháy phù hợp với khả năng, điều kiện thực tế. Bắt buộc có bình chữa cháy trong hai trường hợp: nhà ở tại thành phố trực thuộc trung ương thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy; nhà ở thuộc diện cơ sở quản lý về PCCC, như nhà có diện tích phục vụ kinh doanh từ 50 m² trở lên.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 2",
+     "trich": "Có phương tiện phòng cháy, chữa cháy phù hợp với khả năng, điều kiện thực tế để sẵn sàng chữa cháy, thoát nạn"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 5",
+     "trich": "Đối với nhà ở tại thành phố trực thuộc trung ương thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy theo quy định của pháp luật, quy chuẩn kỹ thuật trong hoạt động phòng cháy, chữa cháy thì phải trang bị bình chữa cháy, thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 4",
+     "trich": "Nhà ở trong danh mục cơ sở thuộc diện quản lý về phòng cháy và chữa cháy thực hiện theo quy định tại Điều 23 của Luật này"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 32",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 2.6.1",
+     "trich": "Tất cả các khu vực trong nhà, công trình kể cả những nơi đã được trang bị hệ thống chữa cháy phải trang bị bình chữa cháy xách tay hoặc bình chữa cháy có bánh xe"
+    }
+   ],
+   "luu_y": "Muốn biết nhà mình có thuộc khu vực không bảo đảm hạ tầng giao thông, nguồn nước chữa cháy không, hỏi Ủy ban nhân dân hoặc Công an phường, xã.",
+   "goi_y": [
+    "nhà ở có bắt buộc trang bị bình chữa cháy không",
+    "nha dan co phai mua binh chua chay khong",
+    "hộ gia đình cần có phương tiện chữa cháy gì"
+   ]
+  },
+  {
+   "ma": "M04",
+   "chu_de": "cua-hang",
+   "hoi": "Thuê nhà mặt tiền để mở cửa hàng thì ai chịu trách nhiệm PCCC: chủ nhà hay người thuê?",
+   "tra_loi": "Người thuê có trách nhiệm như chủ hộ đang ở, trừ khi hợp đồng thỏa thuận khác. Nếu thuê nhà ở để kinh doanh, người thuê còn phải bảo đảm điều kiện an toàn PCCC của nhà ở kết hợp sản xuất, kinh doanh: có biển cấm, biển báo, biển chỉ dẫn; ngăn cách hoặc ngăn cháy khu kinh doanh có nguy cơ cháy, nổ với khu để ở. Chủ nhà cho thuê phải tuyên truyền, đôn đốc, nhắc nhở người thuê. Người thuê vi phạm bị xử phạt tương ứng với trách nhiệm của mình.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 8",
+     "trich": "Người thuê, mượn, ở nhờ nhà ở có trách nhiệm theo quy định tại khoản 6 Điều này, trừ trường hợp có thỏa thuận khác với người cho thuê, mượn, ở nhờ nhà ở … Trường hợp thuê, mượn, ở nhờ nhà ở kết hợp sản xuất, kinh doanh thì người thuê, mượn, ở nhờ còn có trách nhiệm bảo đảm điều kiện an toàn về phòng cháy theo quy định tại Điều 21 của Luật này"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 8",
+     "trich": "Người cho thuê, cho mượn, cho ở nhờ nhà ở có trách nhiệm tuyên truyền, đôn đốc, nhắc nhở người thuê, mượn, ở nhờ thực hiện quy định của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 21 khoản 1",
+     "trich": "Có biển cấm, biển báo, biển chỉ dẫn theo quy định … Khu vực sản xuất, kinh doanh hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở"
+    },
+    {
+     "ma_van_ban": "nd-69-2026",
+     "van_ban": "NĐ 69/2026/NĐ-CP",
+     "vi_tri": "Điều 2 (bổ sung khoản 7 Điều 3 NĐ 106/2025)",
+     "trich": "tổ chức, cá nhân thuê, mượn, ở nhờ nhà ở sẽ bị xử phạt đối với các hành vi vi phạm hành chính quy định tại Nghị định này tương ứng với trách nhiệm"
+    }
+   ],
+   "luu_y": "Nên ghi rõ phân chia trách nhiệm PCCC trong hợp đồng thuê. Nếu cửa hàng thuộc diện cơ sở quản lý về PCCC thì người đứng đầu cơ sở còn có thêm các trách nhiệm theo Điều 23 Luật.",
+   "goi_y": [
+    "thuê mặt bằng kinh doanh thì ai lo PCCC",
+    "nguoi thue nha kinh doanh co chiu trach nhiem phong chay khong",
+    "chủ nhà hay người thuê bị phạt khi vi phạm PCCC"
+   ]
+  }
+ ]
+}

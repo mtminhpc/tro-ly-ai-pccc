@@ -1,5 +1,1134 @@
-{"phien_ban": "TL1", "cap_nhat": "2026-12-15", "mau": true, "cau": [
- {"ma": "F01", "chu_de": "nha-tro", "hoi": "[MẪU] Nhà trọ có phải trang bị bình chữa cháy không?", "tra_loi": "[MẪU] Câu trả lời giữ chỗ, chưa duyệt.", "can_cu": [{"ma_van_ban": "mau", "van_ban": "Văn bản mẫu", "vi_tri": "Điều 1", "trich": "giữ chỗ"}], "luu_y": "Dữ liệu mẫu để dựng giao diện."},
- {"ma": "F02", "chu_de": "tham-duyet", "hoi": "[MẪU] Khi nào phải thẩm định thiết kế về PCCC?", "tra_loi": "[MẪU] Câu trả lời giữ chỗ, chưa duyệt.", "can_cu": [{"ma_van_ban": "mau", "van_ban": "Văn bản mẫu", "vi_tri": "Điều 2", "trich": "giữ chỗ"}], "luu_y": "Dữ liệu mẫu để dựng giao diện."},
- {"ma": "F03", "chu_de": "xu-phat", "hoi": "[MẪU] Không trang bị bình chữa cháy bị phạt bao nhiêu?", "tra_loi": "[MẪU] Câu trả lời giữ chỗ, chưa duyệt.", "can_cu": [{"ma_van_ban": "mau", "van_ban": "Văn bản mẫu", "vi_tri": "Điều 3", "trich": "giữ chỗ"}], "luu_y": "Dữ liệu mẫu để dựng giao diện."}
-]}
+{
+ "phien_ban": "TL1",
+ "cap_nhat": "2026-12-16",
+ "cau": [
+  {
+   "ma": "F01",
+   "chu_de": "nha-tro",
+   "hoi": "Tôi có dãy phòng trọ cho thuê. Nhà trọ có thuộc diện cơ sở quản lý về phòng cháy, chữa cháy không?",
+   "tra_loi": "Nhà trọ là cơ sở dịch vụ lưu trú; cao từ 2 tầng trở lên hoặc tổng diện tích sàn từ 50 m² trở lên thuộc diện quản lý về PCCC; chủ nhà phải có nội quy, phương tiện chữa cháy, phương án chữa cháy, hồ sơ PCCC và thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027. Nhà cao từ 3 tầng trở lên hoặc sàn từ 500 m² trở lên còn thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nhà trọ nhỏ hơn vẫn phải bảo đảm điều kiện an toàn về phòng cháy, điều kiện về chữa cháy, thoát nạn như nhà ở.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 14",
+     "trich": "Khách sạn, nhà khách, nhà nghỉ; cơ sở nghỉ dưỡng, cơ sở dịch vụ lưu trú khác cao từ 2 tầng trở lên hoặc có tổng diện tích sàn từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "qcvn-06-2022-bxd",
+     "van_ban": "QCVN 06:2022/BXD",
+     "vi_tri": "2.5.5 Bảng 6",
+     "trich": "Khách sạn, nhà khách, nhà nghỉ, nhà trọ"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1",
+     "trich": "Có nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ phù hợp với từng loại hình cơ sở … Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Trang bị thiết bị truyền tin báo cháy kết nối với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy … Có phương án chữa cháy, cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 3 điểm g",
+     "trich": "Lập, quản lý hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ thuộc phạm vi quản lý"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 2",
+     "trich": "Chậm nhất đến ngày 01 tháng 7 năm 2027, người đứng đầu cơ sở thuộc diện quản lý về phòng cháy, chữa cháy thuộc danh mục quy định tại Phụ lục I kèm theo Nghị định này phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục II STT 19",
+     "trich": "Khách sạn, nhà khách, nhà nghỉ; cơ sở nghỉ dưỡng, cơ sở dịch vụ lưu trú khác | Có nhà cao từ 7 tầng trở lên hoặc tổng diện tích sàn từ 3.000 m² trở lên | Cao từ 3 tầng đến dưới 7 tầng hoặc có tổng diện tích sàn từ 500 m² đến dưới 3.000 m²"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 1, khoản 2",
+     "trich": "Nhà ở không thuộc loại hình quy định tại khoản 3 và khoản 4 Điều này phải bảo đảm các điều kiện an toàn về phòng cháy sau đây … Nhà ở không thuộc loại hình quy định tại khoản 3 và khoản 4 Điều này phải bảo đảm các điều kiện về chữa cháy, thoát nạn sau đây"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục VII mục 17",
+     "trich": "Khách sạn, nhà khách, nhà nghỉ, cơ sở nghỉ dưỡng, cơ sở dịch vụ lưu trú khác cao từ 3 tầng trở lên hoặc có tổng diện tích sàn từ 500 m² trở lên"
+    }
+   ],
+   "luu_y": "Danh mục cơ sở không ghi riêng tên \"nhà trọ\"; nhà trọ được xếp vào \"cơ sở dịch vụ lưu trú khác\" (mục 14 Phụ lục I NĐ 105/2025). Khi thiết kế, QCVN 06:2022/BXD cũng xếp nhà trọ cùng nhóm với khách sạn, nhà nghỉ (nhóm F1.2)."
+  },
+  {
+   "ma": "F02",
+   "chu_de": "nha-tro",
+   "hoi": "Chủ nhà trọ và người thuê trọ, ai chịu trách nhiệm về phòng cháy, chữa cháy?",
+   "tra_loi": "Cả hai đều có trách nhiệm. Người cho thuê phải tuyên truyền, đôn đốc, nhắc nhở người thuê thực hiện quy định PCCC. Người thuê có trách nhiệm như chủ hộ đang ở, trừ khi hai bên có thỏa thuận khác: bố trí bếp, nơi thờ cúng an toàn; giữ lối thoát nạn; thường xuyên tự kiểm tra, khắc phục nguy cơ cháy, nổ. Người thuê vi phạm cũng bị xử phạt tương ứng với trách nhiệm của mình.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 8",
+     "trich": "Người cho thuê, cho mượn, cho ở nhờ nhà ở có trách nhiệm tuyên truyền, đôn đốc, nhắc nhở người thuê, mượn, ở nhờ thực hiện quy định của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ … Người thuê, mượn, ở nhờ nhà ở có trách nhiệm theo quy định tại khoản 6 Điều này, trừ trường hợp có thỏa thuận khác với người cho thuê, mượn, ở nhờ nhà ở"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 6",
+     "trich": "Thường xuyên tự kiểm tra, phát hiện và khắc phục kịp thời nguy cơ gây cháy, nổ, tai nạn, sự cố"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 1, khoản 2",
+     "trich": "Bố trí bếp đun nấu, nơi thờ cúng, đốt vàng mã bảo đảm an toàn … Bố trí, duy trì lối thoát nạn, lối ra khẩn cấp hoặc lối đi bảo đảm việc thoát nạn"
+    },
+    {
+     "ma_van_ban": "nd-69-2026",
+     "van_ban": "NĐ 69/2026/NĐ-CP",
+     "vi_tri": "Điều 2 (bổ sung khoản 7 Điều 3 NĐ 106/2025)",
+     "trich": "tổ chức, cá nhân thuê, mượn, ở nhờ nhà ở sẽ bị xử phạt đối với các hành vi vi phạm hành chính quy định tại Nghị định này tương ứng với trách nhiệm"
+    }
+   ],
+   "luu_y": "Nên ghi rõ trách nhiệm PCCC trong hợp đồng thuê. Nếu nhà trọ thuộc diện cơ sở quản lý về PCCC thì chủ nhà còn có trách nhiệm của người đứng đầu cơ sở."
+  },
+  {
+   "ma": "F03",
+   "chu_de": "nha-tro",
+   "hoi": "Sạc xe máy điện, xe đạp điện trong nhà trọ cần lưu ý gì?",
+   "tra_loi": "Chỉ được dùng bộ sạc bảo đảm quy chuẩn kỹ thuật quốc gia. Nơi sạc trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy. Nếu bố trí khu vực sạc tập trung cho nhiều xe trong nhà thì còn phải có giải pháp ngăn cháy và trang bị phương tiện chữa cháy phù hợp. Không có giải pháp ngăn cháy cho khu vực sạc tập trung trong nhà bị phạt từ 40.000.000 đồng đến 50.000.000 đồng (mức cho cá nhân; tổ chức gấp 02 lần).",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 24 khoản 1 điểm d",
+     "trich": "Chỉ được sử dụng thiết bị sạc điện cho xe động cơ điện bảo đảm quy chuẩn kỹ thuật quốc gia; nơi sạc điện cho xe động cơ điện trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy; khu vực sạc điện cho xe động cơ điện tập trung trong nhà còn phải có giải pháp ngăn cháy và trang bị phương tiện chữa cháy phù hợp, bảo đảm tiêu chuẩn"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 12 khoản 4 điểm a",
+     "trich": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng … Không có giải pháp ngăn cháy đối với khu vực sạc điện cho xe động cơ điện tập trung trong nhà"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Giải pháp ngăn cháy cụ thể cho khu vực sạc nên hỏi cơ quan Cảnh sát PCCC. Nhà chung cư có quy định riêng về khu vực sạc xe điện (xem câu về chung cư)."
+  },
+  {
+   "ma": "F04",
+   "chu_de": "nha-tro",
+   "hoi": "Nhà trọ trong hẻm nhỏ, xe chữa cháy không vào được thì phải trang bị gì?",
+   "tra_loi": "Tại thành phố trực thuộc trung ương như TP.HCM, nhà ở thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy phải có bình chữa cháy và thiết bị truyền tin báo cháy. Bình chữa cháy do chủ nhà tự trang bị. Thiết bị truyền tin báo cháy do Ủy ban nhân dân thành phố bảo đảm kinh phí trang bị, hoàn thành chậm nhất ngày 01/7/2027; chủ hộ tự chi trả chi phí duy trì hoạt động thiết bị. Danh sách khu vực này thành phố phải công bố chậm nhất ngày 01/01/2026.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 5",
+     "trich": "Đối với nhà ở tại thành phố trực thuộc trung ương thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy theo quy định của pháp luật, quy chuẩn kỹ thuật trong hoạt động phòng cháy, chữa cháy thì phải trang bị bình chữa cháy, thiết bị truyền tin báo cháy … Ủy ban nhân dân thành phố trực thuộc trung ương xác định khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 1",
+     "trich": "Ủy ban nhân dân thành phố trực thuộc trung ương có trách nhiệm bảo đảm kinh phí trang bị thiết bị truyền tin báo cháy … Chậm nhất đến ngày 01 tháng 01 năm 2026, Ủy ban nhân dân thành phố trực thuộc trung ương phải hoàn thành việc phân loại, lập và công bố danh sách khu vực, nhà ở thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy … Chậm nhất đến ngày 01 tháng 7 năm 2027, Ủy ban nhân dân thành phố trực thuộc trung ương phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 25 khoản 1 điểm c",
+     "trich": "Chủ hộ gia đình có nhà ở tại thành phố trực thuộc trung ương theo quy định tại khoản 5 Điều 20 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ có trách nhiệm duy trì hoạt động và tự chi trả chi phí duy trì hoạt động của thiết bị truyền tin báo cháy"
+    }
+   ],
+   "luu_y": "Muốn biết nhà mình có thuộc khu vực này không, hỏi Ủy ban nhân dân hoặc Công an phường, xã. Nếu nhà trọ thuộc diện cơ sở quản lý về PCCC thì chủ cơ sở tự trang bị, kết nối thiết bị truyền tin báo cháy, cũng chậm nhất ngày 01/7/2027 (khoản 2 Điều 27 NĐ 105/2025)."
+  },
+  {
+   "ma": "F05",
+   "chu_de": "quan-an",
+   "hoi": "Quán ăn của tôi rộng bao nhiêu thì thuộc diện quản lý về phòng cháy, chữa cháy?",
+   "tra_loi": "Cơ sở kinh doanh dịch vụ ăn uống có tổng diện tích phục vụ kinh doanh từ 100 m² trở lên thuộc diện quản lý về PCCC. Nếu quán nằm trong nhà ở (nhà ở kết hợp kinh doanh) thì ngưỡng là tổng diện tích phục vụ kinh doanh từ 50 m² trở lên. Quán có tổng diện tích sàn từ 300 m² trở lên còn thuộc nhóm cơ sở có nguy hiểm về cháy, nổ. Dưới các ngưỡng này, chủ quán vẫn phải bảo đảm an toàn PCCC.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 11",
+     "trich": "Cơ sở kinh doanh dịch vụ ăn uống, cơ sở kinh doanh dịch vụ khác theo quy định của pháp luật có tổng diện tích phục vụ kinh doanh từ 100 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 32",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục II STT 14",
+     "trich": "Cơ sở kinh doanh dịch vụ ăn uống, cơ sở kinh doanh dịch vụ khác theo quy định của pháp luật | Có tổng diện tích sàn từ 3.000 m² trở lên | Có tổng diện tích sàn từ 300 m² đến dưới 3.000 m²"
+    }
+   ],
+   "luu_y": "Danh mục cơ sở quản lý tính theo diện tích phục vụ kinh doanh; danh mục cơ sở nguy hiểm cháy, nổ tính theo tổng diện tích sàn. Quán thuộc nhóm nguy hiểm cháy, nổ do cơ quan Công an kiểm tra định kỳ; quán thuộc diện quản lý còn lại do Ủy ban nhân dân cấp xã kiểm tra."
+  },
+  {
+   "ma": "F06",
+   "chu_de": "quan-an",
+   "hoi": "Quán ăn, nhà hàng có phải lắp hệ thống báo cháy tự động không?",
+   "tra_loi": "Theo quy chuẩn về trang bị phương tiện PCCC (áp dụng khi xây mới, cải tạo làm tăng quy mô hoặc thay đổi công năng nhà), nhà hàng, cửa hàng ăn uống phải có hệ thống báo cháy tự động khi tổng diện tích sàn từ 500 m² trở lên. Nếu nhà thấp hơn 3 tầng và tổng diện tích sàn nhỏ hơn 1500 m² thì được dùng thiết bị báo cháy độc lập thay cho hệ thống. Quán nhỏ hơn mức này không bắt buộc hệ thống báo cháy tự động theo mục này, nhưng mọi khu vực trong nhà vẫn phải có bình chữa cháy.",
+   "can_cu": [
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "Phụ lục A Bảng A.1 mục 16",
+     "trich": "Nhà hàng, cửa hàng ăn uống, nhà ăn của cơ sở thuộc diện quản lý về phòng cháy, chữa cháy … Tổng diện tích sàn từ 500 m2 trở lên (cho phép trang bị thiết bị báo cháy độc lập khi chiều cao thấp hơn 3 tầng và tổng diện tích sàn nhỏ hơn 1500 m2)"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 2.6.1",
+     "trich": "Tất cả các khu vực trong nhà, công trình kể cả những nơi đã được trang bị hệ thống chữa cháy phải trang bị bình chữa cháy xách tay hoặc bình chữa cháy có bánh xe"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 1.1.1",
+     "trich": "khi xây dựng mới hoặc khi cải tạo, thay đổi trong các trường hợp sau … Cải tạo làm tăng quy mô hoặc thay đổi công năng sử dụng hoặc thay đổi hạng nguy hiểm cháy và cháy nổ của gian phòng, nhà, công trình"
+    }
+   ],
+   "luu_y": "Quán đang hoạt động: làm theo thiết kế đã được chấp thuận và yêu cầu của cơ quan Công an khi kiểm tra. Quán nằm trong nhà ở riêng lẻ (phần kinh doanh dưới 30% tổng diện tích sàn) áp dụng ngưỡng riêng cho nhà ở riêng lẻ kết hợp kinh doanh dịch vụ."
+  },
+  {
+   "ma": "F07",
+   "chu_de": "quan-an",
+   "hoi": "Quán ăn thuộc diện quản lý về PCCC thì chủ quán phải chuẩn bị những gì?",
+   "tra_loi": "Chủ quán (người đứng đầu cơ sở) phải: có nội quy PCCC; trang bị phương tiện chữa cháy theo quy định; trang bị thiết bị truyền tin báo cháy kết nối hệ thống Cơ sở dữ liệu về PCCC; có phương án chữa cháy, cứu nạn, cứu hộ do chủ quán tự xây dựng, phê duyệt theo Mẫu số PC06; phân công người làm nhiệm vụ PCCC; lập, quản lý hồ sơ PCCC. Thiết bị truyền tin báo cháy phải hoàn thành chậm nhất ngày 01/7/2027.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1",
+     "trich": "Có nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ phù hợp với từng loại hình cơ sở … Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Có phương án chữa cháy, cứu nạn, cứu hộ … phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 15 khoản 1",
+     "trich": "Phương án chữa cháy, cứu nạn, cứu hộ của cơ sở do người đứng đầu cơ sở tổ chức xây dựng và phê duyệt theo Mẫu số PC06"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 3 điểm g",
+     "trich": "Lập, quản lý hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ thuộc phạm vi quản lý"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 2",
+     "trich": "Chậm nhất đến ngày 01 tháng 7 năm 2027, người đứng đầu cơ sở thuộc diện quản lý về phòng cháy, chữa cháy thuộc danh mục quy định tại Phụ lục I kèm theo Nghị định này phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
+    }
+   ],
+   "luu_y": "Thành phần hồ sơ PCCC của cơ sở xem Điều 4 NĐ 105/2025 (điểm c khoản 1 đã được NĐ 347/2026 sửa). Quán thuộc nhóm nguy hiểm cháy, nổ còn có phương án chữa cháy do cơ quan Công an xây dựng."
+  },
+  {
+   "ma": "F08",
+   "chu_de": "cua-hang",
+   "hoi": "Cửa hàng tạp hóa, cửa hàng quần áo nhỏ có thuộc diện quản lý về PCCC không?",
+   "tra_loi": "Cửa hàng kinh doanh hàng hóa dễ cháy có tổng diện tích phục vụ kinh doanh từ 30 m² trở lên thuộc diện quản lý. Quần áo, vải, giấy, đồ nhựa, đồ gỗ là chất cháy được ở thể rắn, thường được coi là hàng dễ cháy, nên cửa hàng loại này từ 30 m² diện tích kinh doanh trở lên là thuộc diện quản lý. Cửa hàng hàng hóa khó cháy, hoặc hàng không cháy đựng trong bao bì dễ cháy, có ngưỡng từ 300 m² trở lên. Cửa hàng trong nhà ở còn xét ngưỡng nhà ở kết hợp kinh doanh: diện tích phục vụ kinh doanh từ 50 m² trở lên.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 12",
+     "trich": "Cơ sở kinh doanh hàng hóa dễ cháy có tổng diện tích phục vụ kinh doanh từ 30 m2 trở lên; cơ sở kinh doanh hàng hóa khó cháy hoặc hàng hóa không cháy đựng trong bao bì dễ cháy có tổng diện tích phục vụ kinh doanh từ 300 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 32",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "qcvn-06-2022-bxd",
+     "van_ban": "QCVN 06:2022/BXD",
+     "vi_tri": "Phụ lục C Bảng C.1",
+     "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi)"
+    }
+   ],
+   "luu_y": "Hàng hóa dễ cháy hay khó cháy xác định theo quy định pháp luật và tính chất thực tế của hàng; nếu chưa rõ, hỏi cơ quan Công an để được hướng dẫn."
+  },
+  {
+   "ma": "F09",
+   "chu_de": "cua-hang",
+   "hoi": "Cửa hàng rộng bao nhiêu thì phải lắp hệ thống báo cháy tự động?",
+   "tra_loi": "Theo quy chuẩn về trang bị phương tiện PCCC (áp dụng khi xây mới, cải tạo làm tăng quy mô hoặc thay đổi công năng nhà): cửa hàng điện máy, bách hóa, tiện ích và cửa hàng kinh doanh hàng hóa dễ cháy đặt ở các tầng trên mặt đất phải có hệ thống báo cháy tự động khi cao từ 3 tầng trở lên hoặc tổng diện tích sàn từ 300 m² trở lên; được dùng thiết bị báo cháy độc lập khi nhà thấp hơn 5 tầng và tổng diện tích sàn nhỏ hơn 500 m². Cửa hàng ở tầng hầm, tầng bán hầm phải có hệ thống báo cháy tự động không phụ thuộc vào diện tích.",
+   "can_cu": [
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "Phụ lục A Bảng A.1 mục 17",
+     "trich": "Cửa hàng điện máy, cửa hàng bách hóa, cửa hàng tiện ích và các cửa hàng kinh doanh hàng hóa dễ cháy theo quy định của pháp luật"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "Phụ lục A Bảng A.1 mục 17.2",
+     "trich": "Bố trí tại các tầng trên mặt đất | Cao từ 3 tầng trở lên hoặc tổng diện tích sàn từ 300 m2 trở lên (cho phép trang bị thiết bị báo cháy độc lập khi chiều cao thấp hơn 5 tầng và tổng diện tích sàn nhỏ hơn 500 m2)"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "Phụ lục A Bảng A.1 mục 17.1",
+     "trich": "Bố trí tại tầng hầm, tầng bán hầm | Không phụ thuộc vào diện tích"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 1.1.1",
+     "trich": "khi xây dựng mới hoặc khi cải tạo, thay đổi trong các trường hợp sau … Cải tạo làm tăng quy mô hoặc thay đổi công năng sử dụng hoặc thay đổi hạng nguy hiểm cháy và cháy nổ của gian phòng, nhà, công trình"
+    }
+   ],
+   "luu_y": "Cửa hàng đang hoạt động: làm theo thiết kế đã được chấp thuận và yêu cầu của cơ quan Công an khi kiểm tra. Nhà ở riêng lẻ kết hợp kinh doanh (phần kinh doanh dưới 30% tổng diện tích sàn) áp dụng ngưỡng khác. Cửa hàng kinh doanh chất lỏng cháy, dễ cháy có quy định riêng (mục 17.3 Bảng A.1 QCVN 10:2025/BCA)."
+  },
+  {
+   "ma": "F10",
+   "chu_de": "cua-hang",
+   "hoi": "Cửa hàng bán gas (khí đốt) có phải quản lý PCCC không? Bán trong nhà ở cần lưu ý gì?",
+   "tra_loi": "Cơ sở kinh doanh khí đốt thuộc diện quản lý về PCCC, không phụ thuộc diện tích; tồn chứa trên 500 kg thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ. Gas (khí dầu mỏ hóa lỏng) là hàng hóa nguy hiểm loại khí, nhãn khí dễ cháy; bán gas trong nhà ở phải: không bố trí chỗ ngủ trong khu vực kinh doanh; có phương tiện báo cháy, giải pháp thông gió, thiết bị phát hiện rò rỉ chất khí; ngăn cháy khu kinh doanh với lối thoát nạn của khu để ở. Không lắp thiết bị phát hiện rò rỉ bị phạt từ 10.000.000 đồng đến 15.000.000 đồng (mức cá nhân; tổ chức gấp 02 lần).",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 13",
+     "trich": "Cơ sở kinh doanh khí đốt; cửa hàng xăng dầu"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục II STT 17",
+     "trich": "Cơ sở kinh doanh khí đốt | Có tổng lượng khí đốt tồn chứa trên 500 kg"
+    },
+    {
+     "ma_van_ban": "nd-161-2024",
+     "van_ban": "NĐ 161/2024/NĐ-CP",
+     "vi_tri": "Phụ lục I",
+     "trich": "441 KHÍ DẦU MỎ, HÓA LỎNG 1075 2 2.1"
+    },
+    {
+     "ma_van_ban": "nd-161-2024",
+     "van_ban": "NĐ 161/2024/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1 điểm b",
+     "trich": "Loại 2. Khí … Nhóm 2.1: Khí dễ cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 44 khoản 4 điểm c",
+     "trich": "Quản lý danh mục hàng hóa nguy hiểm đối với loại 1, loại 2, loại 3, loại 4, loại 5, loại 8, loại 9, các loại xăng dầu, khí đốt"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 21 khoản 2",
+     "trich": "Không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh … Có phương tiện báo cháy, giải pháp thông gió, thiết bị phát hiện sự cố rò rỉ chất khí nguy hiểm về cháy, nổ … Khu vực sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ phải được ngăn cháy với lối thoát nạn của khu vực để ở"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 15 khoản 2 điểm a",
+     "trich": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây … Không trang bị, lắp đặt thiết bị phát hiện rò rỉ chất, hàng hóa nguy hiểm về cháy, nổ"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Danh mục hàng hóa nguy hiểm ở Phụ lục I NĐ 161/2024/NĐ-CP (khí dầu mỏ hóa lỏng: TT 441, số UN 1075, cột loại, nhóm hàng ghi 2, cột nhãn hiệu ghi 2.1, số hiệu nguy hiểm 23). Việc quản lý danh mục khí đốt theo Điều 23 NĐ 161/2024, đã được sửa bởi khoản 4 Điều 44 NĐ 105/2025. Cơ sở tồn chứa khí đốt trên 500 kg còn phải mua bảo hiểm cháy, nổ bắt buộc."
+  },
+  {
+   "ma": "F11",
+   "chu_de": "cua-hang",
+   "hoi": "Cửa hàng có phải mua bảo hiểm cháy, nổ bắt buộc không?",
+   "tra_loi": "Phải mua nếu thuộc danh mục, ví dụ: cơ sở kinh doanh hàng hóa dễ cháy có tổng diện tích sàn từ 200 m² trở lên; nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên. Cơ sở dưới ngưỡng được khuyến khích mua. Không mua bảo hiểm cháy, nổ bắt buộc đối với cơ sở nhóm 2 bị phạt từ 30.000.000 đồng đến 40.000.000 đồng (mức cho cá nhân; tổ chức gấp 02 lần).",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục VII mục 13",
+     "trich": "Cơ sở kinh doanh hàng hóa dễ cháy có tổng diện tích sàn từ 200 m² trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục VII mục 44",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 200 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 35 khoản 1",
+     "trich": "Khuyến khích các cơ sở khác mua bảo hiểm cháy, nổ bắt buộc"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 17 khoản 3",
+     "trich": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không mua bảo hiểm cháy, nổ bắt buộc đối với cơ sở có nguy hiểm về cháy, nổ thuộc nhóm 2"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Cơ sở nhóm 1 không mua bảo hiểm bị phạt cao hơn (Điều 17 khoản 4 NĐ 106/2025). Mức phí bảo hiểm theo Phụ lục VI NĐ 105/2025."
+  },
+  {
+   "ma": "F12",
+   "chu_de": "chung-cu",
+   "hoi": "Để xe máy, đồ đạc ở hành lang, lối đi chung cư có bị phạt không?",
+   "tra_loi": "Luật nghiêm cấm cản trở lối thoát nạn. Hành vi để vật tư, hàng hóa, phương tiện giao thông, vật dụng cản trở lối thoát nạn hoặc đường thoát nạn bị phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với cá nhân; tổ chức bị phạt gấp 02 lần. Người vi phạm còn bị buộc di chuyển các đồ vật đó đi.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 14 khoản 10",
+     "trich": "cản trở lối thoát nạn; làm mất tác dụng của lối thoát nạn, đường thoát nạn, ngăn cháy lan"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 2",
+     "trich": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi để vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác cản trở lối thoát nạn hoặc đường thoát nạn"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 7 điểm c",
+     "trich": "Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Áp dụng khi hành lang, cầu thang, lối đi đó là lối thoát nạn hoặc đường thoát nạn. Mức phạt cụ thể do người có thẩm quyền quyết định trong khung."
+  },
+  {
+   "ma": "F13",
+   "chu_de": "chung-cu",
+   "hoi": "Chung cư bố trí chỗ sạc xe điện phải theo quy định gì?",
+   "tra_loi": "Từ ngày 15/12/2026, khu vực sạc xe điện của nhà chung cư phải ưu tiên bố trí ngoài trời, trên mặt đất; đặt ở tầng bán hầm, tầng hầm thì phải có giải pháp đưa xe bị cháy ra ngoài hoặc cô lập xe bị cháy. Khu vực sạc phải là khoang cháy riêng, có hệ thống báo cháy tự động, camera kết nối về phòng trực có người trực 24/24 giờ, hệ thống chữa cháy tự động và thiết bị cảnh báo khí CO, HF. Chung cư hiện hữu phải rà soát xong trong 6 tháng.",
+   "can_cu": [
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "mục 2.10.2.1",
+     "trich": "Phải theo thứ tự ưu tiên: ngoài trời, trên mặt đất, tầng bán hầm, tầng hầm 1 rồi đến các tầng hầm tiếp theo … giải pháp phù hợp, hiệu quả để giải phóng xe bị cháy ra khỏi nhà chung cư hoặc cô lập xe bị cháy … Khu vực sạc phải được bố trí thành khoang cháy riêng … Hệ thống báo cháy tự động, hệ thống camera giám sát kết nối về phòng trực có người trực 24/24 giờ … Hệ thống chữa cháy tự động … Phải có cảnh báo khí carbon monoxide (CO) và Hydrofluoric acid (HF)"
+    },
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "Điều 2 Thông tư 31/2026/TT-BXD",
+     "trich": "Thông tư này có hiệu lực kể từ ngày 15 tháng 12 năm 2026 … trong thời hạn 6 tháng kể từ ngày Thông tư này có hiệu lực thi hành, chủ sở hữu nhà chung cư theo quy định của pháp luật nhà ở hoặc tổ chức, cá nhân được ủy quyền phải hoàn thành việc rà soát"
+    }
+   ],
+   "luu_y": "Khu vực sạc đã được thẩm định, thẩm duyệt thiết kế PCCC hoặc đã đáp ứng yêu cầu của cơ quan có thẩm quyền trước ngày 15/12/2026 thì tiếp tục thực hiện; thiết kế đã duyệt nhưng chưa có khu vực sạc thì phải rà soát theo quy chuẩn mới, chưa đạt phải cải tạo (điểm 3.3 bổ sung, Sửa đổi 01:2026 QCVN 04:2021/BXD, Thông tư 31/2026/TT-BXD)."
+  },
+  {
+   "ma": "F14",
+   "chu_de": "chung-cu",
+   "hoi": "Chung cư nào phải mua bảo hiểm cháy, nổ bắt buộc và bao lâu được kiểm tra PCCC một lần?",
+   "tra_loi": "Nhà chung cư cao từ 5 tầng trở lên hoặc tổng diện tích sàn từ 1.000 m² trở lên phải mua bảo hiểm cháy, nổ bắt buộc. Về kiểm tra định kỳ: chung cư cao từ 7 tầng trở lên hoặc tổng diện tích sàn từ 3.000 m² trở lên thuộc nhóm 1, kiểm tra 01 năm một lần; chung cư cao từ 5 tầng đến dưới 7 tầng hoặc tổng diện tích sàn từ 1.000 m² đến dưới 3.000 m² thuộc nhóm 2, kiểm tra 02 năm một lần. Chung cư nhỏ hơn do Ủy ban nhân dân cấp xã kiểm tra định kỳ 03 năm một lần.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục VII mục 1",
+     "trich": "Nhà chung cư, nhà ở tập thể có nhà cao từ 5 tầng trở lên hoặc tổng diện tích sàn từ 1.000 m² trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục II STT 1",
+     "trich": "Nhà chung cư, nhà ở tập thể | Có nhà cao từ 7 tầng trở lên hoặc tổng diện tích sàn từ 3.000 m² trở lên | Có nhà cao từ 5 tầng đến dưới 7 tầng hoặc tổng diện tích sàn từ 1.000 m² đến dưới 3.000 m²"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Điều 17 (sửa điểm a khoản 2 Điều 13 NĐ 105/2025)",
+     "trich": "Kiểm tra định kỳ 01 năm một lần đối với cơ sở thuộc nhóm 1 quy định tại Phụ lục II kèm theo Nghị định này … kiểm tra định kỳ 02 năm một lần đối với cơ sở thuộc nhóm 2 quy định tại Phụ lục II kèm theo Nghị định này"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 13 khoản 2 điểm c",
+     "trich": "Kiểm tra định kỳ 03 năm một lần đối với cơ sở thuộc Phụ lục I, trừ cơ sở có nguy hiểm về cháy, nổ quy định tại Phụ lục II kèm theo Nghị định này"
+    }
+   ],
+   "luu_y": "Ngoài kiểm tra của cơ quan nhà nước, người đứng đầu cơ sở (chủ đầu tư, ban quản trị, đơn vị quản lý vận hành) phải tự kiểm tra thường xuyên, định kỳ."
+  },
+  {
+   "ma": "F15",
+   "chu_de": "kho-xuong",
+   "hoi": "Kho chứa hàng, xưởng sản xuất, bãi phế liệu có thuộc diện quản lý về PCCC không?",
+   "tra_loi": "Kho chứa hàng hạng nguy hiểm cháy nổ A, B hoặc hạng nguy hiểm cháy C thuộc diện quản lý không phụ thuộc quy mô; kho hạng D, E thuộc diện quản lý khi tổng khối tích từ 2.500 m³ trở lên hoặc tổng diện tích sàn từ 500 m² trở lên. Chất, vật liệu cháy được ở thể rắn (như giấy, vải, gỗ, nhựa) thuộc hạng C, nên kho hàng thông thường loại này thuộc diện quản lý dù nhỏ; hạng E là chất, vật liệu không cháy ở trạng thái nguội. Bãi chứa hàng hóa, vật tư, phế liệu cháy được từ 500 m² trở lên cũng thuộc diện quản lý.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 22",
+     "trich": "kho chứa hàng hóa có hạng nguy hiểm cháy và cháy nổ A, B; kho chứa hàng hóa có hạng nguy hiểm cháy C; kho chứa hàng hóa có hạng nguy hiểm cháy D, E có tổng khối tích từ 2.500 m3 trở lên hoặc tổng diện tích sàn từ 500 m2"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 21",
+     "trich": "Cơ sở sản xuất công nghiệp có nhà phục vụ sản xuất thuộc hạng nguy hiểm cháy nổ A, B; cơ sở sản xuất công nghiệp có nhà phục vụ sản xuất thuộc hạng nguy hiểm cháy C; cơ sở sản xuất công nghiệp có nhà phục vụ sản xuất thuộc hạng nguy hiểm cháy D, E có tổng khối tích từ 2.500 m3 trở lên hoặc tổng diện tích sàn từ 500 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 33",
+     "trich": "Bãi chứa hàng hóa, vật tư, phế liệu cháy được có diện tích từ 500 m² trở lên"
+    },
+    {
+     "ma_van_ban": "qcvn-06-2022-bxd",
+     "van_ban": "QCVN 06:2022/BXD",
+     "vi_tri": "Phụ lục C Bảng C.1",
+     "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi) … E Nguy hiểm cháy thấp | Các chất và vật liệu không cháy ở trạng thái nguội"
+    }
+   ],
+   "luu_y": "Cơ sở sản xuất công nghiệp tính tương tự theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Xưởng trong nhà ở xem thêm quy định nhà ở kết hợp sản xuất, kinh doanh."
+  },
+  {
+   "ma": "F16",
+   "chu_de": "kho-xuong",
+   "hoi": "Vừa ở vừa làm xưởng sản xuất trong nhà thì cần bảo đảm điều kiện PCCC gì?",
+   "tra_loi": "Nhà ở kết hợp sản xuất, kinh doanh phải: bảo đảm an toàn điện, bếp, nơi thờ cúng như nhà ở; có biển cấm, biển báo, biển chỉ dẫn; khu vực sản xuất hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở. Nếu sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ thì không được bố trí chỗ ngủ trong khu vực sản xuất và phải ngăn cháy với lối thoát nạn của khu vực để ở. Diện tích phục vụ sản xuất, kinh doanh từ 50 m² trở lên thì thuộc diện quản lý về PCCC.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 21 khoản 1",
+     "trich": "Các điều kiện an toàn về phòng cháy quy định tại Điều 20 của Luật này … Có biển cấm, biển báo, biển chỉ dẫn theo quy định … Khu vực sản xuất, kinh doanh hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 21 khoản 2",
+     "trich": "Không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh … Khu vực sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ phải được ngăn cháy với lối thoát nạn của khu vực để ở"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 32",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    }
+   ],
+   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc."
+  },
+  {
+   "ma": "F17",
+   "chu_de": "kho-xuong",
+   "hoi": "Hàn, cắt kim loại trong xưởng mà không có biện pháp phòng cháy thì bị xử lý thế nào?",
+   "tra_loi": "Hàn, cắt kim loại mà không có biện pháp phòng cháy, chữa cháy theo quy định bị phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với cá nhân; tổ chức bị phạt gấp 02 lần. Nếu để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự thì bị phạt gấp hai lần mức trên.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 11 khoản 2",
+     "trich": "Phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với một trong các hành vi sau đây … Hàn, cắt kim loại mà không có biện pháp phòng cháy, chữa cháy theo quy định"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 11 khoản 3",
+     "trich": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại khoản 1 và khoản 2 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Mức phạt cụ thể do người có thẩm quyền quyết định trong khung, tùy tình tiết. Mức gấp hai lần chỉ áp dụng khi để xảy ra cháy mà chưa đến mức truy cứu trách nhiệm hình sự."
+  },
+  {
+   "ma": "F18",
+   "chu_de": "tham-duyet",
+   "hoi": "Xây nhà ở riêng lẻ, nhà ở có kết hợp buôn bán thì có phải xin thẩm định thiết kế PCCC không?",
+   "tra_loi": "Danh mục công trình phải thẩm định thiết kế về PCCC tại cơ quan quản lý chuyên ngành không có nhà ở riêng lẻ; mục công trình đa năng, hỗn hợp trong danh mục cũng trừ công trình nhà ở riêng lẻ có kết hợp sản xuất, kinh doanh. Vì vậy nhà ở riêng lẻ thông thường không phải đề nghị cơ quan Công an thẩm định thiết kế PCCC. Tuy vậy, nhà vẫn phải bảo đảm điều kiện an toàn về phòng cháy của nhà ở hoặc nhà ở kết hợp sản xuất, kinh doanh.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Phụ lục III",
+     "trich": "Công trình khi thiết kế, cải tạo, thay đổi công năng sử dụng, phương tiện giao thông khi sản xuất, lắp ráp, đóng mới, hoán cải trong danh mục dưới đây thuộc diện thẩm định thiết kế về phòng cháy và chữa cháy"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Phụ lục III mục 8",
+     "trich": "Công trình đa năng, công trình hỗn hợp (có từ 2 công năng trở lên, trừ công trình nhà ở riêng lẻ có kết hợp sản xuất, kinh doanh)"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 21 khoản 1",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh phải bảo đảm các điều kiện an toàn về phòng cháy sau đây"
+    }
+   ],
+   "luu_y": "Nếu cải tạo, đổi công năng sang loại công trình có trong danh mục và đạt quy mô (ví dụ karaoke, khách sạn, nhà hàng lớn) thì phải thẩm định. Nhà thuộc dự án đầu tư xây dựng áp dụng quy định riêng; nên hỏi cơ quan Công an."
+  },
+  {
+   "ma": "F19",
+   "chu_de": "tham-duyet",
+   "hoi": "Nhà hàng, cửa hàng, karaoke quy mô bao nhiêu thì phải thẩm định thiết kế PCCC trước khi xây, sửa?",
+   "tra_loi": "Phải thẩm định khi: nhà hàng, cửa hàng ăn uống có tổng diện tích sàn từ 3.000 m² trở lên; trung tâm thương mại, siêu thị, chợ, cửa hàng kinh doanh hàng hóa dễ cháy có tổng diện tích sàn từ 2.000 m² trở lên; công trình karaoke, vũ trường, vui chơi giải trí cao từ 4 tầng trở lên hoặc tổng diện tích sàn từ 1.000 m² trở lên. Công trình thuộc diện này chỉ được thi công khi đã có văn bản thẩm định thiết kế về PCCC.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Phụ lục III mục 6",
+     "trich": "nhà hàng, cửa hàng ăn uống có tổng diện tích sàn từ 3.000 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Phụ lục III mục 6",
+     "trich": "trung tâm thương mại, siêu thị, chợ, cửa hàng kinh doanh hàng hoá dễ cháy có tổng diện tích sàn từ 2.000 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Phụ lục III mục 5",
+     "trich": "công trình vui chơi, giải trí, công trình vũ trường, karaoke, các công trình văn hóa khác cao từ 4 tầng trở lên hoặc có tổng diện tích sàn từ 1.000 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 17 khoản 3",
+     "trich": "chỉ được tổ chức thi công xây dựng, cải tạo công trình, hạng mục công trình … thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy khi có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành"
+    }
+   ],
+   "luu_y": "Tổng diện tích sàn tính theo nhà có quy mô lớn nhất của dự án, công trình. Danh mục này là Phụ lục III đã được NĐ 347/2026/NĐ-CP thay thế (hiệu lực 15/09/2026)."
+  },
+  {
+   "ma": "F20",
+   "chu_de": "tham-duyet",
+   "hoi": "Đổi công năng nhà (ví dụ nhà ở thành khách sạn, karaoke) có phải thẩm định lại PCCC không?",
+   "tra_loi": "Có, nếu công trình sau khi đổi công năng thuộc danh mục phải thẩm định thiết kế PCCC: danh mục áp dụng cả khi cải tạo, thay đổi công năng sử dụng. Công trình thuộc diện thẩm định mà khi sử dụng thay đổi công năng hoặc cải tạo làm thay đổi điều kiện an toàn PCCC thì phải điều chỉnh thiết kế và thẩm định lại. Luật nghiêm cấm chuyển đổi, bổ sung công năng không bảo đảm an toàn PCCC.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Phụ lục III",
+     "trich": "Công trình khi thiết kế, cải tạo, thay đổi công năng sử dụng"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 17 khoản 2",
+     "trich": "trong quá trình sử dụng mà thay đổi công năng hoặc cải tạo làm thay đổi điều kiện an toàn về phòng cháy và chữa cháy phải thực hiện điều chỉnh thiết kế, thẩm định thiết kế về phòng cháy và chữa cháy"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 14 khoản 8",
+     "trich": "Chuyển đổi, bổ sung công năng sử dụng công trình, hạng mục công trình không bảo đảm an toàn phòng cháy và chữa cháy theo quy định của pháp luật"
+    }
+   ],
+   "luu_y": "Ví dụ khách sạn, nhà nghỉ chỉ thuộc diện thẩm định khi cao từ 7 tầng trở lên hoặc tổng diện tích sàn từ 3.000 m² trở lên (mục 7 Phụ lục III NĐ 347/2026)."
+  },
+  {
+   "ma": "F21",
+   "chu_de": "tham-duyet",
+   "hoi": "Công trình chưa nghiệm thu PCCC hoặc chưa thẩm định thiết kế mà đã đưa vào sử dụng thì bị phạt thế nào?",
+   "tra_loi": "Công trình đã được thẩm định thiết kế nhưng chủ đầu tư, chủ sở hữu chưa tổ chức nghiệm thu về PCCC mà đưa vào sử dụng: phạt từ 30.000.000 đồng đến 50.000.000 đồng, đình chỉ hoạt động từ 01 tháng đến 06 tháng. Công trình thuộc diện phải thẩm định mà chưa có văn bản thẩm định thiết kế PCCC: phạt từ 40.000.000 đồng đến 50.000.000 đồng, đình chỉ hoạt động từ 03 tháng đến 12 tháng. Đây là mức cho cá nhân; tổ chức gấp 02 lần.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Điều 32 (sửa khoản 3, khoản 4 Điều 18 NĐ 106/2025)",
+     "trich": "Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông đã được thẩm duyệt thiết kế hoặc thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chủ đầu tư, chủ sở hữu công trình, chủ phương tiện giao thông chưa hoàn thành việc tổ chức nghiệm thu về phòng cháy và chữa cháy theo quy định … Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với hành vi đưa công trình, hạng mục công trình, phương tiện giao thông thuộc diện phải thẩm định thiết kế về phòng cháy và chữa cháy vào khai thác, sử dụng khi chưa có văn bản thẩm định thiết kế về phòng cháy và chữa cháy của cơ quan quản lý chuyên ngành"
+    },
+    {
+     "ma_van_ban": "nd-69-2026",
+     "van_ban": "NĐ 69/2026/NĐ-CP",
+     "vi_tri": "Điều 7 (sửa khoản 6 Điều 18 NĐ 106/2025)",
+     "trich": "Đình chỉ hoạt động từ 01 tháng đến 06 tháng đối với hành vi vi phạm quy định tại khoản 3 Điều này … Đình chỉ hoạt động từ 03 tháng đến 12 tháng đối với hành vi vi phạm quy định tại khoản 4 Điều này"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Các khoản này của Điều 18 NĐ 106/2025 đã được sửa bởi NĐ 69/2026 (hình thức đình chỉ) và NĐ 347/2026 (mức phạt, hiệu lực 15/09/2026)."
+  },
+  {
+   "ma": "F22",
+   "chu_de": "xu-phat",
+   "hoi": "Không trang bị bình chữa cháy thì bị phạt bao nhiêu tiền?",
+   "tra_loi": "Mức phạt này áp dụng ở nơi pháp luật bắt buộc trang bị: cơ sở thuộc diện quản lý về PCCC; nhà ở tại thành phố trực thuộc trung ương thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước chữa cháy; nhà, công trình theo quy chuẩn. Bình chữa cháy là phương tiện chữa cháy thông dụng. Không trang bị bị phạt từ 3.000.000 đồng đến 5.000.000 đồng; trang bị nhưng không bảo đảm theo quy định bị phạt từ 1.000.000 đồng đến 2.000.000 đồng. Đây là mức cho cá nhân, hộ gia đình, hộ kinh doanh; tổ chức gấp 02 lần. Người vi phạm còn bị buộc trang bị đủ.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 5",
+     "trich": "Đối với nhà ở tại thành phố trực thuộc trung ương thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy theo quy định của pháp luật, quy chuẩn kỹ thuật trong hoạt động phòng cháy, chữa cháy thì phải trang bị bình chữa cháy"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1",
+     "trich": "Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 2.6.1",
+     "trich": "Tất cả các khu vực trong nhà, công trình kể cả những nơi đã được trang bị hệ thống chữa cháy phải trang bị bình chữa cháy xách tay hoặc bình chữa cháy có bánh xe"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục IV mục 1.2",
+     "trich": "Phương tiện chữa cháy thông dụng: vòi, ống hút chữa cháy; lăng chữa cháy; đầu nối; ba chạc chữa cháy; hai chạc chữa cháy; ezectơ; trụ nước chữa cháy; cột lấy nước chữa cháy; thang chữa cháy; bình chữa cháy các loại"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Phụ lục IV mục 2",
+     "trich": "Phương tiện chữa cháy thông dụng: vòi, ống hút chữa cháy; lăng chữa cháy; đầu nối; ba chạc chữa cháy; hai chạc chữa cháy; ezectơ; trụ nước chữa cháy; cột lấy nước chữa cháy; thang chữa cháy; bình chữa cháy các loại"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 20 khoản 2",
+     "trich": "Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với hành vi không trang bị, lắp đặt phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 20 khoản 1",
+     "trich": "Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với hành vi trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ không bảo đảm theo quy định"
+    },
+    {
+     "ma_van_ban": "nd-69-2026",
+     "van_ban": "NĐ 69/2026/NĐ-CP",
+     "vi_tri": "Điều 8 (sửa khoản 12 Điều 20 NĐ 106/2025)",
+     "trich": "Buộc trang bị phương tiện chữa cháy thông dụng, dụng cụ phá dỡ thô sơ đối với hành vi vi phạm tại khoản 1 và khoản 2 Điều này"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 3",
+     "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân vi phạm hành chính"
+    }
+   ],
+   "luu_y": "Loại, số lượng bình theo QCVN 10:2025/BCA và TCVN 7435-1. Nếu để xảy ra cháy, mức phạt hành vi không trang bị tăng gấp hai lần (khoản 10 Điều 20 NĐ 106/2025). Phụ lục IV NĐ 105/2025 sẽ được thay bằng Phụ lục IV NĐ 347/2026 khi Luật sửa đổi Luật PCCC có hiệu lực; nội dung về bình chữa cháy giữ nguyên."
+  },
+  {
+   "ma": "F23",
+   "chu_de": "xu-phat",
+   "hoi": "Dây điện, thiết bị điện lắp đặt không an toàn bị phạt thế nào?",
+   "tra_loi": "Lắp đặt, sử dụng dây dẫn điện, thiết bị điện, thiết bị đóng ngắt, bảo vệ không bảo đảm an toàn phòng cháy bị phạt từ 6.000.000 đồng đến 8.000.000 đồng; nếu để xảy ra cháy (chưa đến mức truy cứu hình sự) thì phạt gấp hai lần. Mức trên áp dụng cho cá nhân, hộ gia đình, hộ kinh doanh; tổ chức bị phạt gấp 02 lần. Luật yêu cầu thường xuyên kiểm tra, kịp thời sửa chữa, thay thế dây dẫn điện, thiết bị điện không an toàn.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 12 khoản 1",
+     "trich": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi lắp đặt, sử dụng dây dẫn điện, thiết bị điện, thiết bị đóng ngắt, bảo vệ không bảo đảm an toàn phòng cháy"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 12 khoản 5",
+     "trich": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 1, 2 và khoản 3 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 3",
+     "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân vi phạm hành chính"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 24 khoản 1 điểm c",
+     "trich": "thường xuyên kiểm tra, kịp thời sửa chữa, thay thế dây dẫn điện, thiết bị điện không bảo đảm an toàn về phòng cháy"
+    }
+   ],
+   "luu_y": "Khi đấu nối điện sinh hoạt, đơn vị bán lẻ điện có trách nhiệm tư vấn việc lắp đặt, sử dụng hệ thống, thiết bị điện để bảo đảm an toàn về phòng cháy (điểm b khoản 1 Điều 24 Luật PCCC và CNCH)."
+  },
+  {
+   "ma": "F24",
+   "chu_de": "xu-phat",
+   "hoi": "Cơ sở không có nội quy, biển báo PCCC thì bị phạt bao nhiêu?",
+   "tra_loi": "Không ban hành hoặc không niêm yết nội quy, biển báo, biển cấm, biển chỉ dẫn về PCCC: phạt từ 6.000.000 đồng đến 8.000.000 đồng. Đã niêm yết nhưng không duy trì: phạt từ 4.000.000 đồng đến 6.000.000 đồng. Niêm yết không đúng vị trí hoặc nội quy thiếu nội dung: phạt từ 1.000.000 đồng đến 3.000.000 đồng. Mức trên cho cá nhân, hộ kinh doanh; tổ chức bị phạt gấp 02 lần.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 7 khoản 3",
+     "trich": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi không ban hành hoặc không niêm yết nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 7 khoản 2",
+     "trich": "Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với hành vi không duy trì nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ đã được niêm yết"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 7 khoản 1",
+     "trich": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây … Ban hành nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ không đủ nội dung theo quy định … Niêm yết nội quy, biển báo, biển cấm, biển chỉ dẫn về phòng cháy, chữa cháy, cứu nạn, cứu hộ không đúng vị trí quy định"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 3",
+     "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân vi phạm hành chính"
+    }
+   ],
+   "luu_y": "Nội quy của cơ sở phải có các nội dung cơ bản theo Điều 3 NĐ 105/2025 và niêm yết ở vị trí dễ thấy."
+  },
+  {
+   "ma": "F25",
+   "chu_de": "xu-phat",
+   "hoi": "Hộ kinh doanh, ban quản trị chung cư vi phạm PCCC bị phạt theo mức cá nhân hay tổ chức?",
+   "tra_loi": "Mức phạt tiền tối đa trong lĩnh vực PCCC là 50.000.000 đồng đối với cá nhân; tổ chức có cùng hành vi bị phạt gấp 02 lần. Hộ gia đình, hộ kinh doanh, cộng đồng dân cư bị áp dụng mức phạt như cá nhân. Ban quản trị nhà chung cư hoạt động theo mô hình ban quản trị, có tư cách pháp nhân, thuộc diện tổ chức nên bị áp dụng mức phạt của tổ chức.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Mức phạt tiền tối đa trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ đối với cá nhân đến 50.000.000 đồng. Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 3",
+     "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân vi phạm hành chính"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 2 khoản 2 điểm h",
+     "trich": "Ban Quản trị nhà chung cư hoạt động theo mô hình ban quản trị, có tư cách pháp nhân"
+    }
+   ],
+   "luu_y": "Doanh nghiệp, hợp tác xã, cơ quan, đơn vị sự nghiệp cũng là tổ chức (khoản 2 Điều 2 NĐ 106/2025)."
+  },
+  {
+   "ma": "F26",
+   "chu_de": "xu-phat",
+   "hoi": "Cơ sở chưa lắp thiết bị truyền tin báo cháy hoặc chưa khai báo dữ liệu PCCC có bị phạt không?",
+   "tra_loi": "Cơ sở thuộc diện quản lý về PCCC trang bị, kết nối thiết bị truyền tin báo cháy theo lộ trình, hạn cuối là ngày 01/7/2027; trước ngày này chưa quá hạn. Từ ngày đó, cơ sở chưa trang bị hoặc chưa kết nối thiết bị truyền tin báo cháy bị phạt từ 20.000.000 đồng đến 30.000.000 đồng. Sau khi lắp xong, cơ sở phải khai báo thông tin lần đầu trong không quá 03 ngày; không khai báo bị phạt từ 5.000.000 đồng đến 10.000.000 đồng. Đây là mức cho cá nhân; tổ chức gấp 02 lần.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1 điểm c",
+     "trich": "Trang bị thiết bị truyền tin báo cháy kết nối với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy; khai báo, cập nhật dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ theo lộ trình do Chính phủ quy định"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 2",
+     "trich": "Chậm nhất đến ngày 01 tháng 7 năm 2027, người đứng đầu cơ sở thuộc diện quản lý về phòng cháy, chữa cháy thuộc danh mục quy định tại Phụ lục I kèm theo Nghị định này phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 26 khoản 2 điểm a",
+     "trich": "Việc khai báo lần đầu được thực hiện trong thời gian không quá 03 ngày từ ngày cơ sở hoàn thành việc trang bị, kết nối thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 28 khoản 6",
+     "trich": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây … Không trang bị, lắp đặt thiết bị truyền tin báo cháy … Không kết nối thiết bị truyền tin báo cháy với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy theo quy định"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 28 khoản 4",
+     "trich": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi không khai báo thông tin của cơ sở vào hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Người đứng đầu cơ sở tự chi trả chi phí duy trì hoạt động của thiết bị truyền tin báo cháy (điểm b khoản 1 Điều 25 NĐ 105/2025). Mức phạt cụ thể do người có thẩm quyền quyết định trong khung."
+  },
+  {
+   "ma": "F27",
+   "chu_de": "xu-phat",
+   "hoi": "Đậu xe, để đồ chắn đường làm xe chữa cháy không vào được có bị phạt không?",
+   "tra_loi": "Luật nghiêm cấm lấn chiếm, bố trí vật cản gây cản trở hoạt động của phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới. Hành vi này bị phạt từ 10.000.000 đồng đến 15.000.000 đồng đối với cá nhân; tổ chức bị phạt gấp 02 lần. Cơ sở không duy trì đường giao thông cho phương tiện chữa cháy hoạt động bị phạt từ 30.000.000 đồng đến 40.000.000 đồng và buộc phải duy trì đường giao thông đó.",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 14 khoản 11",
+     "trich": "Lấn chiếm, bố trí vật cản gây cản trở hoạt động của phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 4",
+     "trich": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây … Lấn chiếm hoặc bố trí vật cản gây cản trở hoạt động của phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 6, khoản 7",
+     "trich": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động … Buộc duy trì đường giao thông cho phương tiện chữa cháy, cứu nạn, cứu hộ hoạt động"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Áp dụng khi vật cản gây cản trở hoạt động của phương tiện chữa cháy, cứu nạn, cứu hộ cơ giới; việc xác định do người có thẩm quyền xem xét theo thực tế."
+  },
+  {
+   "ma": "F28",
+   "chu_de": "thiet-bi",
+   "hoi": "Bình chữa cháy bao lâu phải bảo dưỡng một lần?",
+   "tra_loi": "Bình chữa cháy phải được bảo dưỡng ít nhất sáu tháng một lần. Hệ thống báo cháy tự động, thiết bị báo cháy độc lập, phương tiện chiếu sáng sự cố và chỉ dẫn thoát nạn được bảo dưỡng ít nhất một năm một lần. Nếu tiêu chuẩn, quy chuẩn kỹ thuật liên quan quy định thời hạn ngắn hơn thì làm theo thời hạn ngắn hơn. Chủ hộ gia đình, cá nhân tự bảo quản, bảo dưỡng phương tiện đã trang bị để dùng được khi có cháy.",
+   "can_cu": [
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 1.5.13",
+     "trich": "Bảo dưỡng thực hiện ít nhất một năm một lần đối với: hệ thống báo cháy tự động, thiết bị báo cháy độc lập; phương tiện chiếu sáng sự cố và chỉ dẫn thoát nạn … Bình chữa cháy được bảo dưỡng ít nhất sáu tháng một lần … có quy định về thời hạn bảo dưỡng trong các tiêu chuẩn, quy chuẩn kỹ thuật ít hơn thời hạn quy định tại Quy chuẩn này thì thực hiện theo quy định của tiêu chuẩn, quy chuẩn kỹ thuật có liên quan"
+    },
+    {
+     "ma_van_ban": "tt-36-2025-bca",
+     "van_ban": "TT 36/2025/TT-BCA",
+     "vi_tri": "Điều 8 khoản 2",
+     "trich": "tự bảo quản, bảo dưỡng phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ đã trang bị để bảo đảm sử dụng được phương tiện khi xảy ra cháy, tai nạn, sự cố"
+    }
+   ],
+   "luu_y": "Không bảo quản, bảo dưỡng phương tiện chữa cháy thông dụng hoặc thiết bị báo cháy độc lập có thể bị xử phạt (Điều 22 NĐ 106/2025). Cơ sở ghi kết quả bảo dưỡng vào Sổ theo dõi phương tiện PCCC."
+  },
+  {
+   "ma": "F29",
+   "chu_de": "thiet-bi",
+   "hoi": "Đặt bình chữa cháy ở đâu cho đúng?",
+   "tra_loi": "Bình chữa cháy phải đặt ở vị trí dễ thấy, dễ lấy, luôn sẵn sàng dùng ngay và không để tập trung một chỗ. Nên đặt nơi người đi theo đường thoát nạn dễ nhìn thấy, gần lối ra vào phòng, cầu thang, hành lang. Không đặt gần thiết bị sinh nhiệt; không để khuất sau cửa, trong tủ kín, hốc sâu; không đặt nơi cản trở lối thoát nạn. Tự ý di chuyển, che khuất phương tiện chữa cháy đã trang bị bị phạt từ 1.000.000 đồng đến 3.000.000 đồng (mức cho cá nhân).",
+   "can_cu": [
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 2.6.4",
+     "trich": "Bình chữa cháy được bố trí ở vị trí dễ thấy, dễ lấy … Không được để bình chữa cháy tập trung một chỗ … Bình chữa cháy phải luôn sẵn sàng để sử dụng ngay lập tức … Nơi mà những người theo đường thoát nạn dễ dàng nhìn thấy … Gần lối ra, vào phòng, cầu thang bộ, hành lang và lối đi … Gần các thiết bị sinh nhiệt … Ở những vị trí khuất sau cửa ra, vào, trong tủ không quan sát được bình chữa cháy hoặc hốc sâu … Nơi có thể gây cản trở lối thoát nạn"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 21 khoản 1",
+     "trich": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với hành vi tự ý di chuyển, che khuất phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ đã được trang bị, lắp đặt"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Bình chữa cháy nên có màu đỏ. Số lượng, loại bình tính theo TCVN 7435-1 mà QCVN 10:2025/BCA dẫn chiếu; tổ chức vi phạm bị phạt gấp đôi."
+  },
+  {
+   "ma": "F30",
+   "chu_de": "thiet-bi",
+   "hoi": "Thiết bị báo cháy độc lập là gì, khi nào được dùng thay hệ thống báo cháy tự động?",
+   "tra_loi": "Thiết bị báo cháy độc lập tự động phát hiện, cảnh báo cháy bằng âm thanh; các thiết bị trong một nhà phải liên kết để cùng kêu. Khi xây mới, cải tạo tăng quy mô hoặc đổi công năng, quy chuẩn cho phép dùng thiết bị này thay hệ thống báo cháy tự động ở một số nhà nhỏ. Ví dụ: nhà ở riêng lẻ kinh doanh hàng hóa dễ cháy (phần kinh doanh dưới 30% diện tích sàn) cao từ 3 tầng trở lên hoặc sàn từ 500 m² trở lên phải có báo cháy, nhưng được dùng thiết bị độc lập nếu thấp hơn 5 tầng và sàn nhỏ hơn 500 m².",
+   "can_cu": [
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 1.4.11",
+     "trich": "Thiết bị tự động phát hiện và cảnh báo cháy bằng âm thanh … Các thiết bị báo cháy độc lập khi được lắp đặt trong cùng một nhà và công trình phải được liên kết với nhau, đảm bảo tất cả cùng phát tín hiệu báo cháy khi có một thiết bị được kích hoạt"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "Phụ lục A Bảng A.1 mục 2",
+     "trich": "Nhà ở riêng lẻ kết hợp sản xuất, kinh doanh hàng hóa dễ cháy (có phần diện tích để sản xuất, kinh doanh dưới 30 % tổng diện tích sàn của nhà) (2) | Cao từ 3 tầng trở lên hoặc tổng diện tích sàn từ 500 m2 trở lên (cho phép trang bị thiết bị báo cháy độc lập khi chiều cao thấp hơn 5 tầng và tổng diện tích sàn nhỏ hơn 500 m2)"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 1.5.13",
+     "trich": "Bảo dưỡng thực hiện ít nhất một năm một lần đối với: hệ thống báo cháy tự động, thiết bị báo cháy độc lập"
+    },
+    {
+     "ma_van_ban": "qcvn-10-2025-bca",
+     "van_ban": "QCVN 10:2025/BCA",
+     "vi_tri": "mục 1.1.1",
+     "trich": "khi xây dựng mới hoặc khi cải tạo, thay đổi trong các trường hợp sau … Cải tạo làm tăng quy mô hoặc thay đổi công năng sử dụng hoặc thay đổi hạng nguy hiểm cháy và cháy nổ của gian phòng, nhà, công trình"
+    }
+   ],
+   "luu_y": "Thiết bị phải được bảo dưỡng ít nhất một năm một lần (mục 1.5.13 QCVN 10:2025/BCA). Nhà có phần kinh doanh từ 30% diện tích sàn trở lên áp dụng như nhà hỗn hợp hoặc theo công năng kinh doanh (chú thích (2) Bảng A.1 QCVN 10:2025/BCA)."
+  },
+  {
+   "ma": "F31",
+   "chu_de": "khac",
+   "hoi": "Phát hiện cháy thì báo ở đâu? Không báo hoặc báo cháy giả có bị phạt không?",
+   "tra_loi": "Người phát hiện cháy phải báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất. Số điện thoại báo cháy, báo cứu nạn, cứu hộ thống nhất cả nước là 114. Cố ý báo cháy giả, hoặc không báo cháy, bị phạt từ 10.000.000 đồng đến 15.000.000 đồng (mức cho cá nhân; tổ chức gấp 02 lần).",
+   "can_cu": [
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 6 khoản 1, khoản 2",
+     "trich": "Người phát hiện cháy, tình huống cứu nạn, cứu hộ thì báo ngay cho lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ, cơ quan Công an hoặc Ủy ban nhân dân cấp xã nơi gần nhất … Số điện thoại báo cháy, báo tình huống cứu nạn, cứu hộ được quy định thống nhất trong cả nước là 114"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 4",
+     "trich": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với một trong các hành vi sau đây … Cố ý báo cháy giả hoặc cố ý báo tình huống cứu nạn, cứu hộ giả … Không báo cháy hoặc không báo tình huống cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    }
+   ],
+   "luu_y": "Luật nghiêm cấm báo cháy giả, báo tình huống cứu nạn, cứu hộ giả (khoản 6 Điều 14 Luật PCCC và CNCH)."
+  },
+  {
+   "ma": "F32",
+   "chu_de": "xu-phat",
+   "hoi": "Những lỗi nào về lối thoát nạn bị phạt, phạt bao nhiêu?",
+   "tra_loi": "Mức phạt cho cá nhân, hộ kinh doanh (tổ chức gấp 02 lần): lắp gương trên đường thoát nạn, cửa thoát nạn không mở theo chiều thoát nạn: từ 1.000.000 đồng đến 3.000.000 đồng; để vật tư, hàng hóa, xe cản trở lối thoát nạn: từ 5.000.000 đồng đến 10.000.000 đồng; không duy trì đèn chiếu sáng sự cố, chỉ dẫn thoát nạn: từ 5.000.000 đồng đến 10.000.000 đồng; không duy trì hoặc không đủ lối thoát nạn của gian phòng, khu vực: từ 20.000.000 đồng đến 30.000.000 đồng; của nhà, công trình: từ 40.000.000 đồng đến 50.000.000 đồng. Khóa cửa trên lối thoát nạn có thể bị phạt theo hành vi không duy trì lối thoát nạn.",
+   "can_cu": [
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 1",
+     "trich": "Phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng đối với một trong các hành vi sau đây … Lắp gương trên đường thoát nạn … Cửa đi trên lối ra thoát nạn không mở theo chiều thoát nạn"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 2",
+     "trich": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với hành vi để vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác cản trở lối thoát nạn hoặc đường thoát nạn"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 21 khoản 3 điểm a",
+     "trich": "Phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với một trong các hành vi sau đây … Không duy trì hoạt động của đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đã được trang bị, lắp đặt"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 4",
+     "trich": "Phạt tiền từ 20.000.000 đồng đến 30.000.000 đồng đối với một trong các hành vi sau đây … Không duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực … Không có đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 5",
+     "trich": "Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi sau đây … Không duy trì lối thoát nạn hoặc đường thoát nạn của nhà, công trình … Không có đủ lối thoát nạn hoặc đường thoát nạn của nhà, công trình"
+    },
+    {
+     "ma_van_ban": "nd-69-2026",
+     "van_ban": "NĐ 69/2026/NĐ-CP",
+     "vi_tri": "Điều 11 (sửa Điều 24 NĐ 106/2025)",
+     "trich": "Bãi bỏ khoản 3 … Đình chỉ hoạt động từ 01 tháng đến 03 tháng đối với hành vi vi phạm quy định tại điểm b khoản 5 Điều này … Buộc duy trì lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm a khoản 4 và điểm a khoản 5 Điều này … Buộc bảo đảm đủ lối thoát nạn hoặc đường thoát nạn của gian phòng, khu vực, nhà, công trình đối với hành vi vi phạm quy định tại điểm b khoản 4 và điểm b khoản 5 Điều này"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 24 khoản 7",
+     "trich": "Buộc tháo gương trên đường thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 1 Điều này … Buộc mở cửa theo chiều thoát nạn đối với hành vi vi phạm quy định tại điểm b khoản 1 Điều này … Buộc di chuyển vật tư, hàng hóa, phương tiện giao thông, vật dụng, thiết bị khác đối với hành vi vi phạm quy định tại khoản 2 Điều này"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 21 khoản 9 điểm c",
+     "trich": "Buộc duy trì đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn đối với hành vi vi phạm quy định tại điểm a khoản 3 Điều này"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 21 khoản 7",
+     "trich": "Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi quy định tại các khoản 2, 3, 4 và khoản 5 Điều này khi để xảy ra cháy nhưng chưa đến mức truy cứu trách nhiệm hình sự"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 20 khoản 5",
+     "trich": "Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với hành vi không trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 20 khoản 3",
+     "trich": "Phạt tiền từ 5.000.000 đồng đến 7.000.000 đồng đối với hành vi trang bị, lắp đặt đèn, phương tiện chiếu sáng sự cố, chỉ dẫn thoát nạn không bảo đảm theo quy định"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 14 khoản 10",
+     "trich": "cản trở lối thoát nạn; làm mất tác dụng của lối thoát nạn, đường thoát nạn, ngăn cháy lan"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1",
+     "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 3",
+     "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân vi phạm hành chính"
+    }
+   ],
+   "luu_y": "Ngoài phạt tiền, người vi phạm bị buộc khắc phục: tháo gương, mở cửa theo chiều thoát nạn, di chuyển vật cản, duy trì đèn chiếu sáng sự cố và chỉ dẫn thoát nạn, duy trì hoặc bảo đảm đủ lối thoát nạn. Riêng hành vi không có đủ lối thoát nạn của nhà, công trình (điểm b khoản 5 Điều 24 NĐ 106/2025) còn có thể bị đình chỉ hoạt động từ 01 tháng đến 03 tháng. Khoản 3 Điều 24 (khóa cửa, không duy trì cửa trên lối thoát nạn) đã bị NĐ 69/2026 bãi bỏ, nay không còn mức phạt riêng; hành vi này có thể bị xét theo không duy trì lối thoát nạn (điểm a khoản 4 hoặc 5 Điều 24). Luật cấm cản trở, làm mất tác dụng của lối thoát nạn. Không lắp đèn chiếu sáng sự cố, chỉ dẫn thoát nạn bị phạt từ 10.000.000 đồng đến 15.000.000 đồng; lắp không bảo đảm quy định từ 5.000.000 đồng đến 7.000.000 đồng (khoản 5, khoản 3 Điều 20 NĐ 106/2025). Không duy trì đèn mà để xảy ra cháy thì phạt gấp hai lần (khoản 7 Điều 21)."
+  }
+ ]
+}
