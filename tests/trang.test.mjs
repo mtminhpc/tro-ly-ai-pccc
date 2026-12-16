@@ -323,3 +323,15 @@ test('trang.js gọi theoDoiDoiNgay đúng một lần, có banRon; dau-trang.js
   assert.ok(!doc('../thu/js/dau-trang.js').includes('theoDoiDoiNgay'));
   assert.ok(!/(?<![\w.])(?:Date\.now|getTimezoneOffset)/.test(doc('../thu/js/van-ban.js')), 'van-ban.js không tự tính ngày');
 });
+
+test('nhãn chủ đề dùng chữ "thẩm định" (Luật 55/2024), không còn "thẩm duyệt"', () => {
+  const s = docF('../thu/js/trang.js');
+  assert.match(s, /'Thẩm định, hồ sơ'/);
+  assert.doesNotMatch(s, /thẩm duyệt/i);
+});
+
+test('căn cứ QCVN 06 ghi rõ đã có Sửa đổi 1:2023', () => {
+  const ds = JSON.parse(docF('../thu/du-lieu/faq.json')).cau.flatMap((c) => c.can_cu).filter((k) => k.ma_van_ban === 'qcvn-06-2022-bxd');
+  assert.ok(ds.length >= 3);
+  for (const k of ds) assert.equal(k.van_ban, 'QCVN 06:2022/BXD (Sửa đổi 1:2023)');
+});
