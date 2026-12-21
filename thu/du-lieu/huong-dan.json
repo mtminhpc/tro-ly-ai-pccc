@@ -1,10 +1,21 @@
 {
- "cap_nhat": "2026-12-20T23:14:55+07:00",
+ "cap_nhat": "2026-12-21T09:20:31+07:00",
  "nguon": {
   "ten": "Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM",
   "trang": "https://pccc-congan.hochiminhcity.gov.vn/"
  },
  "tin": [
+  {
+   "ma": "7beba9157943",
+   "tieu_de": "Trang bị kỹ năng PCCC và CNCH, sơ cấp cứu ban đầu cho sinh viên Trường Đại Học Sài Gòn",
+   "ngay": "2026-12-20T23:56:00+07:00",
+   "don_vi": "",
+   "tom_tat": "Thiết thực chào mừng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026), 37 năm Ngày hội Quốc phòng toàn dân (22/12/1989…",
+   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/trang-bi-ky-nang-pccc-va-cnch-so-cap-cuu-2612202359",
+   "anh": "anh/tin/7beba9157943.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=440024&t=1797811174975",
+   "khu_vuc_24": false
+  },
   {
    "ma": "6ced99497e9f",
    "tieu_de": "Người dân hẻm 287 Chu Văn An thực tập xử lý sự cố gas và chữa cháy tại chổ",
@@ -35,7 +46,7 @@
    "tom_tat": "1. Bài học cảnh tỉnh từ các sự cố cháy, nổ khí gas Thời gian qua, trên địa bàn Thành phố Hồ Chí Minh và Thành phố Hà Nội đã xảy ra một số vụ cháy, nổ liên…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/khuyen-cao-an-toan-pccc-khi-su-dung-khi-gas-2611300047",
    "anh": "anh/tin/b6bc33b46e8b.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=423901&t=1795999685790",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=423901&t=1797811736894",
    "khu_vuc_24": false
   },
   {
@@ -57,7 +68,7 @@
    "tom_tat": "Sáng ngày 26/07/2022, Cục Cảnh sát Phòng cháy, chữa cháy và cứu nạn, cứu hộ (PCCC&CNCH), Bộ Công an tổ chức Hội nghị tập huấn trực tuyến cho lãnh đạo chỉ huy…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/t%E1%BA%ADp-hu%E1%BA%A5n-tr%E1%BB%B1c-tuy%E1%BA%BFn-v%E1%BB%81-c%C3%B4ng-t%C3%A1c-ki%E1%BB%83m-%C4%91%E1%BB%8Bnh-ph%C6%B0%C6%A1ng-ti%E1%BB%87n-pccc",
    "anh": "anh/tin/d1135923aa32.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=170749&t=1797775183869",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=170749&t=1797812908808",
    "khu_vuc_24": false
   },
   {
@@ -68,7 +79,7 @@
    "tom_tat": "Trong các đám cháy công trình, nhà, không gian kín, cán bộ, chiến sỹ (CBCS) chữa cháy và cứu nạn, cứu hộ luôn phải đối mặt trực tiếp với nhiều nguy hiểm đe…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/nguy-hiem-tu-cac-dam-chay-ben-trong-khong-gian-kin-doi-voi-can-bo-chien-si-canh-sat-pccccnch",
    "anh": "anh/tin/947a20f4bd66.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=202623&t=1797777382598",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=202623&t=1797812942449",
    "khu_vuc_24": false
   },
   {
@@ -79,7 +90,7 @@
    "tom_tat": "Sau khi tắt máy thì nguồn điện từ bình ắc quy vẫn nối với các thiết bị điện.",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/vi-sao-xe-da-tat-may-van-co-the-chay",
    "anh": "anh/tin/7e3de8ddc191.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=202610&t=1797776024961",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=202610&t=1797812908131",
    "khu_vuc_24": false
   },
   {
@@ -90,7 +101,7 @@
    "tom_tat": "Nhằm nâng cao năng lực nghiệp vụ của lực lượng phòng cháy và chữa cháy cơ sở vững mạnh, đảm bảo tốt trong công tác phòng cháy cũng như công tác chữa cháy và…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/ung-dung-mo-hinh-fireblast-vao-cong-tac-huan-luyen-nghiep-vu-pccc-cnch-cho-luc-luong-pccc-co-so",
    "anh": "anh/tin/b01c3bfbed88.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=202636&t=1797776555234",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=202636&t=1797812942491",
    "khu_vuc_24": false
   }
  ]
