@@ -25,7 +25,7 @@ function ngayVN(t) {
   return Number.isFinite(ms) ? new Date(ms + LECH_VN).toISOString().slice(0, 10) : '';
 }
 
-function docDongY(luu) {
+export function docDongY(luu) {
   try {
     const d = JSON.parse(luu?.getItem(KHOA_DLCN) ?? 'null');
     return d && typeof d.ban === 'string' && typeof d.luc === 'string' ? d : null;

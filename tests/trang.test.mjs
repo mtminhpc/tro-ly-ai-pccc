@@ -15,7 +15,13 @@ test('trang thử: miễn trừ và liên hệ đúng nguyên văn', () => {
 test('trang thử: CSP chỉ cho tài nguyên của trang (ảnh thêm data:, blob: cho "Lưu ảnh")', () => {
   const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
   assert.ok(m, 'có CSP');
-  assert.equal(m[1], "default-src 'self'; img-src 'self' data: blob:");
+  // CSP phải khớp trang-thai.json: cả hai cùng tắt, hoặc cùng bật với một địa chỉ (lệnh tools/bat-ai.mjs)
+  const tt = JSON.parse(readFileSync(new URL('../trang-thai.json', import.meta.url), 'utf8'));
+  assert.ok('dia_chi_ai' in tt && 'khoa_turnstile' in tt, 'có hai trường');
+  assert.equal(tt.dia_chi_ai === null, tt.khoa_turnstile === null, 'bật, tắt cùng nhau');
+  const goc = "default-src 'self'; img-src 'self' data: blob:";
+  assert.equal(m[1], tt.dia_chi_ai === null ? goc
+    : `${goc}; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' ${tt.dia_chi_ai}`);
   assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<link'), 'CSP đứng trước mọi tài nguyên');
   assert.ok(!/\sstyle="/.test(html), 'không có style nội tuyến');
   assert.ok(!/<script(?![^>]*\ssrc=)[^>]*>/.test(html), 'không có script nội tuyến');

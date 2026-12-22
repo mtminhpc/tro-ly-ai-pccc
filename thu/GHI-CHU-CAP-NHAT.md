@@ -1,5 +1,9 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## Chuẩn bị trợ lý AI thật (chưa bật)
+- Trang đã có đường hỏi AI cho người có liên kết mời. Đang tắt (`dia_chi_ai`, `khoa_turnstile` trong `trang-thai.json` để trống) nên trang chạy như trước.
+- Bật, tắt bằng một lệnh: `node tools/bat-ai.mjs --dia-chi <địa chỉ> --khoa <sitekey>` hoặc `node tools/bat-ai.mjs --tat`.
+
 ## TL3 — cập nhật danh mục 23/12/2026
 - Danh mục 70 văn bản, thêm Nghị quyết 66.18/2026/NQ-CP (cắt giảm thủ tục hành chính, có thời hạn) và Nghị định 62/2025/NĐ-CP (an toàn điện).
 

@@ -58,6 +58,8 @@ export function timMinhHoa(cauHoi, ds) {
 }
 
 const chu = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+// Địa chỉ Worker: chỉ https tên thường, hoặc máy tại chỗ khi thử; chuỗi này còn đi vào CSP
+const DIA_CHI_AI = /^(https:\/\/[a-z0-9.-]+|http:\/\/127\.0\.0\.1:\d+)$/;
 
 export function docTrangThai(raw) {
   const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
@@ -70,6 +72,8 @@ export function docTrangThai(raw) {
     khoCapNhatDen: chu(r.kho_cap_nhat_den),
     lienHeDuLieu: chu(r.lien_he_du_lieu), // kênh nhận yêu cầu xem/sửa/xoá dữ liệu cá nhân; null = đang cập nhật
     tinhTrang: chu(r.tinh_trang), // vd "Đang nâng cấp", "Đang bảo trì"; null = "Đang nâng cấp, dữ liệu mẫu" (cũng là chữ mặc định trong index.html khi không tải được tệp)
+    diaChiAI: DIA_CHI_AI.test(chu(r.dia_chi_ai) ?? '') ? chu(r.dia_chi_ai) : null, // null = chưa bật trợ lý AI
+    khoaTurnstile: chu(r.khoa_turnstile),
   };
 }
 

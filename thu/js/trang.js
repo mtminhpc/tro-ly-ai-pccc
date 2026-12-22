@@ -1,8 +1,9 @@
-// Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (đang nâng cấp, trả lời bằng câu mẫu), góp ý, lưu ảnh.
+// Nối DOM cho trang tra cứu: tải dữ liệu, câu hỏi thường gặp, ô hỏi (đang nâng cấp, trả lời bằng câu mẫu; có giấy mời thì hỏi AI), góp ý, lưu ảnh.
 import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTinhTrang, dongLienHeDoi } from './loi.js';
 import { taoHud } from './hud.js';
 import { taoBoTriHud } from './bo-tri.js';
-import { taoCongAI, ganHopDLCN, datLienHe } from './dong-y.js';
+import { taoCongAI, ganHopDLCN, datLienHe, docDongY, KHOA_DLCN, PHIEN_BAN_DLCN } from './dong-y.js';
+import { docGiayMoi, quenGiayMoi, hoiAI, gopYAI, doiKetQua, CHU_LOAI } from './goi-ai.js';
 import { chuanHoaCau, homNayVN, ngayNen, theoDoiDoiNgay } from './hieu-luc.js';
 
 const CHU_DE = [
@@ -40,6 +41,10 @@ const DISC_NGAN = 'Nội dung do hệ thống trí tuệ nhân tạo tổng hợ
 const DONG_DLCN = 'Dữ liệu thu thập, kể cả địa chỉ IP, mã trình duyệt, chỉ dùng để trả lời, nâng cấp trang và chống tấn công mạng, chống lạm dụng. Địa chỉ IP, mã trình duyệt được lưu trữ nội bộ, tự động xoá sau 24 giờ. Chi tiết hiện khi anh/chị dùng Trợ lý AI.';
 const BAO_KHONG_KHOP = 'Trợ lý AI đang thử nghiệm, mời xem câu hỏi thường gặp';
 const CAM_ON_GY = 'Cảm ơn. Trang đang nâng cấp nên góp ý chưa được ghi nhận.';
+const CAM_ON_GY_AI = 'Cảm ơn. Góp ý đã được ghi nhận.';
+const LOI_GY = 'Chưa gửi được góp ý. Thử lại sau ít phút.';
+// Bước máy báo về -> [vị trí trong khung chờ, khoá nhật ký]
+const BUOC_AI = { tim: [0, 'tim'], soan: [1, 'soan'], soat: [2, 'kiem'] };
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.8 3.8 7.2-8.3"/></svg>';
 
 const $ = (s) => document.querySelector(s);
@@ -83,12 +88,12 @@ let boTri = null; // điện thoại: HUD trong khung gọn dưới ô hỏi (js
 let dangHoi = false;
 let choDongY = false;
 // Hộp dữ liệu cá nhân chỉ mở khi gửi câu hỏi (xem js/dong-y.js); trình duyệt chặn localStorage thì hỏi mỗi lần
-const congAI = taoCongAI({
-  luu: (() => { try { return window.localStorage; } catch { return null; } })(),
-  moHop: ganHopDLCN(el.dlcn),
-});
+const luu = (() => { try { return window.localStorage; } catch { return null; } })();
+const congAI = taoCongAI({ luu, moHop: ganHopDLCN(el.dlcn) });
+let maMoi = null; // giấy mời; chỉ đọc khi trang đã có địa chỉ Worker và khoá Turnstile
+let cauFaq = ''; // câu vừa được gợi ý câu thường gặp, để gửi lại khi "Không phải"
 let hen = [];
-let traLoi = null; // { kq, q, ma, gio }
+let traLoi = null; // { kq, q, ma, gio, ai }
 let anhUrl = '';
 const canCuTheo = new Map();
 let soThe = 0;
@@ -176,13 +181,13 @@ function chipsHTML(canCu, uid) {
     `<button type="button" class="chip" data-uid="${uid}" data-k="${i}" aria-expanded="false" aria-controls="${uid}-ex">${esc(k.vi_tri)} · ${esc(k.van_ban)}<span class="chev" aria-hidden="true"></span></button>`
   ).join('') + `</div><div class="excerpt" id="${uid}-ex" hidden></div>`;
 }
-function theFaqHTML(c) {
-  const uid = 'f' + (++soThe);
+function theFaqHTML(c, uidAI) {
+  const uid = uidAI || 'f' + (++soThe);
   let h = '<div class="card flat">';
   h += `<h4 class="c-h">Căn cứ</h4>${chipsHTML(c.can_cu, uid)}`;
   h += `<h4 class="c-h">Nội dung</h4><p class="c-body">${esc(c.tra_loi)}</p>`;
   if (c.luu_y) h += `<div class="c-note"><h4 class="c-h">Lưu ý</h4><p>${esc(c.luu_y)}</p></div>`;
-  h += `<p class="c-faqmeta">${faqMau ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : `<span class="badge">${CHECK}Đã duyệt</span>`}<span>Xem không cần gửi câu hỏi.</span></p>`;
+  h += `<p class="c-faqmeta">${faqMau ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : `<span class="badge">${CHECK}Đã duyệt</span>`}${uidAI ? '' : '<span>Xem không cần gửi câu hỏi.</span>'}</p>`;
   return h + '</div>';
 }
 function cauHTML(c) {
@@ -282,7 +287,35 @@ function maCau(stt) {
     gio: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`,
   };
 }
-async function gui(e) {
+const cheDoAI = () => Boolean(tt.diaChiAI && tt.khoaTurnstile && maMoi);
+function nhanGiayMoi() {
+  if (!tt.diaChiAI || !tt.khoaTurnstile) return;
+  const xoaHash = () => { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* bỏ qua */ } };
+  maMoi = docGiayMoi(location.href, luu, xoaHash) ?? maMoi;
+}
+/** Bản đồng ý gửi kèm câu hỏi; trình duyệt chặn lưu thì dùng giờ vừa bấm "Tôi đã hiểu". */
+function banDongY(luc) {
+  const d = docDongY(luu);
+  return d?.ban === PHIEN_BAN_DLCN ? d : { ban: PHIEN_BAN_DLCN, luc };
+}
+function ketThucCho() {
+  dangHoi = false;
+  el.gui.disabled = false;
+  el.guiChu.textContent = 'Gửi câu hỏi';
+  el.cho.hidden = true;
+}
+// máy tính: đưa khung chờ vào màn; điện thoại: khung trình diễn đã nằm ngay dưới ô hỏi (màn đầu), chỉ cuộn khi
+// người dùng đang ở chỗ khác
+function cuonToiCho() {
+  if (laDt()) {
+    const r = el.anDt.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.6) el.anDt.scrollIntoView({ behavior: muot(), block: 'start' });
+  } else {
+    const r = el.cho.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > window.innerHeight) el.cho.scrollIntoView({ behavior: muot(), block: 'center' });
+  }
+}
+async function gui(e, boQuaFaq = false, guiLai = false) {
   if (e) e.preventDefault();
   if (tt.tamDung || dangHoi || choDongY) return;
   const q = lamSach(el.ta.value).trim();
@@ -294,6 +327,7 @@ async function gui(e) {
   let dongY = false;
   try { dongY = await congAI.truocKhiGui(); } finally { choDongY = false; }
   if (!dongY) { el.ta.focus(); return; }
+  const lucDongY = new Date().toISOString();
   if (tt.tamDung || dangHoi) return;
   dangHoi = true;
   // gửi sớm (dữ liệu câu mẫu chưa về): chờ tải xong rồi mới tra, để nhật ký và kết quả khớp nhau
@@ -314,6 +348,12 @@ async function gui(e) {
   const n = dsVanBan().length;
   datBuoc(0, n);
   hud?.bat();
+  // Chế độ AI: các bước theo máy báo về, không chạy hẹn giờ của câu mẫu
+  if (cheDoAI()) {
+    cuonToiCho();
+    await chayAI(q, boQuaFaq, banDongY(lucDongY), n, guiLai);
+    return;
+  }
   // Nhật ký (chỉ để xem): kể từng bước, từ trên xuống
   const du = timMinhHoa(q, mh);
   const soDoan = du ? (du.can_cu || []).length : 0;
@@ -333,21 +373,10 @@ async function gui(e) {
   sau(1660, () => datBuoc(2, n));
   sau(2150, () => nk?.buoc('kiem', du ? KIEM_MAU : 'bỏ qua', du ? '' : 'bo'));
   sau(2500, () => xongHoi(q));
-  // máy tính: đưa khung chờ vào màn; điện thoại: khung trình diễn đã nằm ngay dưới ô hỏi (màn đầu), chỉ cuộn khi
-  // người dùng đang ở chỗ khác
-  if (laDt()) {
-    const r = el.anDt.getBoundingClientRect();
-    if (r.top < 0 || r.top > window.innerHeight * 0.6) el.anDt.scrollIntoView({ behavior: muot(), block: 'start' });
-  } else {
-    const r = el.cho.getBoundingClientRect();
-    if (r.top < 60 || r.bottom > window.innerHeight) el.cho.scrollIntoView({ behavior: muot(), block: 'center' });
-  }
+  cuonToiCho();
 }
 function xongHoi(q) {
-  dangHoi = false;
-  el.gui.disabled = false;
-  el.guiChu.textContent = 'Gửi câu hỏi';
-  el.cho.hidden = true;
+  ketThucCho();
   const kq = timMinhHoa(q, mh);
   if (!kq) {
     traLoi = null;
@@ -361,7 +390,11 @@ function xongHoi(q) {
   }
   const { ma, gio } = maCau(mh.indexOf(kq) + 1);
   traLoi = { kq, q, ma, gio };
-  const dsMa = (kq.can_cu || []).map((k) => k.ma_van_ban);
+  hienTraLoi();
+}
+function hienTraLoi() {
+  const { kq, ma } = traLoi;
+  const dsMa = (kq.can_cu || []).map((k) => k.ma_van_ban).filter(Boolean);
   hud?.tat(dsMa);
   hud?.nhatKy.buoc('xong', `mã câu ${ma}`, 'nong');
   const soDoan = (kq.can_cu || []).length;
@@ -377,15 +410,87 @@ function xongHoi(q) {
     if (rr.top < 60 || rr.top > window.innerHeight * 0.7) el.kq.scrollIntoView({ behavior: muot(), block: 'start' });
   });
 }
-function theTraLoiHTML({ kq, q, ma, gio }) {
+
+/* ---------- Hỏi AI (chỉ khi có đủ địa chỉ, khoá, giấy mời) ---------- */
+function traCauLai(q) {
+  if (el.ta.value.trim()) return; // người hỏi đã gõ câu khác trong lúc chờ
+  el.ta.value = q;
+  khiGo();
+}
+async function chayAI(q, boQuaFaq, dongY, n, guiLai) {
+  const nk = hud?.nhatKy;
+  nk?.moi(q);
+  nk?.buoc('nhan', `${q.length} ký tự`);
+  const khiBuoc = (b) => {
+    if (!Object.hasOwn(BUOC_AI, b)) return;
+    const [i, khoa] = BUOC_AI[b];
+    datBuoc(i, n);
+    nk?.buoc(khoa);
+  };
+  let r = await hoiAI({ diaChi: tt.diaChiAI, sitekey: tt.khoaTurnstile, ma: maMoi, cau: q, boQuaFaq, dongY, khiBuoc });
+  if (r.loai === 'can-dong-y') {
+    if (!guiLai) {
+      // máy không nhận bản đồng ý: xoá cờ rồi gửi lại đúng một lần, gui() sẽ mở lại hộp
+      try { luu?.removeItem(KHOA_DLCN); } catch { /* chặn lưu thì hộp vẫn tự mở */ }
+      ketThucCho();
+      hud?.tat([]);
+      datPha('idle');
+      el.ta.value = q;
+      khiGo();
+      await gui(undefined, boQuaFaq, true);
+      return;
+    }
+    r = { loai: 'khong-lien-lac' };
+  }
+  hienKetQuaAI(r, q);
+}
+function hienKetQuaAI(r, q) {
+  ketThucCho();
+  const nk = hud?.nhatKy;
+  if (r.loai === 'tra-loi') {
+    traLoi = { kq: doiKetQua(r), q, ma: String(r.ma_cau ?? ''), gio: maCau(0).gio, ai: true };
+    hienTraLoi();
+    return;
+  }
+  traLoi = null;
+  hud?.tat([]);
+  const conLai = Number.isInteger(r.con_lai) ? `<p class="c-meta">Còn ${r.con_lai} câu hôm nay</p>` : '';
+  if (r.loai === 'faq' && r.faq) {
+    cauFaq = q;
+    nk?.buoc('xong', 'câu hỏi thường gặp', 'nong');
+    datPha('answer', 'câu hỏi thường gặp');
+    const c = doiKetQua({ ...r.faq, noi_dung: r.faq.tra_loi });
+    el.kq.innerHTML = '<h2 class="c-h" tabindex="-1">Có phải ý anh/chị là câu này?</h2>' +
+      `<p class="c-q">${esc(r.faq.hoi)}</p>${theFaqHTML(c, 'kq')}` +
+      `<div class="btn-row"><button type="button" class="btn pri" data-act="bo-qua-faq">Không phải, trả lời câu của tôi</button></div>${conLai}`;
+  } else {
+    if (r.loai === 'giay-moi-sai') { quenGiayMoi(luu); maMoi = null; }
+    nk?.buoc('xong', 'chưa có câu trả lời', 'bo');
+    datPha('idle');
+    if (r.loai !== 'chao') traCauLai(q);
+    const chu = Object.hasOwn(CHU_LOAI, r.loai) ? CHU_LOAI[r.loai] : String(r.noi_dung || CHU_LOAI['khong-lien-lac']);
+    el.kq.innerHTML = `<div class="miss" role="status"><p>${esc(chu)}</p><button type="button" class="btn pri" data-act="den-faq">Xem câu hỏi thường gặp</button></div>${conLai}`;
+  }
+  el.kq.hidden = false;
+}
+function thamKhaoHTML(t) {
+  const ngay = t.ngay.split('-').reverse().join('/');
+  const link = t.link.startsWith('https://') ? ` <a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">Xem bản gốc</a>` : '';
+  return `<p class="c-body">${esc(t.nguon)}, ${esc(t.ten)}, ngày ${esc(ngay)}.${link}</p>`;
+}
+
+function theTraLoiHTML({ kq, q, ma, gio, ai }) {
   canCuTheo.delete('kq');
   let h = '<article class="card" aria-labelledby="kq-h">';
-  h += `<div class="c-top"><p class="c-meta"><span>${esc(gio)}</span><span>Mã câu <b>${esc(ma)}</b></span>${mhMau ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : ''}</p>`;
+  h += `<div class="c-top"><p class="c-meta"><span>${esc(gio)}</span><span>Mã câu <b>${esc(ma)}</b></span>${mhMau && !ai ? '<span class="badge mau">Dữ liệu mẫu, chưa duyệt</span>' : ''}</p>`;
   h += `<p class="c-q"><span class="c-ql">Câu bạn hỏi</span>${esc(q)}</p>`;
-  h += `<p class="c-q"><span class="c-ql">Câu mẫu gần nhất</span>${esc(kq.hoi)}</p></div>`;
+  if (kq.hoi) h += `<p class="c-q"><span class="c-ql">Câu mẫu gần nhất</span>${esc(kq.hoi)}</p>`;
+  h += '</div>';
   h += `<h2 class="c-h" id="kq-h" tabindex="-1">Căn cứ</h2>${chipsHTML(kq.can_cu, 'kq')}`;
   h += `<h2 class="c-h">Nội dung</h2><p class="c-body">${esc(kq.tra_loi)}</p>`;
   if (kq.luu_y) h += `<div class="c-note"><h2 class="c-h">Lưu ý</h2><p>${esc(kq.luu_y)}</p></div>`;
+  if (kq.tham_khao?.length) h += `<h2 class="c-h">Hướng dẫn để tham khảo, không phải căn cứ pháp lý</h2>${kq.tham_khao.map(thamKhaoHTML).join('')}`;
+  if (Number.isInteger(kq.con_lai)) h += `<p class="c-meta">Còn ${kq.con_lai} câu hôm nay</p>`;
   h += `<div class="c-foot"><p class="c-disc">${DISC_NGAN}</p><p class="c-disc c-dlcn">${DONG_DLCN}</p></div>`;
   h += '<div class="c-act">' +
     '<button type="button" data-act="anh">Lưu ảnh</button>' +
@@ -396,7 +501,14 @@ function theTraLoiHTML({ kq, q, ma, gio }) {
   return h + '</article>';
 }
 
-/* ---------- Góp ý (đang nâng cấp: không gửi đi đâu) ---------- */
+/* ---------- Góp ý (chỉ câu trả lời AI mới gửi đi; câu mẫu thì không gửi) ---------- */
+/** Trả '' khi máy đã ghi, ngược lại là câu báo lỗi. */
+async function guiGopY(t, than) {
+  const r = await gopYAI({ diaChi: tt.diaChiAI, sitekey: tt.khoaTurnstile, ma: maMoi, than: { ma_cau: t.ma, ...than } });
+  if (r.ok) return '';
+  if (r.loai === 'giay-moi-sai') { quenGiayMoi(luu); maMoi = null; }
+  return r.loai !== 'khong-lien-lac' && Object.hasOwn(CHU_LOAI, r.loai) ? CHU_LOAI[r.loai] : LOI_GY;
+}
 function moGopY(nut) {
   const o = $('#gop-y');
   if (o.firstChild) { o.innerHTML = ''; nut.setAttribute('aria-expanded', 'false'); return; }
@@ -418,7 +530,8 @@ function moGopY(nut) {
     if (s !== nd.value) nd.value = s;
     f.querySelector('#gy-dem').textContent = `${s.length}/500 ký tự`;
   });
-  f.addEventListener('submit', (e) => {
+  let dangGui = false;
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const loi = f.querySelector('.gy-e');
     const noiDung = nd.value.trim();
@@ -429,10 +542,20 @@ function moGopY(nut) {
     else if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) m = 'Email chưa đúng dạng. Sửa lại hoặc để trống.';
     else if (em && !dongY) m = 'Muốn để lại email thì đánh dấu ô đồng ý, hoặc xoá email.';
     if (m) { loi.textContent = m; loi.hidden = false; return; }
-    // đang nâng cấp: không gửi đi đâu, không lưu
+    const t = traLoi;
+    if (t?.ai) {
+      if (dangGui) return;
+      dangGui = true;
+      loi.hidden = true;
+      const hong = await guiGopY(t, { loai: 'chua-dung', chu: noiDung, email: em, dong_y_email: Boolean(em && dongY) });
+      dangGui = false;
+      if (traLoi !== t) return;
+      if (hong) { loi.textContent = hong; loi.hidden = false; return; } // giữ nguyên chữ đã gõ
+    }
+    // câu mẫu: đang nâng cấp, không gửi đi đâu, không lưu
     o.innerHTML = '';
     nut.setAttribute('aria-expanded', 'false');
-    baoThe(CAM_ON_GY);
+    baoThe(t?.ai ? CAM_ON_GY_AI : CAM_ON_GY);
   });
   nd.focus();
 }
@@ -441,7 +564,7 @@ function baoThe(msg) { const m = el.kq.querySelector('.c-msg'); if (m) m.textCon
 /* ---------- Sao chép và Lưu ảnh ---------- */
 function chuThuong(t) {
   const k = t.kq;
-  return `${TEN_TRANG}\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\nCâu mẫu gần nhất: ${k.hoi}\n\n` +
+  return `${TEN_TRANG}\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\n${k.hoi ? `Câu mẫu gần nhất: ${k.hoi}\n` : ''}\n` +
     `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”`).join('\n')}\n\nNội dung: ${k.tra_loi}\n` +
     (k.luu_y ? `\nLưu ý: ${k.luu_y}\n` : '') + `\n${DISC_NGAN}\nKhi có cháy, gọi ngay 114.`;
 }
@@ -495,9 +618,8 @@ async function taoAnh(t) {
     { f: '400 24px', c: '#46534F', t: `${t.gio} · Mã câu ${t.ma}`, lh: 34, sau: 18 },
     { gach: true },
     { f: '600 24px', c: '#0B5550', t: 'Câu bạn hỏi', lh: 34 },
-    { f: '400 28px', c: '#111816', t: t.q, lh: 40, sau: 14 },
-    { f: '600 24px', c: '#0B5550', t: 'Câu mẫu gần nhất', lh: 34 },
-    { f: '400 28px', c: '#111816', t: k.hoi, lh: 40, sau: 22 },
+    { f: '400 28px', c: '#111816', t: t.q, lh: 40, sau: k.hoi ? 14 : 22 },
+    ...(k.hoi ? [{ f: '600 24px', c: '#0B5550', t: 'Câu mẫu gần nhất', lh: 34 }, { f: '400 28px', c: '#111816', t: k.hoi, lh: 40, sau: 22 }] : []),
     { f: '600 26px', c: '#0B5550', t: 'Căn cứ', lh: 38 },
   ];
   for (const c of k.can_cu || []) {
@@ -584,6 +706,13 @@ function khiBam(e) {
   if (!b) return;
   const act = b.dataset.act;
   if (act === 'den-faq') { el.faq.scrollIntoView({ behavior: muot(), block: 'start' }); el.loc.focus({ preventScroll: true }); return; }
+  if (act === 'bo-qua-faq') {
+    if (dangHoi || choDongY) return;
+    el.ta.value = cauFaq;
+    khiGo();
+    gui(undefined, true);
+    return;
+  }
   if (!traLoi && act !== 'huy-gy') return;
   if (act === 'anh') luuAnh(traLoi, b);
   else if (act === 'chep') chep(traLoi);
@@ -592,7 +721,15 @@ function khiBam(e) {
     b.textContent = 'Cảm ơn';
     const o = $('#gop-y'); if (o) o.innerHTML = '';
     el.kq.querySelector('[data-act="chua-dung"]')?.setAttribute('aria-expanded', 'false');
-    baoThe(CAM_ON_GY);
+    if (!traLoi.ai) baoThe(CAM_ON_GY);
+    else {
+      const t = traLoi;
+      guiGopY(t, { loai: 'huu-ich', chu: '', email: '', dong_y_email: false }).then((hong) => {
+        if (traLoi !== t) return;
+        if (hong) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Hữu ích'; }
+        baoThe(hong || CAM_ON_GY_AI);
+      });
+    }
   } else if (act === 'chua-dung') moGopY(b);
   else if (act === 'huy-gy') {
     $('#gop-y').innerHTML = '';
@@ -638,6 +775,7 @@ async function khoiDong() {
   el.anhDong.addEventListener('click', () => el.anh.close());
   el.anh.addEventListener('close', () => { if (el.anh.traVe) el.anh.traVe.focus(); });
   document.addEventListener('click', khiBam);
+  window.addEventListener('hashchange', nhanGiayMoi); // mở liên kết mời khi trang đang mở sẵn
   try {
     boTri = taoBoTriHud({
       an: $('.an'), khung: el.anDt, nut: $('#an-dt-nut'), tom: $('#an-dt-tom'), than: $('#an-dt-than'),
@@ -654,6 +792,7 @@ async function khoiDong() {
   const [rf, rm, rt] = await daTai;
   tt = docTrangThai(rt.status === 'fulfilled' ? rt.value : null);
   apDungTrangThai();
+  nhanGiayMoi();
   if (rm.status === 'fulfilled') { mh = rm.value.cau; mhMau = rm.value.mau === true; mhDaTai = true; }
   if (rf.status === 'fulfilled') nhanFaq(rf.value); else hienLoiFaq();
   try { hud?.datVanBan(dsVanBan()); } catch { /* lớp trang trí, lỗi thì bỏ qua */ }

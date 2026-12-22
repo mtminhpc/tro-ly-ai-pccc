@@ -1,0 +1,167 @@
+// Gọi trợ lý AI qua Worker Phục vụ: giấy mời, Turnstile, đọc NDJSON, đổi khuôn kết quả (không đụng nội dung trang).
+// Mọi lỗi ra một `loai`, không ném ra ngoài.
+
+const KHOA_MOI = 'giay_moi';
+const KHUON_MOI = /^[A-Z2-7]{24}$/;
+const KICH_BAN = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+export const CHU_LOAI = {
+  'giay-moi-sai': 'Mã mời không còn dùng được. Liên hệ người đã gửi mã.',
+  'ngoai-gio': 'Trợ lý đang ngoài giờ hoạt động. Mời xem câu hỏi thường gặp.',
+  'tam-ngung': 'Trợ lý đang tạm ngưng. Mời xem câu hỏi thường gặp.',
+  'khong-lien-lac': 'Chưa liên lạc được với trợ lý. Câu hỏi vẫn còn trong ô, anh/chị thử lại sau ít phút.',
+  'qua-nhanh': 'Anh/chị gửi hơi nhanh. Chờ một phút rồi thử lại.',
+  'xac-minh-lai': 'Chưa xác minh được trình duyệt. Anh/chị tải lại trang rồi gửi lại.',
+  'het-luot': 'Anh/chị đã dùng hết lượt hỏi hôm nay. Mời quay lại ngày mai.',
+};
+
+/** '#moi=<mã>' thì lưu rồi gọi xoaHash(); không có thì đọc mã đã lưu. Sai khuôn: null. */
+export function docGiayMoi(diaChiTrang, luu, xoaHash) {
+  const dia = String(diaChiTrang);
+  const i = dia.indexOf('#moi=');
+  if (i >= 0) {
+    const ma = dia.slice(i + 5);
+    xoaHash?.();
+    if (!KHUON_MOI.test(ma)) return null;
+    try { luu?.setItem(KHOA_MOI, ma); } catch { /* trình duyệt chặn lưu: chỉ dùng được trong lần mở này */ }
+    return ma;
+  }
+  try {
+    const ma = luu?.getItem(KHOA_MOI) ?? '';
+    return KHUON_MOI.test(ma) ? ma : null;
+  } catch {
+    return null;
+  }
+}
+
+export function quenGiayMoi(luu) {
+  try { luu?.removeItem(KHOA_MOI); } catch { /* không lưu được thì cũng không có gì để quên */ }
+}
+
+/** Đọc từng dòng NDJSON, gọi khiDong cho mỗi dòng; trả đối tượng cuối có `loai`. */
+export async function docNDJSON(body, khiDong) {
+  let cuoi = null;
+  let du = '';
+  const xet = (dong) => {
+    let o;
+    try { o = JSON.parse(dong); } catch { return; }
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.loai === 'string') cuoi = o;
+    khiDong?.(o);
+  };
+  try {
+    const doc = body.getReader();
+    const giai = new TextDecoder();
+    for (;;) {
+      const { done, value } = await doc.read();
+      du += done ? giai.decode() : giai.decode(value, { stream: true });
+      const ds = du.split('\n');
+      du = ds.pop();
+      ds.forEach(xet);
+      if (done) break;
+    }
+    xet(du);
+  } catch { /* đứt giữa chừng: dùng những gì đã nhận đủ */ }
+  return cuoi ?? { loai: 'khong-lien-lac' };
+}
+
+let daNap = null; // lời hứa nạp api.js, dùng chung; hỏng thì bỏ để lần sau nạp lại
+
+function napKichBan(src) {
+  return new Promise((ok, hong) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => ok();
+    s.onerror = () => { s.remove(); hong(new Error('không tải được Turnstile')); };
+    document.head.appendChild(s);
+  });
+}
+
+/** Xin một mã Turnstile mới. Ném lỗi khi không tải được, bị từ chối hoặc quá hạn. */
+export async function layTurnstile(sitekey, action, { taiKichBan = napKichBan, han = 20000 } = {}) {
+  let hen;
+  let khung = null;
+  let so;
+  let het = false;
+  let daTaiXong = false;
+  const quaHan = new Promise((_, hong) => { hen = setTimeout(() => hong(new Error('Turnstile quá hạn')), han); });
+  const viec = (async () => {
+    daNap ||= Promise.resolve().then(() => taiKichBan(KICH_BAN));
+    await daNap;
+    daTaiXong = true;
+    if (het) return null;
+    khung = document.createElement('div');
+    // nổi ở góc dưới, chỉ hiện khi Turnstile cần người dùng bấm; không đổi bố cục trang
+    Object.assign(khung.style, { position: 'fixed', right: '12px', bottom: '12px', zIndex: '1000' });
+    document.body.appendChild(khung);
+    return new Promise((ok, hong) => {
+      const loi = () => { hong(new Error('Turnstile từ chối')); return true; };
+      so = globalThis.turnstile.render(khung, {
+        sitekey, action, appearance: 'interaction-only', callback: ok, 'error-callback': loi, 'timeout-callback': loi,
+      });
+    });
+  })();
+  try {
+    return await Promise.race([viec, quaHan]);
+  } catch (e) {
+    if (!daTaiXong) daNap = null;
+    throw e;
+  } finally {
+    het = true;
+    clearTimeout(hen);
+    if (so !== undefined) try { globalThis.turnstile.remove(so); } catch { /* đã tự gỡ */ }
+    khung?.remove();
+  }
+}
+
+const guiJSON = (goi, url, than) => goi(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(than) });
+
+export async function hoiAI({ diaChi, sitekey, ma, cau, boQuaFaq, dongY, khiBuoc, layTs = layTurnstile, goi = fetch }) {
+  if (!dongY) return { loai: 'can-dong-y' }; // chưa đồng ý: không nạp Turnstile, không gửi gì
+  let ts;
+  try { ts = await layTs(sitekey, 'hoi'); } catch { return { loai: 'xac-minh-lai' }; }
+  try {
+    const r = await guiJSON(goi, `${diaChi}/hoi`, { cau, ma, dong_y: dongY, bo_qua_faq: boQuaFaq === true, ts });
+    if (r.status !== 200) return { loai: 'khong-lien-lac' };
+    return await docNDJSON(r.body, (o) => { if (typeof o.buoc === 'string') khiBuoc?.(o.buoc); });
+  } catch {
+    return { loai: 'khong-lien-lac' };
+  }
+}
+
+/** Thành công: {ok:true}; còn lại: {loai}. */
+export async function gopYAI({ diaChi, sitekey, ma, than, layTs = layTurnstile, goi = fetch }) {
+  let ts;
+  try { ts = await layTs(sitekey, 'gop-y'); } catch { return { loai: 'xac-minh-lai' }; }
+  try {
+    const r = await guiJSON(goi, `${diaChi}/gop-y`, { ...than, ma, ts });
+    const j = await r.json();
+    if (r.status === 200 && j?.ok === true) return { ok: true };
+    return { loai: r.status === 200 && typeof j?.loai === 'string' ? j.loai : 'khong-lien-lac' };
+  } catch {
+    return { loai: 'khong-lien-lac' };
+  }
+}
+
+const chuoi = (v) => (typeof v === 'string' ? v : '');
+const mang = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+
+function tenVanBan(c) {
+  if (chuoi(c.van_ban)) return c.van_ban;
+  const ten = chuoi(c.ten);
+  const so = chuoi(c.so_hieu);
+  if (!so || ten.includes(so)) return ten;
+  return ten ? `${ten} (${so})` : so;
+}
+
+/** Đổi kết quả của máy sang khuôn mà thẻ trả lời đang dùng. */
+export function doiKetQua(r) {
+  return {
+    hoi: null,
+    tra_loi: chuoi(r?.noi_dung),
+    luu_y: chuoi(r?.luu_y),
+    can_cu: mang(r?.can_cu).map((c) => ({ ma_van_ban: '', van_ban: tenVanBan(c), vi_tri: chuoi(c.vi_tri), trich: chuoi(c.trich) })),
+    tham_khao: mang(r?.tham_khao).map((t) => ({ nguon: chuoi(t.nguon), ten: chuoi(t.ten), ngay: chuoi(t.ngay), link: chuoi(t.link) })),
+    con_lai: Number.isInteger(r?.con_lai) ? r.con_lai : null,
+  };
+}
