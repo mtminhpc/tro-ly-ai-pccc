@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-16T21:16:52+07:00",
+ "cap_nhat": "2026-12-23T00:54:40+07:00",
  "van_ban": [
   {
    "so_hieu": "40/2026/QH16",
@@ -366,6 +366,19 @@
    "linh_vuc": "PCCC",
    "ma_van_ban": "nd-68-2025",
    "ngay_hieu_luc_iso": "2025-05-02"
+  },
+  {
+   "so_hieu": "62/2025/NĐ-CP",
+   "loai": "Nghị định",
+   "co_quan": "Chính phủ",
+   "ngay_ban_hanh": "04/03/2025",
+   "ngay_hieu_luc": "04/03/2025",
+   "mo_ta": "Quy định chi tiết thi hành Luật Điện lực về bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực (Điều 21, 22: an toàn sử dụng điện cho sinh hoạt, dịch vụ)",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "Lĩnh vực khác — phần liên quan phòng cháy: Điều 21, 22 (an toàn sử dụng điện cho sinh hoạt, dịch vụ); Điều 24 Luật 55/2024/QH15 yêu cầu chấp hành quy định của pháp luật về điện lực",
+   "linh_vuc": "Lĩnh vực khác",
+   "ma_van_ban": "nd-62-2025",
+   "ngay_hieu_luc_iso": "2025-03-04"
   },
   {
    "so_hieu": "161/2024/NĐ-CP",
@@ -950,6 +963,20 @@
    "linh_vuc": "PCCC",
    "ma_van_ban": "nq-57-2026-hdnd-hcm",
    "ngay_hieu_luc_iso": "2026-10-01"
+  },
+  {
+   "so_hieu": "66.18/2026/NQ-CP",
+   "loai": "Nghị quyết",
+   "co_quan": "Chính phủ",
+   "ngay_ban_hanh": "18/05/2026",
+   "ngay_hieu_luc": "01/07/2026",
+   "mo_ta": "Phân quyền, cắt giảm, đơn giản hóa thủ tục hành chính, điều kiện kinh doanh. Phần phòng cháy, chữa cháy ở phần C Mục 2 Phụ lục I.1: cơ quan Công an không còn kiểm tra công tác nghiệm thu về phòng cháy và chữa cháy (chủ đầu tư vẫn phải tự tổ chức nghiệm thu và chịu trách nhiệm trước khi đưa công trình vào sử dụng; việc kiểm tra của cơ quan chuyên môn về xây dựng, cơ quan đăng kiểm, nếu thuộc diện, không bị bỏ theo Nghị quyết này); không còn thủ tục phục hồi hoạt động (cơ sở bị đình chỉ vẫn phải khắc phục xong vi phạm mới được hoạt động trở lại); đơn giản hồ sơ thẩm định thiết kế và hồ sơ cấp giấy phép lưu thông phương tiện",
+   "trang_thai": "CON-HIEU-LUC",
+   "nhan_canh_bao": "CÓ THỜI HẠN: từ 01/07/2026 đến hết 28/02/2027 (một số phần ngoài phòng cháy, chữa cháy từ 20/05/2026); nội dung nào đã có văn bản mới quy định thì theo văn bản mới (khoản 4 Điều 7). Về nghiệm thu và hồ sơ thẩm định thiết kế phòng cháy, chữa cháy: đọc cùng Nghị định 347/2026/NĐ-CP (hiệu lực 15/09/2026). Việc cơ quan Công an thôi kiểm tra công tác nghiệm thu và việc bỏ thủ tục phục hồi hoạt động được Luật 42/2026/QH16 quy định tiếp từ 01/03/2027, không quay lại thủ tục cũ. Hồ sơ cấp giấy phép lưu thông phương tiện: áp dụng đến hết 28/02/2027; Mẫu số PC20 nêu trong phần này đã bị bãi bỏ từ 15/09/2026, chưa thấy mẫu thay thế: hỏi cơ quan cấp phép trước khi nộp hồ sơ",
+   "linh_vuc": "PCCC",
+   "ma_van_ban": "nq-66-18-2026",
+   "ngay_hieu_luc_iso": "2026-07-01",
+   "ngay_het_hieu_luc_iso": "2027-02-28"
   },
   {
    "so_hieu": "95/2026/VBHN-TT-BXD (hợp nhất QCVN 04:2021/BXD)",

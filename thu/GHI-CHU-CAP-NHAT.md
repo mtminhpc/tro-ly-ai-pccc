@@ -1,5 +1,8 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## TL3 — cập nhật danh mục 23/12/2026
+- Danh mục 70 văn bản, thêm Nghị quyết 66.18/2026/NQ-CP (cắt giảm thủ tục hành chính, có thời hạn) và Nghị định 62/2025/NĐ-CP (an toàn điện).
+
 ## TL3 — cập nhật tối 16/12/2026
 - Chủ đề "Thẩm duyệt, hồ sơ" đổi thành "Thẩm định, hồ sơ" cho đúng cách gọi hiện hành.
 - Căn cứ QCVN 06:2022/BXD ghi rõ đã có Sửa đổi 1:2023 (các mục đang trích không đổi nội dung).
