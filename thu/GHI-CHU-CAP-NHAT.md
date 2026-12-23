@@ -1,5 +1,9 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## TL3 — cập nhật câu hỏi thường gặp 23/12/2026
+- Viết lại 6 câu cho rõ và đủ hơn: nhà trọ có thuộc diện quản lý không, trách nhiệm của chủ trọ và người thuê, nhà trọ trong hẻm nhỏ, diện tích quán ăn thuộc diện quản lý, việc chủ quán ăn phải chuẩn bị, xử phạt khi chưa lắp thiết bị truyền tin báo cháy.
+- Tách riêng trường hợp chủ ở cùng nhà với phòng cho thuê, quán ăn trong nhà ở; thêm căn cứ cho các phần mới.
+
 ## TL3 — cập nhật danh mục 23/12/2026
 - Danh mục 70 văn bản, thêm Nghị quyết 66.18/2026/NQ-CP (cắt giảm thủ tục hành chính, có thời hạn) và Nghị định 62/2025/NĐ-CP (an toàn điện).
 - Sửa ghi chú của Luật 55/2024/QH15, Luật 42/2026/QH16 và Nghị định 105/2025/NĐ-CP: báo cháy vẫn gọi 114 cho đến khi cơ quan nhà nước thông báo số khác; nêu rõ thủ tục đã thôi thực hiện từ 01/07/2026 theo Nghị quyết 66.18/2026/NQ-CP.

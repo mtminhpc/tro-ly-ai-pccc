@@ -1,12 +1,12 @@
 {
  "phien_ban": "TL3",
- "cap_nhat": "2026-12-16",
+ "cap_nhat": "2026-12-23",
  "cau": [
   {
    "ma": "F01",
    "chu_de": "nha-tro",
    "hoi": "Tôi có dãy phòng trọ cho thuê. Nhà trọ có thuộc diện cơ sở quản lý về phòng cháy, chữa cháy không?",
-   "tra_loi": "Nhà trọ là cơ sở dịch vụ lưu trú; cao từ 2 tầng trở lên hoặc tổng diện tích sàn từ 50 m² trở lên thuộc diện quản lý về PCCC; chủ nhà phải có nội quy, phương tiện chữa cháy, phương án chữa cháy, hồ sơ PCCC và thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027. Nhà cao từ 3 tầng trở lên hoặc sàn từ 500 m² trở lên còn thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nhà trọ nhỏ hơn vẫn phải bảo đảm điều kiện an toàn về phòng cháy, điều kiện về chữa cháy, thoát nạn như nhà ở.",
+   "tra_loi": "Có, nếu nhà trọ cao từ 2 tầng trở lên hoặc tổng diện tích sàn từ 50 m² trở lên. Mức này tính theo loại cơ sở dịch vụ lưu trú, như Cục Cảnh sát PCCC và CNCH đã trả lời về một nhà trọ 4 tầng. Khi thuộc diện quản lý, chủ trọ phải có nội quy, phương tiện chữa cháy, phương án chữa cháy, hồ sơ PCCC và lắp thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027. Từ 3 tầng hoặc 500 m² sàn trở lên, nhà trọ còn thuộc nhóm có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nếu chủ ở ngay trong căn nhà đó và chỉ cho thuê một phần thì tính là nhà ở kết hợp kinh doanh: thuộc diện quản lý khi tổng diện tích cho thuê, kinh doanh từ 50 m² trở lên; từ 200 m² trở lên thì vào nhóm nguy hiểm cháy, nổ và phải mua bảo hiểm. Nhỏ hơn các mức này vẫn phải bảo đảm an toàn phòng cháy, có phương tiện chữa cháy và lối thoát nạn.",
    "can_cu": [
     {
      "ma_van_ban": "nd-105-2025",
@@ -55,15 +55,33 @@
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Phụ lục VII mục 17",
      "trich": "Khách sạn, nhà khách, nhà nghỉ, cơ sở nghỉ dưỡng, cơ sở dịch vụ lưu trú khác cao từ 3 tầng trở lên hoặc có tổng diện tích sàn từ 500 m² trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 32",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục II STT 46",
+     "trich": "Có tổng diện tích phục vụ sản xuất, kinh doanh từ 200 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục VII mục 44",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 200 m2 trở lên"
     }
    ],
-   "luu_y": "Danh mục cơ sở không ghi riêng tên \"nhà trọ\"; nhà trọ được xếp vào \"cơ sở dịch vụ lưu trú khác\" (mục 14 Phụ lục I NĐ 105/2025). Khi thiết kế, QCVN 06:2022/BXD cũng xếp nhà trọ cùng nhóm với khách sạn, nhà nghỉ (nhóm F1.2)."
+   "luu_y": "Danh mục cơ sở không ghi riêng tên \"nhà trọ\"; cách xếp này theo mục 14 Phụ lục I NĐ 105/2025 và câu trả lời công dân của Cục số 731 ngày 30/12/2025 (về một nhà trọ 4 tầng). Trường hợp chủ ở cùng nhà: câu trả lời số 128 ngày 29/07/2025. Khi thiết kế, QCVN 06:2022/BXD cũng xếp nhà trọ cùng nhóm với khách sạn, nhà nghỉ (nhóm F1.2)."
   },
   {
    "ma": "F02",
    "chu_de": "nha-tro",
    "hoi": "Chủ nhà trọ và người thuê trọ, ai chịu trách nhiệm về phòng cháy, chữa cháy?",
-   "tra_loi": "Cả hai đều có trách nhiệm. Người cho thuê phải tuyên truyền, đôn đốc, nhắc nhở người thuê thực hiện quy định PCCC. Người thuê có trách nhiệm như chủ hộ đang ở, trừ khi hai bên có thỏa thuận khác: bố trí bếp, nơi thờ cúng an toàn; giữ lối thoát nạn; thường xuyên tự kiểm tra, khắc phục nguy cơ cháy, nổ. Người thuê vi phạm cũng bị xử phạt tương ứng với trách nhiệm của mình.",
+   "tra_loi": "Cả hai, mỗi người một phần. Nhà trọ thuộc diện quản lý về PCCC thì chủ trọ (hoặc người được giao trực tiếp quản lý) là người đứng đầu cơ sở, phải lo nội quy, phương tiện chữa cháy, phương án chữa cháy, hồ sơ, thiết bị truyền tin báo cháy và lối thoát nạn chung. Nhà trọ lớn hay nhỏ, chủ trọ đều phải tuyên truyền, nhắc nhở người thuê thực hiện quy định PCCC. Người thuê phải chấp hành nội quy; dùng lửa, điện, bếp, nơi thờ cúng an toàn; giữ lối thoát nạn; tự kiểm tra, khắc phục nguy cơ cháy, nổ trong phòng mình. Người thuê vi phạm cũng bị xử phạt tương ứng với trách nhiệm của mình.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -88,9 +106,33 @@
      "van_ban": "NĐ 69/2026/NĐ-CP",
      "vi_tri": "Điều 2 (bổ sung khoản 7 Điều 3 NĐ 106/2025)",
      "trich": "tổ chức, cá nhân thuê, mượn, ở nhờ nhà ở sẽ bị xử phạt đối với các hành vi vi phạm hành chính quy định tại Nghị định này tương ứng với trách nhiệm"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 2 khoản 11",
+     "trich": "người đại diện theo pháp luật của cơ sở hoặc người được giao trực tiếp quản lý cơ sở"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 3",
+     "trich": "Ban hành hoặc tham mưu người có thẩm quyền ban hành nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ … Xây dựng, tổ chức thực tập phương án chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Lập, quản lý hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ thuộc phạm vi quản lý"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 7 điểm a",
+     "trich": "Chấp hành quy định, nội quy, biện pháp, yêu cầu về phòng cháy, chữa cháy, cứu nạn, cứu hộ của cơ quan, tổ chức"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1 điểm a",
+     "trich": "Có nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ phù hợp với từng loại hình cơ sở"
     }
    ],
-   "luu_y": "Nên ghi rõ trách nhiệm PCCC trong hợp đồng thuê. Nếu nhà trọ thuộc diện cơ sở quản lý về PCCC thì chủ nhà còn có trách nhiệm của người đứng đầu cơ sở."
+   "luu_y": "Nên ghi rõ trách nhiệm PCCC trong hợp đồng thuê. Hai bên có thể thỏa thuận chia việc (điểm b khoản 8 Điều 8 Luật 55/2024/QH15), nhưng chủ trọ vẫn giữ trách nhiệm của người đứng đầu cơ sở và người thuê vẫn giữ nghĩa vụ của cá nhân (khoản 3, khoản 7 Điều 8). Nếu có người thuê cả căn nhà để trực tiếp quản lý, kinh doanh thì người đó là người đứng đầu cơ sở (câu trả lời công dân của Cục Cảnh sát PCCC và CNCH số 1531, tháng 7/2026, về một căn nhà cho ngân hàng thuê)."
   },
   {
    "ma": "F03",
@@ -123,7 +165,7 @@
    "ma": "F04",
    "chu_de": "nha-tro",
    "hoi": "Nhà trọ trong hẻm nhỏ, xe chữa cháy không vào được thì phải trang bị gì?",
-   "tra_loi": "Tại thành phố trực thuộc trung ương như TP.HCM, nhà ở thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy phải có bình chữa cháy và thiết bị truyền tin báo cháy. Bình chữa cháy do chủ nhà tự trang bị. Thiết bị truyền tin báo cháy do Ủy ban nhân dân thành phố bảo đảm kinh phí trang bị, hoàn thành chậm nhất ngày 01/7/2027; chủ hộ tự chi trả chi phí duy trì hoạt động thiết bị. Danh sách khu vực này thành phố phải công bố chậm nhất ngày 01/01/2026.",
+   "tra_loi": "Tùy nhà trọ có thuộc diện quản lý về PCCC hay không. Nếu thuộc diện (thường là từ 2 tầng hoặc 50 m² sàn trở lên), dù ở trong hẻm, chủ trọ phải tự trang bị phương tiện chữa cháy; tự lắp, kết nối thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027 và trả chi phí duy trì thiết bị này. Nếu chưa thuộc diện mà nhà nằm trong khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước chữa cháy của thành phố trực thuộc trung ương như TP.HCM, nhà phải có bình chữa cháy (chủ nhà tự trang bị) và thiết bị truyền tin báo cháy (thành phố bảo đảm kinh phí trang bị, chậm nhất ngày 01/7/2027; chủ nhà trả chi phí duy trì).",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -142,15 +184,45 @@
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Điều 25 khoản 1 điểm c",
      "trich": "Chủ hộ gia đình có nhà ở tại thành phố trực thuộc trung ương theo quy định tại khoản 5 Điều 20 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ có trách nhiệm duy trì hoạt động và tự chi trả chi phí duy trì hoạt động của thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 14",
+     "trich": "Khách sạn, nhà khách, nhà nghỉ; cơ sở nghỉ dưỡng, cơ sở dịch vụ lưu trú khác cao từ 2 tầng trở lên hoặc có tổng diện tích sàn từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 4",
+     "trich": "Nhà ở trong danh mục cơ sở thuộc diện quản lý về phòng cháy và chữa cháy thực hiện theo quy định tại Điều 23 của Luật này"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 25 khoản 1 điểm b",
+     "trich": "phải trang bị, duy trì hoạt động và tự chi trả chi phí duy trì hoạt động của thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 2",
+     "trich": "Chậm nhất đến ngày 01 tháng 7 năm 2027, người đứng đầu cơ sở thuộc diện quản lý về phòng cháy, chữa cháy thuộc danh mục quy định tại Phụ lục I kèm theo Nghị định này phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Điều 29 khoản 3 (bổ sung khoản 7 Điều 46 NĐ 105/2025)",
+     "trich": "Đối với thành phố được thành lập sau ngày 01 tháng 7 năm 2025 … Trong thời hạn không quá 01 năm, phải hoàn thành việc phân loại, lập và công bố danh sách khu vực, nhà ở thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy … Trong thời hạn không quá 03 năm, phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
     }
    ],
-   "luu_y": "Muốn biết nhà mình có thuộc khu vực này không, hỏi Ủy ban nhân dân hoặc Công an phường, xã. Nếu nhà trọ thuộc diện cơ sở quản lý về PCCC thì chủ cơ sở tự trang bị, kết nối thiết bị truyền tin báo cháy, cũng chậm nhất ngày 01/7/2027 (khoản 2 Điều 27 NĐ 105/2025)."
+   "luu_y": "Muốn biết nhà mình có trong danh sách khu vực này không, hỏi Ủy ban nhân dân hoặc Công an phường, xã (hạn công bố danh sách là ngày 01/01/2026). Chủ ở ngay trong nhà và cho thuê một phần thì thuộc diện quản lý khi diện tích cho thuê, kinh doanh từ 50 m². Thành phố trực thuộc trung ương thành lập sau ngày 01/7/2025 (Đồng Nai, Quảng Ninh, Bắc Ninh) có hạn riêng cho việc của thành phố: không quá 01 năm để công bố danh sách, không quá 03 năm để trang bị thiết bị cho nhà ở trong danh sách, tính từ ngày Quốc hội thông qua nghị quyết thành lập; nhà trọ thuộc diện quản lý vẫn theo hạn 01/7/2027."
   },
   {
    "ma": "F05",
    "chu_de": "quan-an",
    "hoi": "Quán ăn của tôi rộng bao nhiêu thì thuộc diện quản lý về phòng cháy, chữa cháy?",
-   "tra_loi": "Cơ sở kinh doanh dịch vụ ăn uống có tổng diện tích phục vụ kinh doanh từ 100 m² trở lên thuộc diện quản lý về PCCC. Nếu quán nằm trong nhà ở (nhà ở kết hợp kinh doanh) thì ngưỡng là tổng diện tích phục vụ kinh doanh từ 50 m² trở lên. Quán có tổng diện tích sàn từ 300 m² trở lên còn thuộc nhóm cơ sở có nguy hiểm về cháy, nổ. Dưới các ngưỡng này, chủ quán vẫn phải bảo đảm an toàn PCCC.",
+   "tra_loi": "Cơ sở kinh doanh dịch vụ ăn uống có tổng diện tích phục vụ kinh doanh từ 100 m² trở lên thuộc diện quản lý về PCCC. Nếu quán nằm trong nhà ở (nhà ở kết hợp kinh doanh) thì ngưỡng là tổng diện tích phục vụ kinh doanh từ 50 m² trở lên. Quán có tổng diện tích sàn từ 300 m² trở lên (quán trong nhà ở thì từ 200 m² diện tích phục vụ kinh doanh) còn thuộc nhóm cơ sở có nguy hiểm về cháy, nổ. Dưới các ngưỡng này, chủ quán vẫn phải bảo đảm an toàn PCCC.",
    "can_cu": [
     {
      "ma_van_ban": "nd-105-2025",
@@ -169,9 +241,39 @@
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Phụ lục II STT 14",
      "trich": "Cơ sở kinh doanh dịch vụ ăn uống, cơ sở kinh doanh dịch vụ khác theo quy định của pháp luật | Có tổng diện tích sàn từ 3.000 m² trở lên | Có tổng diện tích sàn từ 300 m² đến dưới 3.000 m²"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục II STT 46",
+     "trich": "Có tổng diện tích phục vụ sản xuất, kinh doanh từ 200 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Điều 17 khoản 2 (sửa điểm b khoản 2 Điều 13 NĐ 105/2025)",
+     "trich": "Ủy ban nhân dân cấp tỉnh phân công, phân cấp cơ quan chuyên môn về xây dựng tổ chức kiểm tra"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 13 khoản 2 điểm c",
+     "trich": "Kiểm tra định kỳ 03 năm một lần đối với cơ sở thuộc Phụ lục I, trừ cơ sở có nguy hiểm về cháy, nổ"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Điều 18 (sửa khoản 3 Điều 14 NĐ 105/2025)",
+     "trich": "Cơ quan Công an, cơ quan chuyên môn về xây dựng, Ủy ban nhân dân cấp xã theo phân cấp tổ chức kiểm tra định kỳ đối với cơ sở quy định tại Phụ lục I"
+    },
+    {
+     "ma_van_ban": "nd-347-2026",
+     "van_ban": "NĐ 347/2026/NĐ-CP",
+     "vi_tri": "Điều 19 (bổ sung khoản 8 Điều 14 NĐ 105/2025)",
+     "trich": "cơ quan Công an chủ trì, phối hợp với cơ quan chuyên môn về xây dựng thực hiện kiểm tra"
     }
    ],
-   "luu_y": "Danh mục cơ sở quản lý tính theo diện tích phục vụ kinh doanh; danh mục cơ sở nguy hiểm cháy, nổ tính theo tổng diện tích sàn. Quán thuộc nhóm nguy hiểm cháy, nổ do cơ quan Công an kiểm tra định kỳ; quán thuộc diện quản lý còn lại do Ủy ban nhân dân cấp xã kiểm tra."
+   "luu_y": "Danh mục cơ sở quản lý tính theo diện tích phục vụ kinh doanh; danh mục cơ sở nguy hiểm cháy, nổ tính theo tổng diện tích sàn, riêng nhà ở kết hợp kinh doanh tính theo diện tích phục vụ kinh doanh. Quán thuộc nhóm nguy hiểm cháy, nổ do cơ quan Công an và cơ quan chuyên môn về xây dựng (theo phân công, phân cấp của Ủy ban nhân dân cấp tỉnh) kiểm tra định kỳ, mỗi cơ quan theo nội dung của mình; quán thuộc diện quản lý còn lại do Ủy ban nhân dân cấp xã kiểm tra định kỳ 03 năm một lần."
   },
   {
    "ma": "F06",
@@ -204,7 +306,7 @@
    "ma": "F07",
    "chu_de": "quan-an",
    "hoi": "Quán ăn thuộc diện quản lý về PCCC thì chủ quán phải chuẩn bị những gì?",
-   "tra_loi": "Chủ quán (người đứng đầu cơ sở) phải: có nội quy PCCC; trang bị phương tiện chữa cháy theo quy định; trang bị thiết bị truyền tin báo cháy kết nối hệ thống Cơ sở dữ liệu về PCCC; có phương án chữa cháy, cứu nạn, cứu hộ do chủ quán tự xây dựng, phê duyệt theo Mẫu số PC06; phân công người làm nhiệm vụ PCCC; lập, quản lý hồ sơ PCCC. Thiết bị truyền tin báo cháy phải hoàn thành chậm nhất ngày 01/7/2027.",
+   "tra_loi": "Chủ quán (người đứng đầu cơ sở) phải: có nội quy PCCC; trang bị phương tiện chữa cháy theo quy định; có phương án chữa cháy, cứu nạn, cứu hộ tự xây dựng, phê duyệt theo Mẫu số PC06 và tổ chức thực tập ít nhất mỗi năm một lần; thành lập Đội PCCC và CNCH cơ sở nếu có từ 20 người thường xuyên làm việc trở lên, dưới 20 người thì phân công người làm nhiệm vụ PCCC bằng văn bản; chủ quán và người làm nhiệm vụ này phải được huấn luyện nghiệp vụ; tự kiểm tra và lập, quản lý hồ sơ PCCC; trang bị, kết nối thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027 và khai báo dữ liệu của quán trong không quá 03 ngày sau khi kết nối. Quán có tổng diện tích sàn từ 300 m² trở lên (quán trong nhà ở: từ 200 m² diện tích phục vụ kinh doanh) còn phải mua bảo hiểm cháy, nổ bắt buộc.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -229,6 +331,60 @@
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Điều 27 khoản 2",
      "trich": "Chậm nhất đến ngày 01 tháng 7 năm 2027, người đứng đầu cơ sở thuộc diện quản lý về phòng cháy, chữa cháy thuộc danh mục quy định tại Phụ lục I kèm theo Nghị định này phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 20 khoản 2",
+     "trich": "có từ 20 người thường xuyên làm việc trở lên phải thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở … Cơ sở có dưới 20 người thường xuyên làm việc tại cơ sở thì không yêu cầu thành lập Đội phòng cháy, chữa cháy và cứu nạn, cứu hộ cơ sở nhưng phải phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ bằng văn bản"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 3 điểm a, điểm đ",
+     "trich": "tổ chức huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ cho các đối tượng thuộc phạm vi quản lý … Xây dựng, tổ chức thực tập phương án chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 45 khoản 1 điểm c",
+     "trich": "Đối tượng được huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ bao gồm … Người đứng đầu cơ sở"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 16 khoản 1",
+     "trich": "Thực tập định kỳ ít nhất một lần trong năm"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 1 điểm g",
+     "trich": "Biên bản tự kiểm tra về phòng cháy, chữa cháy của cơ sở"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 13 khoản 2 điểm đ",
+     "trich": "Người đứng đầu cơ sở tự tổ chức kiểm tra thường xuyên, định kỳ đối với cơ sở thuộc phạm vi quản lý"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 26 khoản 2 điểm a",
+     "trich": "Việc khai báo lần đầu được thực hiện trong thời gian không quá 03 ngày từ ngày cơ sở hoàn thành việc trang bị, kết nối thiết bị truyền tin báo cháy"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục VII mục 12",
+     "trich": "Cơ sở kinh doanh dịch vụ ăn uống, cơ sở kinh doanh dịch vụ khác theo quy định của pháp luật có tổng diện tích sàn từ 300 m² trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục VII mục 44",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 200 m2 trở lên"
     }
    ],
    "luu_y": "Thành phần hồ sơ PCCC của cơ sở xem Điều 4 NĐ 105/2025 (điểm c khoản 1 đã được NĐ 347/2026 sửa). Quán thuộc nhóm nguy hiểm cháy, nổ còn có phương án chữa cháy do cơ quan Công an xây dựng."
@@ -863,7 +1019,7 @@
    "ma": "F26",
    "chu_de": "xu-phat",
    "hoi": "Cơ sở chưa lắp thiết bị truyền tin báo cháy hoặc chưa khai báo dữ liệu PCCC có bị phạt không?",
-   "tra_loi": "Cơ sở thuộc diện quản lý về PCCC trang bị, kết nối thiết bị truyền tin báo cháy theo lộ trình, hạn cuối là ngày 01/7/2027; trước ngày này chưa quá hạn. Từ ngày đó, cơ sở chưa trang bị hoặc chưa kết nối thiết bị truyền tin báo cháy bị phạt từ 20.000.000 đồng đến 30.000.000 đồng. Sau khi lắp xong, cơ sở phải khai báo thông tin lần đầu trong không quá 03 ngày; không khai báo bị phạt từ 5.000.000 đồng đến 10.000.000 đồng. Đây là mức cho cá nhân; tổ chức gấp 02 lần.",
+   "tra_loi": "Cơ sở thuộc diện quản lý về PCCC trang bị, kết nối thiết bị truyền tin báo cháy theo lộ trình, hạn cuối là ngày 01/7/2027; trước ngày này chưa quá hạn. Sau ngày đó, cơ sở chưa trang bị hoặc chưa kết nối thiết bị truyền tin báo cháy bị phạt từ 20.000.000 đồng đến 30.000.000 đồng. Sau khi lắp xong, cơ sở phải khai báo thông tin lần đầu trong không quá 03 ngày; không khai báo bị phạt từ 5.000.000 đồng đến 10.000.000 đồng. Đây là mức cho cá nhân, hộ gia đình, hộ kinh doanh; tổ chức gấp 02 lần.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -900,6 +1056,12 @@
      "van_ban": "NĐ 106/2025/NĐ-CP",
      "vi_tri": "Điều 4 khoản 1",
      "trich": "Đối với tổ chức có cùng hành vi vi phạm, mức phạt tiền gấp 02 lần mức phạt tiền đối với cá nhân"
+    },
+    {
+     "ma_van_ban": "nd-106-2025",
+     "van_ban": "NĐ 106/2025/NĐ-CP",
+     "vi_tri": "Điều 4 khoản 3",
+     "trich": "Hộ gia đình, hộ kinh doanh, cộng đồng dân cư vi phạm các quy định của Nghị định này bị áp dụng mức phạt tiền đối với cá nhân"
     }
    ],
    "luu_y": "Người đứng đầu cơ sở tự chi trả chi phí duy trì hoạt động của thiết bị truyền tin báo cháy (điểm b khoản 1 Điều 25 NĐ 105/2025). Mức phạt cụ thể do người có thẩm quyền quyết định trong khung."
