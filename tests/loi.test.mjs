@@ -19,6 +19,12 @@ test('lamSach bỏ ký tự vô hình và cắt 400', () => {
   assert.equal(lamSach('x'.repeat(5000)).length, 400);
 });
 
+test('lamSach cắt đúng giữa một biểu tượng thì bỏ luôn biểu tượng, không để nửa ký tự', () => {
+  assert.equal(lamSach('x'.repeat(399) + '😀'), 'x'.repeat(399)); // máy từ chối nửa ký tự, gửi lại bao nhiêu lần cũng vậy
+  assert.equal(lamSach('x'.repeat(398) + '😀y'), 'x'.repeat(398) + '😀');
+  assert.equal(lamSach('ệ'.repeat(600), 500), 'ệ'.repeat(500));
+});
+
 test('coSoCaNhan bắt CCCD và số điện thoại', () => {
   for (const s of ['079123456789', '0912 345 678', '+84912345678', '0912.345.678', 'NĐ 136/2020 gọi 0912345678'])
     assert.equal(coSoCaNhan(s), true, s);

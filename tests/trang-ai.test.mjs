@@ -336,6 +336,9 @@ test('nhãn hiệu lực của căn cứ: hiện trong khung trích, bản sao c
 
 const DO = 'Có căn cứ đã được sửa đổi nhưng kho chưa có nội dung mới. Bấm vào căn cứ để xem, và đối chiếu văn bản đang có hiệu lực trước khi áp dụng.';
 const VANG = 'Có căn cứ kèm ghi chú sửa đổi hoặc điều kiện áp dụng. Bấm vào căn cứ để xem.';
+// Bản sao chép và ảnh không bấm được nên dùng câu khác
+const DO_IN = 'Có căn cứ đã được sửa đổi nhưng kho chưa có nội dung mới. Xem ghi chú ở phần căn cứ, và đối chiếu văn bản đang có hiệu lực trước khi áp dụng.';
+const VANG_IN = 'Có căn cứ kèm ghi chú sửa đổi hoặc điều kiện áp dụng. Xem ghi chú ở phần căn cứ.';
 const CU = 'khoản 1 được sửa theo Điều 2, từ 01/07/2026; kho chưa có chữ mới, chữ ở đây có thể không còn đúng';
 const cc = (them) => ({ ten: 'Luật PCCC', vi_tri: 'Điều 1', trich: 'T', ...them });
 for (const [ten, canCu, lop, chu, coGhiChu] of [
@@ -359,11 +362,13 @@ for (const [ten, canCu, lop, chu, coGhiChu] of [
     t.bam('chep');
     t.bam('anh');
     await cho(() => t.$('#anh').open, 'mở ảnh');
-    assert.equal(chep.split(chu).length, 2);
-    assert.ok(chep.indexOf('Căn cứ:') < chep.indexOf(chu) && chep.indexOf(chu) < chep.indexOf('Nội dung:'));
-    const dau = chuVe.indexOf(chu); // ảnh vẽ một lượt, mỗi dòng một lần
+    const chuIn = chu === DO ? DO_IN : VANG_IN;
+    assert.equal(chep.split(chuIn).length, 2);
+    assert.ok(chep.indexOf('Căn cứ:') < chep.indexOf(chuIn) && chep.indexOf(chuIn) < chep.indexOf('Nội dung:'));
+    assert.doesNotMatch(chep + chuVe.join('\n'), /Bấm vào/);
+    const dau = chuVe.indexOf(chuIn); // ảnh vẽ một lượt, mỗi dòng một lần
     assert.ok(chuVe.indexOf('Căn cứ') < dau && dau < chuVe.indexOf('Nội dung'));
-    assert.equal(chuVe.lastIndexOf(chu), dau);
+    assert.equal(chuVe.lastIndexOf(chuIn), dau);
   });
 }
 
@@ -436,4 +441,80 @@ test('faq.json không tải được: thẻ câu thường gặp của AI không
   await cho(() => t.gui.length === 2, 'gọi máy');
   await t.xong();
   assert.doesNotMatch(t.$('#ket-qua').innerHTML, /Đã duyệt/);
+});
+
+/** Phông tải khi nào ca thử cho phép, để đứng lại ở lúc đang tạo ảnh. */
+function giuPhong() {
+  let tha;
+  const cho = new Promise((r) => { tha = r; });
+  document.fonts = { load: () => cho };
+  return tha;
+}
+
+test('Lưu ảnh: trong lúc chờ phông nút ghi "Đang tạo ảnh…", xong thì trở lại', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  const tha = giuPhong();
+  const b = Object.assign(nut(), { dataset: { act: 'anh' }, textContent: 'Lưu ảnh' });
+  t.bam('anh', b);
+  assert.deepEqual([b.textContent, b.disabled, t.$('#anh').open], ['Đang tạo ảnh…', true, false]);
+  tha();
+  await cho(() => t.$('#anh').open, 'mở ảnh');
+  assert.deepEqual([b.textContent, b.disabled], ['Lưu ảnh', false]);
+});
+
+test('Lưu ảnh: gửi câu khác hoặc bấm "Hỏi câu khác" trong lúc chờ thì ảnh câu cũ không bật lên', async () => {
+  for (const doi of [async (t) => { await t.hoi('Câu hai'); await cho(() => t.gui.length === 2, 'gửi câu hai'); }, async (t) => t.bam('hoi-tiep')]) {
+    const t = await thu({ traLoi: [TOT] });
+    const tha = giuPhong();
+    const b = t.bam('anh');
+    await doi(t);
+    tha();
+    await cho(() => !b.disabled, 'tạo ảnh xong');
+    assert.equal(t.$('#anh').open, false);
+  }
+});
+
+const moGopY = (t) => { t.bam('chua-dung'); return t.$('#gop-y').querySelector('form'); };
+
+test('góp ý: gõ được đủ 500 ký tự, bộ đếm đúng, gửi đi nguyên vẹn', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  const f = moGopY(t);
+  const nd = f.querySelector('#gy-nd');
+  nd.value = 'ệ'.repeat(520);
+  nd.phat('input');
+  assert.equal(nd.value.length, 500);
+  assert.equal(f.querySelector('#gy-dem').textContent, '500/500 ký tự');
+  f.phat('submit');
+  await cho(() => t.gui.length === 2, 'gửi góp ý');
+  assert.equal(t.gui[1][1].chu, 'ệ'.repeat(500));
+});
+
+test('góp ý: email máy không nhận thì báo ngay ở ô, không gửi; email máy nhận thì gửi', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  const f = moGopY(t);
+  f.querySelector('#gy-nd').value = 'Sai điều khoản';
+  f.querySelector('#gy-dy').checked = true;
+  for (const em of ['a&b@x.com', "o'brien@x.com", 'a@x', 'a@x..com', `${'a'.repeat(65)}@x.com`]) {
+    f.querySelector('#gy-em').value = em;
+    f.querySelector('.gy-e').textContent = '';
+    f.phat('submit');
+    assert.match(f.querySelector('.gy-e').textContent, /Email chưa đúng dạng/, em);
+  }
+  assert.equal(t.gui.length, 1);
+  f.querySelector('#gy-em').value = 'nguyen.an+pccc@thu.example.vn';
+  f.phat('submit');
+  await cho(() => t.gui.length === 2, 'gửi góp ý');
+  assert.equal(t.gui[1][1].email, 'nguyen.an+pccc@thu.example.vn');
+});
+
+test('góp ý hết lượt: báo mai gửi lại, không nói về lượt hỏi, chữ còn nguyên', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  const cu = globalThis.fetch;
+  globalThis.fetch = async (u, o) => (u.endsWith('/gop-y') ? new Response('{"loai":"het-luot","noi_dung":""}') : cu(u, o));
+  const f = moGopY(t);
+  f.querySelector('#gy-nd').value = 'Sai điều khoản';
+  f.phat('submit');
+  await cho(() => f.querySelector('.gy-e').textContent, 'câu báo góp ý');
+  assert.equal(f.querySelector('.gy-e').textContent, 'Hôm nay anh/chị đã gửi đủ số góp ý. Mời gửi lại vào ngày mai.');
+  assert.equal(f.querySelector('#gy-nd').value, 'Sai điều khoản');
 });

@@ -45,6 +45,9 @@ const CAM_ON_GY_AI = 'Cảm ơn. Góp ý đã được ghi nhận.';
 // Nhãn ở đầu trang và trên ảnh khi câu trả lời do AI thật soạn; câu mẫu vẫn theo tinh_trang của trang-thai.json
 const NHAN_AI = 'Thử nghiệm kín, câu trả lời do AI soạn, cần đối chiếu văn bản gốc';
 const LOI_GY = 'Chưa gửi được góp ý. Thử lại sau ít phút.';
+const HET_LUOT_GY = 'Hôm nay anh/chị đã gửi đủ số góp ý. Mời gửi lại vào ngày mai.'; // câu het-luot của CHU_LOAI nói về lượt hỏi
+// Cùng khuôn với máy (_EMAIL trong tra_loi/may_chu.py): nhận rộng hơn thì máy bỏ cả góp ý mà người gửi không biết vì sao
+const KHUON_EMAIL = /^[\p{L}\p{N}_.+-]{1,64}@[\p{L}\p{N}_-]{1,63}(?:\.[\p{L}\p{N}_-]{1,63}){1,4}$/u;
 // Bước máy báo về -> [vị trí trong khung chờ, khoá nhật ký]
 const BUOC_AI = { tim: [0, 'tim'], soan: [1, 'soan'], soat: [2, 'kiem'] };
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.8 3.8 7.2-8.3"/></svg>';
@@ -532,6 +535,7 @@ async function guiGopY(t, than) {
   const r = await gopYAI({ diaChi: tt.diaChiAI, sitekey: tt.khoaTurnstile, ma: maMoi, than: { ma_cau: t.ma, ...than } });
   if (r.ok) return '';
   if (r.loai === 'giay-moi-sai') quenGiayMoi(luu);
+  if (r.loai === 'het-luot') return HET_LUOT_GY;
   return r.loai !== 'khong-lien-lac' && Object.hasOwn(CHU_LOAI, r.loai) ? CHU_LOAI[r.loai] : LOI_GY;
 }
 function moGopY(nut) {
@@ -551,7 +555,7 @@ function moGopY(nut) {
     '</form>';
   const f = o.querySelector('form'), nd = f.querySelector('#gy-nd');
   nd.addEventListener('input', () => {
-    const s = lamSach(nd.value).slice(0, 500);
+    const s = lamSach(nd.value, 500);
     if (s !== nd.value) nd.value = s;
     f.querySelector('#gy-dem').textContent = `${s.length}/500 ký tự`;
   });
@@ -564,7 +568,7 @@ function moGopY(nut) {
     const dongY = f.querySelector('#gy-dy').checked;
     let m = '';
     if (!noiDung) m = 'Hãy ghi chỗ nào chưa đúng.';
-    else if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) m = 'Email chưa đúng dạng. Sửa lại hoặc để trống.';
+    else if (em && !KHUON_EMAIL.test(em)) m = 'Email chưa đúng dạng. Sửa lại hoặc để trống.';
     else if (em && !dongY) m = 'Muốn để lại email thì đánh dấu ô đồng ý, hoặc xoá email.';
     if (m) { loi.textContent = m; loi.hidden = false; return; }
     const t = traLoi;
@@ -591,7 +595,7 @@ function chuThuong(t) {
   const k = t.kq;
   const cb = canhBaoCanCu(k.can_cu);
   return `${TEN_TRANG}\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\n${k.hoi ? `Câu mẫu gần nhất: ${k.hoi}\n` : ''}\n` +
-    `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”${dongHieuLuc(c).map((d) => `\n  ${d}`).join('')}`).join('\n')}${cb ? `\n\n${cb.chu}` : ''}\n\nNội dung: ${k.tra_loi}\n` +
+    `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”${dongHieuLuc(c).map((d) => `\n  ${d}`).join('')}`).join('\n')}${cb ? `\n\n${cb.chuIn}` : ''}\n\nNội dung: ${k.tra_loi}\n` +
     (k.luu_y ? `\nLưu ý: ${k.luu_y}\n` : '') + (k.ngay_kho ? `\n${dongKho(k)}\n` : '') + `\n${DISC_NGAN}\nKhi có cháy, gọi ngay 114.`;
 }
 function chep(t) {
@@ -653,7 +657,7 @@ async function taoAnh(t) {
     for (const d of dongHieuLuc(c)) khoi.push({ f: '600 24px', c: '#8A2E05', t: d, lh: 34, lui: 24, sau: 10 });
   }
   const cb = canhBaoCanCu(k.can_cu);
-  if (cb) khoi.push({ f: '600 26px', c: cb.nang ? '#7F1D1D' : '#4A3408', t: cb.chu, lh: 38, truoc: 6, sau: 8 });
+  if (cb) khoi.push({ f: '600 26px', c: cb.nang ? '#7F1D1D' : '#4A3408', t: cb.chuIn, lh: 38, truoc: 6, sau: 8 });
   khoi.push({ f: '600 26px', c: '#0B5550', t: 'Nội dung', lh: 38, truoc: 12 });
   khoi.push({ f: '400 28px', c: '#111816', t: k.tra_loi, lh: 42, sau: 12 });
   if (k.luu_y) {
@@ -702,8 +706,10 @@ async function taoAnh(t) {
 }
 async function luuAnh(t, nut) {
   nut.disabled = true;
+  nut.textContent = 'Đang tạo ảnh…';
   try {
     const blob = await taoAnh(t);
+    if (traLoi !== t) return; // đã sang câu khác: không bật ảnh của câu cũ lên
     if (!blob) throw new Error('không tạo được ảnh');
     if (anhUrl) URL.revokeObjectURL(anhUrl);
     anhUrl = URL.createObjectURL(blob);
@@ -713,9 +719,10 @@ async function luuAnh(t, nut) {
     el.anh.traVe = nut;
     if (el.anh.showModal) el.anh.showModal(); else el.anh.setAttribute('open', '');
   } catch {
-    baoThe('Chưa tạo được ảnh trên trình duyệt này. Có thể dùng nút Sao chép.');
+    if (traLoi === t) baoThe('Chưa tạo được ảnh trên trình duyệt này. Có thể dùng nút Sao chép.');
   } finally {
     nut.disabled = false;
+    nut.textContent = 'Lưu ảnh';
   }
 }
 

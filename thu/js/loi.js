@@ -11,8 +11,9 @@ export function boDau(s) {
     .toLowerCase();
 }
 
-export function lamSach(s) {
-  return String(s ?? '').replace(VO_HINH, '').normalize('NFC').slice(0, 400);
+/** Cắt ở `dai`; cắt trúng giữa một biểu tượng thì bỏ nửa còn lại, vì máy chủ không nhận nửa ký tự. */
+export function lamSach(s, dai = 400) {
+  return String(s ?? '').replace(VO_HINH, '').normalize('NFC').slice(0, dai).replace(/[\uD800-\uDBFF]$/, '');
 }
 
 const SO_HIEU = /[\p{L}\d]*\d+[/:][\p{L}\d/:.\-]*/gu;
