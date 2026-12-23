@@ -128,8 +128,8 @@
     {
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
-     "vi_tri": "Điều 23 khoản 1 điểm a",
-     "trich": "Có nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ phù hợp với từng loại hình cơ sở"
+     "vi_tri": "Điều 23 khoản 1 điểm b, điểm c",
+     "trich": "Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Trang bị thiết bị truyền tin báo cháy kết nối với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy"
     }
    ],
    "luu_y": "Nên ghi rõ trách nhiệm PCCC trong hợp đồng thuê. Hai bên có thể thỏa thuận chia việc (điểm b khoản 8 Điều 8 Luật 55/2024/QH15), nhưng chủ trọ vẫn giữ trách nhiệm của người đứng đầu cơ sở và người thuê vẫn giữ nghĩa vụ của cá nhân (khoản 3, khoản 7 Điều 8). Nếu có người thuê cả căn nhà để trực tiếp quản lý, kinh doanh thì người đó là người đứng đầu cơ sở (câu trả lời công dân của Cục Cảnh sát PCCC và CNCH số 1531, tháng 7/2026, về một căn nhà cho ngân hàng thuê)."
@@ -213,7 +213,7 @@
      "ma_van_ban": "nd-347-2026",
      "van_ban": "NĐ 347/2026/NĐ-CP",
      "vi_tri": "Điều 29 khoản 3 (bổ sung khoản 7 Điều 46 NĐ 105/2025)",
-     "trich": "Đối với thành phố được thành lập sau ngày 01 tháng 7 năm 2025 … Trong thời hạn không quá 01 năm, phải hoàn thành việc phân loại, lập và công bố danh sách khu vực, nhà ở thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy … Trong thời hạn không quá 03 năm, phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
+     "trich": "Đối với thành phố được thành lập sau ngày 01 tháng 7 năm 2025, Ủy ban nhân dân thành phố phải hoàn thành các công việc quy định tại khoản 1 Điều 27 Nghị định này kể từ ngày Quốc hội thông qua Nghị quyết về việc thành lập … Trong thời hạn không quá 01 năm, phải hoàn thành việc phân loại, lập và công bố danh sách khu vực, nhà ở thuộc khu vực không bảo đảm hạ tầng giao thông hoặc nguồn nước phục vụ chữa cháy … Trong thời hạn không quá 03 năm, phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy với hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy đối với nhà ở tại thành phố quy định tại khoản 5 Điều 20"
     }
    ],
    "luu_y": "Muốn biết nhà mình có trong danh sách khu vực này không, hỏi Ủy ban nhân dân hoặc Công an phường, xã (hạn công bố danh sách là ngày 01/01/2026). Chủ ở ngay trong nhà và cho thuê một phần thì thuộc diện quản lý khi diện tích cho thuê, kinh doanh từ 50 m². Thành phố trực thuộc trung ương thành lập sau ngày 01/7/2025 (Đồng Nai, Quảng Ninh, Bắc Ninh) có hạn riêng cho việc của thành phố: không quá 01 năm để công bố danh sách, không quá 03 năm để trang bị thiết bị cho nhà ở trong danh sách, tính từ ngày Quốc hội thông qua nghị quyết thành lập; nhà trọ thuộc diện quản lý vẫn theo hạn 01/7/2027."
@@ -263,14 +263,8 @@
     {
      "ma_van_ban": "nd-347-2026",
      "van_ban": "NĐ 347/2026/NĐ-CP",
-     "vi_tri": "Điều 18 (sửa khoản 3 Điều 14 NĐ 105/2025)",
-     "trich": "Cơ quan Công an, cơ quan chuyên môn về xây dựng, Ủy ban nhân dân cấp xã theo phân cấp tổ chức kiểm tra định kỳ đối với cơ sở quy định tại Phụ lục I"
-    },
-    {
-     "ma_van_ban": "nd-347-2026",
-     "van_ban": "NĐ 347/2026/NĐ-CP",
-     "vi_tri": "Điều 19 (bổ sung khoản 8 Điều 14 NĐ 105/2025)",
-     "trich": "cơ quan Công an chủ trì, phối hợp với cơ quan chuyên môn về xây dựng thực hiện kiểm tra"
+     "vi_tri": "Điều 17 khoản 1 (sửa điểm a khoản 2 Điều 13 NĐ 105/2025)",
+     "trich": "Cơ quan Công an theo phân cấp tổ chức kiểm tra … Kiểm tra định kỳ 01 năm một lần đối với cơ sở thuộc nhóm 1 quy định tại Phụ lục II kèm theo Nghị định này … kiểm tra định kỳ 02 năm một lần đối với cơ sở thuộc nhóm 2 quy định tại Phụ lục II kèm theo Nghị định này"
     }
    ],
    "luu_y": "Danh mục cơ sở quản lý tính theo diện tích phục vụ kinh doanh; danh mục cơ sở nguy hiểm cháy, nổ tính theo tổng diện tích sàn, riêng nhà ở kết hợp kinh doanh tính theo diện tích phục vụ kinh doanh. Quán thuộc nhóm nguy hiểm cháy, nổ do cơ quan Công an và cơ quan chuyên môn về xây dựng (theo phân công, phân cấp của Ủy ban nhân dân cấp tỉnh) kiểm tra định kỳ, mỗi cơ quan theo nội dung của mình; quán thuộc diện quản lý còn lại do Ủy ban nhân dân cấp xã kiểm tra định kỳ 03 năm một lần."
@@ -321,12 +315,6 @@
      "trich": "Phương án chữa cháy, cứu nạn, cứu hộ của cơ sở do người đứng đầu cơ sở tổ chức xây dựng và phê duyệt theo Mẫu số PC06"
     },
     {
-     "ma_van_ban": "luat-55-2024",
-     "van_ban": "Luật 55/2024/QH15",
-     "vi_tri": "Điều 8 khoản 3 điểm g",
-     "trich": "Lập, quản lý hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ thuộc phạm vi quản lý"
-    },
-    {
      "ma_van_ban": "nd-105-2025",
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Điều 27 khoản 2",
@@ -341,8 +329,8 @@
     {
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
-     "vi_tri": "Điều 8 khoản 3 điểm a, điểm đ",
-     "trich": "tổ chức huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ cho các đối tượng thuộc phạm vi quản lý … Xây dựng, tổ chức thực tập phương án chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật"
+     "vi_tri": "Điều 8 khoản 3 điểm a, điểm đ, điểm g",
+     "trich": "tổ chức huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ cho các đối tượng thuộc phạm vi quản lý … Xây dựng, tổ chức thực tập phương án chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Lập, quản lý hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ thuộc phạm vi quản lý"
     },
     {
      "ma_van_ban": "luat-55-2024",
@@ -355,12 +343,6 @@
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Điều 16 khoản 1",
      "trich": "Thực tập định kỳ ít nhất một lần trong năm"
-    },
-    {
-     "ma_van_ban": "nd-105-2025",
-     "van_ban": "NĐ 105/2025/NĐ-CP",
-     "vi_tri": "Điều 4 khoản 1 điểm g",
-     "trich": "Biên bản tự kiểm tra về phòng cháy, chữa cháy của cơ sở"
     },
     {
      "ma_van_ban": "nd-105-2025",
