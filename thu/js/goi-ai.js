@@ -192,3 +192,20 @@ export function doiKetQua(r) {
     ngay_kho: chuoi(r?.ngay_kho),
   };
 }
+
+/** Điều kiện áp dụng và cảnh báo sửa đổi, bổ sung mà máy gửi kèm một căn cứ; câu mẫu không có. */
+export const dongHieuLuc = (c) => [c.dieu_kien, ...(c.nhan || [])].filter(Boolean);
+
+// Cụm này do máy đặt trong nhãn (kho/tim.py của cầu nối). Đổi chữ ở đó thì phải đổi ở đây, nếu không khung đỏ thành khung vàng.
+const CHU_CU = 'có thể không còn đúng';
+/** Một dòng cảnh báo hiện sẵn dưới các nút căn cứ, mức nặng thắng; không căn cứ nào có ghi chú thì null. */
+export function canhBaoCanCu(canCu) {
+  const ds = canCu || [];
+  if (ds.some((c) => (c.nhan || []).some((n) => n.includes(CHU_CU)))) {
+    return { nang: true, chu: 'Có căn cứ đã được sửa đổi nhưng kho chưa có nội dung mới. Bấm vào căn cứ để xem, và đối chiếu văn bản đang có hiệu lực trước khi áp dụng.' };
+  }
+  if (ds.some((c) => dongHieuLuc(c).length)) {
+    return { nang: false, chu: 'Có căn cứ kèm ghi chú sửa đổi hoặc điều kiện áp dụng. Bấm vào căn cứ để xem.' };
+  }
+  return null;
+}

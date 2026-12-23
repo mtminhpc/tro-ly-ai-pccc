@@ -1,6 +1,7 @@
 // Chạy trang.js thật trên DOM giả: chế độ AI chỉ bật khi đủ địa chỉ, khoá, giấy mời. Không gọi mạng.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as goiAI from '../thu/js/goi-ai.js';
 
 const MA = 'ABCDEFGH'.repeat(3);
@@ -331,6 +332,62 @@ test('nhãn hiệu lực của căn cứ: hiện trong khung trích, bản sao c
     assert.ok(chep.includes(s), `sao chép: ${s}`);
     assert.ok(chuVe.includes(s), `ảnh: ${s}`);
   }
+});
+
+const DO = 'Có căn cứ đã được sửa đổi nhưng kho chưa có nội dung mới. Bấm vào căn cứ để xem, và đối chiếu văn bản đang có hiệu lực trước khi áp dụng.';
+const VANG = 'Có căn cứ kèm ghi chú sửa đổi hoặc điều kiện áp dụng. Bấm vào căn cứ để xem.';
+const CU = 'khoản 1 được sửa theo Điều 2, từ 01/07/2026; kho chưa có chữ mới, chữ ở đây có thể không còn đúng';
+const cc = (them) => ({ ten: 'Luật PCCC', vi_tri: 'Điều 1', trich: 'T', ...them });
+for (const [ten, canCu, lop, chu, coGhiChu] of [
+  ['đỏ thắng vàng', [cc({ dieu_kien: 'Chỉ ở TP.HCM' }), cc(), cc({ nhan: ['x', CU] })], 'vb-sua', DO, [0, 2]],
+  ['vàng vì điều kiện', [cc(), cc({ dieu_kien: 'Chỉ ở TP.HCM' })], 'vb-sua sap', VANG, [1]],
+  ['vàng vì ghi chú sửa đổi', [cc({ nhan: ['khoản 1 được sửa', AC] })], 'vb-sua sap', VANG, [0]],
+]) {
+  test(`cảnh báo mặt ngoài, ${ten}: một dòng dưới nút căn cứ, trước Nội dung, có trong sao chép và ảnh`, async (ca) => {
+    const t = await thu({ traLoi: [{ ...TOT, can_cu: canCu }] });
+    const kq = t.$('#ket-qua');
+    const h = kq.innerHTML;
+    assert.equal(h.split(`<p class="${lop}" id="kq-cb"></p>`).length, 2, h);
+    assert.ok(h.lastIndexOf('class="chip"') < h.indexOf('id="kq-cb"') && h.indexOf('id="kq-cb"') < h.indexOf('Nội dung</h2>'));
+    assert.equal(kq.querySelector('#kq-cb').textContent, chu);
+    assert.deepEqual([...h.matchAll(/<button type="button" class="chip"[^>]*data-k="(\d)"(?:(?!<\/button>).)*<span class="chip-gc">có ghi chú<\/span>/g)].map((m) => +m[1]), coGhiChu);
+    assert.ok(!h.includes('được sửa') && !h.includes('<img'), 'chữ của máy không vào innerHTML');
+    let chep = '';
+    const cu = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    ca.after(() => Object.defineProperty(globalThis, 'navigator', cu));
+    Object.defineProperty(globalThis, 'navigator', { value: { clipboard: { writeText: async (s) => { chep = s; } } }, configurable: true, writable: true });
+    t.bam('chep');
+    t.bam('anh');
+    await cho(() => t.$('#anh').open, 'mở ảnh');
+    assert.equal(chep.split(chu).length, 2);
+    assert.ok(chep.indexOf('Căn cứ:') < chep.indexOf(chu) && chep.indexOf(chu) < chep.indexOf('Nội dung:'));
+    const dau = chuVe.indexOf(chu); // ảnh vẽ một lượt, mỗi dòng một lần
+    assert.ok(chuVe.indexOf('Căn cứ') < dau && dau < chuVe.indexOf('Nội dung'));
+    assert.equal(chuVe.lastIndexOf(chu), dau);
+  });
+}
+
+test('cảnh báo mặt ngoài: căn cứ không có ghi chú thì không hiện gì; thẻ câu thường gặp của AI cũng cảnh báo', async () => {
+  const t = await thu({ traLoi: [{ ...TOT, can_cu: [cc()] }] });
+  assert.doesNotMatch(t.$('#ket-qua').innerHTML, /kq-cb|chip-gc|vb-sua/);
+  const f = await thu({ traLoi: [{ loai: 'faq', faq: { hoi: 'H', tra_loi: 'T', can_cu: [cc({ nhan: [CU] })] } }] });
+  assert.match(f.$('#ket-qua').innerHTML, /<p class="vb-sua" id="kq-cb"><\/p>[\s\S]*Nội dung<\/h4>/);
+  assert.equal(f.$('#ket-qua').querySelector('#kq-cb').textContent, DO);
+});
+
+test('cảnh báo mặt ngoài: trang tắt thì thẻ câu mẫu không có gì thêm', async () => {
+  const mau = [{ ma: 'M01', hoi: 'Quán ăn nhỏ', tra_loi: 'Mẫu', can_cu: [{ ma_van_ban: 'v', van_ban: 'V', vi_tri: 'Đ', trich: 'T' }] }];
+  const t = await dungTrang({ tt: { dia_chi_ai: null, khoa_turnstile: null }, mau });
+  await t.hoi('Quán ăn nhỏ');
+  await t.dongY();
+  await cho(() => t.$('#ket-qua').innerHTML, 'trả lời mẫu');
+  const h = t.$('#ket-qua').innerHTML;
+  assert.doesNotMatch(h, /kq-cb|chip-gc|vb-sua/);
+  assert.ok(h.includes('<div class="chips"><button type="button" class="chip" data-uid="kq" data-k="0" aria-expanded="false" aria-controls="kq-ex">Đ · V<span class="chev" aria-hidden="true"></span></button></div><div class="excerpt" id="kq-ex" hidden></div>'));
+});
+
+test('ghi chú cập nhật (lên trang công khai) không nhắc phần hỏi AI chưa bật', () => {
+  assert.doesNotMatch(readFileSync(new URL('../thu/GHI-CHU-CAP-NHAT.md', import.meta.url), 'utf8'), /chưa bật|dia_chi_ai|bat-ai|liên kết mời/);
 });
 
 const FAQ = { loai: 'faq', faq: { hoi: 'Câu có sẵn?', tra_loi: 'Trả lời sẵn', can_cu: [] } };

@@ -337,6 +337,8 @@ button:disabled{cursor:not-allowed}
 .ex-w{margin-top:2px!important;font-size:16px;color:var(--ink2)}
 .ex-t{margin-top:8px!important;font:17px/1.65 var(--serif)}
 .excerpt .vb-sua{margin-top:8px}
+.chips + .vb-sua{margin:10px 0 0;max-width:66ch}
+.chip-gc{flex:none;padding:1px 8px;border-radius:4px;background:#FFF5D6;color:#4A3408;font-size:.88em;white-space:nowrap}
 .c-note{margin-top:18px;padding:2px 0 2px 16px;border-left:3px solid var(--canh)}
 .c-note .c-h{margin-top:0;color:var(--canh-d)}
 .c-note p{margin:0;font-size:17px;max-width:64ch}
@@ -596,6 +598,7 @@ button:disabled{cursor:not-allowed}
   .chip{min-height:38px;padding:4px 12px;font-size:13px;gap:8px}
   .excerpt{font-size:13.5px;padding:8px 12px}
   .ex-t{font-size:15px}
+  .chips + .vb-sua{font-size:14.5px}
   .c-note{margin-top:12px;padding-left:12px}
   .c-note p{font-size:14px}
   .c-foot{margin-top:12px;padding-top:9px}

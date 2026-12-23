@@ -21,7 +21,7 @@ function ve(fonts) {
     fonts: fonts && { ready: Promise.resolve(), load: (f, chu) => { goi.push(['tai', f, chu]); return fonts(f, chu, goi); } },
     createElement: () => ({ getContext: () => ctx, toBlob: (f) => f('anh') }),
   };
-  const hang = { ORG: 'Đơn vị', DONG_DUOI: 'Dòng dưới', TEN_TRANG: 'Trợ lý tư vấn', NHAN_AI: 'AI', DISC_NGAN: 'Miễn trừ', dongHieuLuc: () => [], tt: {}, dongTinhTrang: () => 'Nhãn' };
+  const hang = { ORG: 'Đơn vị', DONG_DUOI: 'Dòng dưới', TEN_TRANG: 'Trợ lý tư vấn', NHAN_AI: 'AI', DISC_NGAN: 'Miễn trừ', dongHieuLuc: () => [], canhBaoCanCu: () => null, tt: {}, dongTinhTrang: () => 'Nhãn' };
   const taoAnh = new Function('document', ...Object.keys(hang), `${doan}; return taoAnh;`)(document, ...Object.values(hang));
   return [goi, taoAnh(T)];
 }

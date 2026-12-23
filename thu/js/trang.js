@@ -3,7 +3,7 @@ import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTi
 import { taoHud } from './hud.js';
 import { taoBoTriHud } from './bo-tri.js';
 import { taoCongAI, ganHopDLCN, datLienHe, docDongY, KHOA_DLCN, PHIEN_BAN_DLCN } from './dong-y.js';
-import { docGiayMoi, luuGiayMoi, quenGiayMoi, hoiAI, gopYAI, doiKetQua, CHU_LOAI } from './goi-ai.js';
+import { docGiayMoi, luuGiayMoi, quenGiayMoi, hoiAI, gopYAI, doiKetQua, dongHieuLuc, canhBaoCanCu, CHU_LOAI } from './goi-ai.js';
 import { chuanHoaCau, homNayVN, ngayNen, theoDoiDoiNgay } from './hieu-luc.js';
 
 const CHU_DE = [
@@ -179,9 +179,10 @@ function chonChuDe(cd) {
 function chipsHTML(canCu, uid) {
   if (!canCu || !canCu.length) return '<p class="c-body">Chưa có căn cứ.</p>';
   canCuTheo.set(uid, canCu);
+  const cb = uid === 'kq' ? canhBaoCanCu(canCu) : null; // chỉ câu trả lời AI có ghi chú; chữ do dienCanhBao điền
   return '<div class="chips">' + canCu.map((k, i) =>
-    `<button type="button" class="chip" data-uid="${uid}" data-k="${i}" aria-expanded="false" aria-controls="${uid}-ex">${esc(k.vi_tri)} · ${esc(k.van_ban)}<span class="chev" aria-hidden="true"></span></button>`
-  ).join('') + `</div><div class="excerpt" id="${uid}-ex" hidden></div>`;
+    `<button type="button" class="chip" data-uid="${uid}" data-k="${i}" aria-expanded="false" aria-controls="${uid}-ex">${esc(k.vi_tri)} · ${esc(k.van_ban)}${cb && dongHieuLuc(k).length ? '<span class="chip-gc">có ghi chú</span>' : ''}<span class="chev" aria-hidden="true"></span></button>`
+  ).join('') + `</div>${cb ? `<p class="vb-sua${cb.nang ? '' : ' sap'}" id="kq-cb"></p>` : ''}<div class="excerpt" id="${uid}-ex" hidden></div>`;
 }
 function theFaqHTML(c, uidAI) {
   const uid = uidAI || 'f' + (++soThe);
@@ -403,6 +404,7 @@ function hienTraLoi() {
   const soDoan = (kq.can_cu || []).length;
   datPha('answer', `${soDoan} đoạn, ${new Set((kq.can_cu || []).map((k) => k.van_ban)).size} văn bản`);
   el.kq.innerHTML = theTraLoiHTML(traLoi);
+  dienCanhBao(kq.can_cu);
   if (kq.ngay_kho) el.kq.querySelector('#kq-kho').textContent = dongKho(kq);
   el.kq.hidden = false;
   denKetQua('.c-h');
@@ -477,6 +479,7 @@ function hienKetQuaAI(r, q) {
     el.kq.innerHTML = '<h2 class="c-h" tabindex="-1">Có phải ý anh/chị là câu này?</h2>' +
       `<p class="c-q">${esc(r.faq.hoi)}</p>${theFaqHTML(c, 'kq')}` +
       `<div class="btn-row"><button type="button" class="btn pri" data-act="bo-qua-faq">Không phải, trả lời câu của tôi</button></div>${conLai}`;
+    dienCanhBao(c.can_cu);
   } else {
     nk?.buoc('xong', 'chưa có câu trả lời', 'bo');
     datPha('idle');
@@ -488,8 +491,11 @@ function hienKetQuaAI(r, q) {
   // câu báo: khung trình diễn trên điện thoại còn mở đủ (không thu thành dải), nên cuộn tới chính câu báo
   denKetQua(laFaq ? '.c-h' : '.miss p', laFaq);
 }
-/** Điều kiện áp dụng và cảnh báo sửa đổi, bổ sung mà máy gửi kèm một căn cứ; câu mẫu không có. */
-const dongHieuLuc = (c) => [c.dieu_kien, ...(c.nhan || [])].filter(Boolean);
+/** Chữ cảnh báo điền sau khi dựng thẻ, chỉ bằng textContent. */
+function dienCanhBao(canCu) {
+  const cb = canhBaoCanCu(canCu);
+  if (cb) el.kq.querySelector('#kq-cb').textContent = cb.chu;
+}
 const dongKho = (k) => `Kho văn bản cập nhật đến ngày ${ngayVN(k.ngay_kho)}.`;
 function thamKhaoHTML(t) {
   const ngay = t.ngay.split('-').reverse().join('/');
@@ -583,8 +589,9 @@ function baoThe(msg) { const m = el.kq.querySelector('.c-msg'); if (m) m.textCon
 /* ---------- Sao chép và Lưu ảnh ---------- */
 function chuThuong(t) {
   const k = t.kq;
+  const cb = canhBaoCanCu(k.can_cu);
   return `${TEN_TRANG}\n${ORG}\n${DONG_DUOI}\n\n${t.gio} | Mã câu ${t.ma}\n\nCâu hỏi: ${t.q}\n${k.hoi ? `Câu mẫu gần nhất: ${k.hoi}\n` : ''}\n` +
-    `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”${dongHieuLuc(c).map((d) => `\n  ${d}`).join('')}`).join('\n')}\n\nNội dung: ${k.tra_loi}\n` +
+    `Căn cứ:\n${(k.can_cu || []).map((c) => `- ${c.vi_tri} · ${c.van_ban}: “${c.trich}”${dongHieuLuc(c).map((d) => `\n  ${d}`).join('')}`).join('\n')}${cb ? `\n\n${cb.chu}` : ''}\n\nNội dung: ${k.tra_loi}\n` +
     (k.luu_y ? `\nLưu ý: ${k.luu_y}\n` : '') + (k.ngay_kho ? `\n${dongKho(k)}\n` : '') + `\n${DISC_NGAN}\nKhi có cháy, gọi ngay 114.`;
 }
 function chep(t) {
@@ -645,6 +652,8 @@ async function taoAnh(t) {
     khoi.push({ f: 'italic 400 25px', c: '#34413E', t: `“${c.trich}”`, lh: 38, lui: 24, sau: 10 });
     for (const d of dongHieuLuc(c)) khoi.push({ f: '600 24px', c: '#8A2E05', t: d, lh: 34, lui: 24, sau: 10 });
   }
+  const cb = canhBaoCanCu(k.can_cu);
+  if (cb) khoi.push({ f: '600 26px', c: cb.nang ? '#7F1D1D' : '#4A3408', t: cb.chu, lh: 38, truoc: 6, sau: 8 });
   khoi.push({ f: '600 26px', c: '#0B5550', t: 'Nội dung', lh: 38, truoc: 12 });
   khoi.push({ f: '400 28px', c: '#111816', t: k.tra_loi, lh: 42, sau: 12 });
   if (k.luu_y) {
