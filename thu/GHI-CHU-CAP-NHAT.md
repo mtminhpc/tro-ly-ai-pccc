@@ -2,6 +2,7 @@
 
 ## TL3 — cập nhật danh mục 23/12/2026
 - Danh mục 70 văn bản, thêm Nghị quyết 66.18/2026/NQ-CP (cắt giảm thủ tục hành chính, có thời hạn) và Nghị định 62/2025/NĐ-CP (an toàn điện).
+- Sửa ghi chú của Luật 55/2024/QH15, Luật 42/2026/QH16 và Nghị định 105/2025/NĐ-CP: báo cháy vẫn gọi 114 cho đến khi cơ quan nhà nước thông báo số khác; nêu rõ thủ tục đã thôi thực hiện từ 01/07/2026 theo Nghị quyết 66.18/2026/NQ-CP.
 
 ## TL3 — cập nhật tối 16/12/2026
 - Chủ đề "Thẩm duyệt, hồ sơ" đổi thành "Thẩm định, hồ sơ" cho đúng cách gọi hiện hành.
