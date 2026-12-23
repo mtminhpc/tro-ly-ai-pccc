@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, copyFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { docTrangThai } from '../thu/js/loi.js';
+import * as goiAI from '../thu/js/goi-ai.js';
 import { docGiayMoi, quenGiayMoi, docNDJSON, layTurnstile, hoiAI, gopYAI, doiKetQua, CHU_LOAI } from '../thu/js/goi-ai.js';
 
 const MA = 'ABCDEFGH'.repeat(3); // mã mẫu 24 ký tự
@@ -50,6 +53,7 @@ test('docGiayMoi: chữ thường, thiếu ký tự thì từ chối; hash tin t
     assert.equal(docGiayMoi(`${TRANG}#moi=${x}`, luu, () => {}), null, x);
     assert.equal(luu.m.size, 0);
   }
+  assert.equal(docGiayMoi(`${TRANG}#moi=${MA.slice(1)}`, kho({ giay_moi: MA }), () => {}), MA, 'liên kết bị cắt đuôi: dùng mã đúng đã lưu');
   assert.equal(docGiayMoi(TRANG, kho({ giay_moi: 'sai' }), () => {}), null);
   let xoa = 0;
   assert.equal(docGiayMoi(`${TRANG}#tin-pccc`, kho({ giay_moi: MA }), () => xoa++), MA);
@@ -156,7 +160,58 @@ test('doiKetQua: tên văn bản kèm số hiệu khi tên chưa chứa; trườ
   assert.equal(k.con_lai, 2);
   assert.deepEqual(k.can_cu.map((c) => c.van_ban), ['Luật PCCC (55/2024/QH15)', 'Nghị định 105/2025/NĐ-CP', 'QCVN 06']);
   assert.ok(k.can_cu.every((c) => c.ma_van_ban === ''));
-  assert.deepEqual(doiKetQua({}), { hoi: null, tra_loi: '', luu_y: '', can_cu: [], tham_khao: [], con_lai: null });
+  assert.deepEqual(doiKetQua({}), { hoi: null, tra_loi: '', luu_y: '', can_cu: [], tham_khao: [], con_lai: null, ngay_kho: '' });
+});
+
+test('doiKetQua: giữ nhãn hiệu lực, điều kiện áp dụng của căn cứ và ngày kho; sai kiểu thì bỏ', () => {
+  const k = doiKetQua({
+    ngay_kho: '2026-12-16',
+    can_cu: [{ ten: 'A', nhan: ['khoản 1 được sửa', '', 5, null], dieu_kien: 'Chỉ ở TP.HCM' }, { ten: 'B', nhan: 'chuỗi', dieu_kien: 7 }],
+  });
+  assert.equal(k.ngay_kho, '2026-12-16');
+  assert.deepEqual(k.can_cu.map((c) => [c.nhan, c.dieu_kien]), [[['khoản 1 được sửa'], 'Chỉ ở TP.HCM'], [[], '']]);
+});
+
+// Máy chủ giả im lặng: chỉ nhả ra khi trang huỷ, như fetch thật
+const treoDau = (u, o) => new Promise((_, hong) => o.signal?.addEventListener('abort', () => hong(o.signal.reason)));
+const treoThan = (...dau) => async (u, o) => new Response(new ReadableStream({
+  start(c) {
+    for (const k of dau) c.enqueue(new TextEncoder().encode(k));
+    o.signal?.addEventListener('abort', () => c.error(o.signal.reason));
+  },
+}));
+
+test('hạn chờ mặc định: header 20 giây, im lặng 45 giây, góp ý 20 giây', () => {
+  assert.deepEqual(goiAI.HAN, { dau: 20000, im: 45000, gopY: 20000 });
+});
+
+test('hoiAI: không có header, hoặc im lặng quá hạn giữa hai dòng, thì huỷ và ra khong-lien-lac', { timeout: 5000 }, async () => {
+  const hoi = (goi, han) => hoiAI({ diaChi: DC, sitekey: 'k', ma: MA, cau: 'c', dongY: DY, layTs: async () => 't', goi, han });
+  assert.deepEqual(await hoi(treoDau, { dau: 30, im: 9000 }), { loai: 'khong-lien-lac' });
+  assert.deepEqual(await hoi(treoThan('{"buoc":"tim"}\n'), { dau: 9000, im: 30 }), { loai: 'khong-lien-lac' });
+});
+
+test('hoiAI: máy còn gửi dòng nhịp thì chờ tiếp, dù tổng thời gian dài hơn cả hai hạn', { timeout: 5000 }, async () => {
+  const goi = async (u, o) => new Response(new ReadableStream({
+    async start(c) {
+      o.signal?.addEventListener('abort', () => c.error(o.signal.reason));
+      const gui = (s) => c.enqueue(new TextEncoder().encode(s));
+      try {
+        for (let i = 0; i < 6; i++) { gui('{"buoc":"soan"}\n'); await new Promise((r) => setTimeout(r, 100)); }
+        gui('{"loai":"chao","noi_dung":"Chào"}\n');
+        c.close();
+      } catch { /* đã bị huỷ */ }
+    },
+  }));
+  const r = await hoiAI({ diaChi: DC, sitekey: 'k', ma: MA, cau: 'c', dongY: DY, layTs: async () => 't', goi, han: { dau: 300, im: 400 } });
+  assert.equal(r.loai, 'chao');
+});
+
+test('gopYAI: máy không trả lời, hoặc trả nửa chừng rồi im, thì quá hạn ra khong-lien-lac', { timeout: 5000 }, async () => {
+  for (const goi of [treoDau, treoThan('{"ok":')]) {
+    const r = await gopYAI({ diaChi: DC, sitekey: 'k', ma: MA, than: {}, layTs: async () => 't', goi, han: { gopY: 30 } });
+    assert.deepEqual(r, { loai: 'khong-lien-lac' });
+  }
 });
 
 test('CHU_LOAI đúng nguyên văn', () => {
@@ -165,10 +220,46 @@ test('CHU_LOAI đúng nguyên văn', () => {
   assert.deepEqual(Object.keys(CHU_LOAI).sort(), ['giay-moi-sai', 'het-luot', 'khong-lien-lac', 'ngoai-gio', 'qua-nhanh', 'tam-ngung', 'xac-minh-lai']);
 });
 
+// Địa chỉ Worker đang khai ở trang-thai.json là công khai (nằm trong CSP), nhưng chỉ được có ở hai tệp lệnh bật ghi vào.
+const TEP_DIA_CHI = ['trang-thai.json', 'thu/index.html'];
+/** Chuỗi cấm đầu tiên trong một tệp của kho; không có thì null. */
+function chuoiCam(tep, chu, trangThai) {
+  const khai = docTrangThai(trangThai).diaChiAI;
+  if (khai?.endsWith('.workers.dev') && TEP_DIA_CHI.includes(tep)) {
+    chu = chu.replace(new RegExp(`${khai.replaceAll('.', '\\.')}(?![\\w.:/-])`, 'g'), '');
+  }
+  return chu.match(/[a-z0-9-]\.ts\.net\b|[a-z0-9-]\.workers\.dev\b|#moi=[A-Z2-7]{24}/)?.[0] ?? null;
+}
+
 test('kho công khai: không có địa chỉ máy thật, địa chỉ Worker thật, liên kết mời thật', () => {
   const goc = fileURLToPath(new URL('..', import.meta.url));
   const ds = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: goc, encoding: 'utf8' })
     .split('\n').filter((f) => /\.(js|mjs|json|html|md|py|yml|yaml|css)$/.test(f));
   assert.ok(ds.includes('thu/js/goi-ai.js'));
-  for (const f of ds) assert.doesNotMatch(readFileSync(`${goc}/${f}`, 'utf8'), /[a-z0-9-]\.ts\.net\b|[a-z0-9-]\.workers\.dev\b|#moi=[A-Z2-7]{24}/, f);
+  const tt = JSON.parse(readFileSync(`${goc}/trang-thai.json`, 'utf8'));
+  for (const f of ds) assert.equal(chuoiCam(f, readFileSync(`${goc}/${f}`, 'utf8'), tt), null, f);
+});
+
+test('kho công khai: bật bằng địa chỉ workers.dev thì chỉ đúng địa chỉ đó, đúng hai tệp đó được qua', () => {
+  const that = fileURLToPath(new URL('..', import.meta.url));
+  const goc = mkdtempSync(join(tmpdir(), 'bat-ai-'));
+  const wd = (ten) => `https://${ten}.workers` + '.dev'; // ghép chuỗi để tệp này không tự vướng luật cấm
+  try {
+    mkdirSync(join(goc, 'thu'));
+    for (const f of TEP_DIA_CHI) copyFileSync(join(that, f), join(goc, f));
+    execFileSync(process.execPath, [join(that, 'tools', 'bat-ai.mjs'), '--dia-chi', wd('mau.vi-du'), '--khoa', 'khoa-mau', '--goc', goc]);
+    const doc = (f) => readFileSync(join(goc, f), 'utf8');
+    const tt = JSON.parse(doc('trang-thai.json'));
+    for (const f of TEP_DIA_CHI) {
+      assert.ok(doc(f).includes(wd('mau.vi-du')), f);
+      assert.equal(chuoiCam(f, doc(f), tt), null, f);
+      assert.ok(chuoiCam(f, doc(f), { dia_chi_ai: null }), `${f}: chưa khai thì vẫn đỏ`);
+      for (const la of [wd('khac.vi-du'), wd('x.mau.vi-du'), `${wd('mau.vi-du')}/hoi`, `${wd('mau.vi-du')}.example`, 'https://may.ts' + '.net', '#moi=' + MA]) {
+        assert.ok(chuoiCam(f, `${doc(f)} ${la}`, tt), `${f}: ${la}`);
+      }
+    }
+    for (const f of ['thu/js/goi-ai.js', 'index.html', 'thu/GHI-CHU-CAP-NHAT.md']) assert.ok(chuoiCam(f, wd('mau.vi-du'), tt), f);
+    const funnel = 'https://may.ts' + '.net';
+    assert.ok(chuoiCam('trang-thai.json', funnel, { dia_chi_ai: funnel }), 'địa chỉ máy: khai cũng không được qua');
+  } finally { rmSync(goc, { recursive: true, force: true }); }
 });

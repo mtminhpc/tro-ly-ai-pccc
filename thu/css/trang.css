@@ -336,6 +336,7 @@ button:disabled{cursor:not-allowed}
 .ex-n{font:600 16.5px/1.4 var(--sans)}
 .ex-w{margin-top:2px!important;font-size:16px;color:var(--ink2)}
 .ex-t{margin-top:8px!important;font:17px/1.65 var(--serif)}
+.excerpt .vb-sua{margin-top:8px}
 .c-note{margin-top:18px;padding:2px 0 2px 16px;border-left:3px solid var(--canh)}
 .c-note .c-h{margin-top:0;color:var(--canh-d)}
 .c-note p{margin:0;font-size:17px;max-width:64ch}
@@ -570,7 +571,7 @@ button:disabled{cursor:not-allowed}
   /* "trả lời tự động…" bỏ; "Công cụ tham khảo…" xuống chân trang; lịch hoạt động xuống "Cần hỏi ngay?" */
   .status .st-h{display:none}
   .status{flex-wrap:nowrap;gap:7px;margin-top:5px;padding:0;border:0;font-size:12.5px;line-height:1.3}
-  .st-b{flex:none;padding:1px 6px;border-width:1.3px;font-size:11.5px;line-height:1.3}
+  .st-b{flex:0 1 auto;padding:1px 6px;border-width:1.3px;font-size:11.5px;line-height:1.3}
   /* ô hỏi gọn: nút gửi 40px cạnh dòng "Không nhập…"; bộ đếm nằm trong ô */
   .ask{margin-top:9px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
   .ask > *{grid-column:1/-1}

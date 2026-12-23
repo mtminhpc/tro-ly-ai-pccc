@@ -288,7 +288,7 @@ test('review 0dac6e4: ảnh "Lưu ảnh" không còn "trả lời tự động, 
   const js = docF('../thu/js/trang.js');
   assert.ok(!js.includes('trả lời tự động') && !js.includes('có kiểm tra trích dẫn'));
   const anh = js.slice(js.indexOf('async function taoAnh'), js.indexOf('async function luuAnh'));
-  assert.match(anh, /t: dongTinhTrang\(tt\)/);
+  assert.match(anh, /t: t\.ai \? NHAN_AI : dongTinhTrang\(tt\)/);
 });
 
 test('review 0dac6e4: bỏ CSS .demo; chú thích không còn "AI chưa mở"; nhãn mặc định "Đang nâng cấp, dữ liệu mẫu"', () => {

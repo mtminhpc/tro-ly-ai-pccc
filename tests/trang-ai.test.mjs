@@ -1,6 +1,7 @@
 // Chạy trang.js thật trên DOM giả: chế độ AI chỉ bật khi đủ địa chỉ, khoá, giấy mời. Không gọi mạng.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import * as goiAI from '../thu/js/goi-ai.js';
 
 const MA = 'ABCDEFGH'.repeat(3);
 const DC = 'https://phuc-vu.example';
@@ -10,9 +11,11 @@ function nut() {
   const con = new Map();
   const nghe = {};
   const lop = new Set();
+  const thuoc = new Map();
   return {
     value: '', textContent: '', innerHTML: '', hidden: false, disabled: false, open: false, scrollHeight: 0, firstChild: null,
     style: {}, dataset: {},
+    khung: { top: 100, bottom: 200 }, cuon: 0, them: [], // chỗ đứng trong màn, số lần được cuộn tới, phần tử được gắn vào
     classList: {
       contains: (c) => lop.has(c), add: (c) => lop.add(c), remove: (c) => lop.delete(c),
       toggle: (c, b = !lop.has(c)) => { if (b) lop.add(c); else lop.delete(c); return b; },
@@ -22,13 +25,17 @@ function nut() {
     addEventListener(t, f) { (nghe[t] ||= []).push(f); },
     removeEventListener() {},
     phat(t, e = {}) { for (const f of nghe[t] || []) f({ preventDefault() {}, ...e }); },
-    setAttribute() {}, getAttribute: () => null, removeAttribute() {},
-    focus() {}, select() {}, remove() {}, appendChild() {}, scrollIntoView() {},
-    getBoundingClientRect: () => ({ top: 100, bottom: 200 }),
+    setAttribute(k, v) { thuoc.set(k, v); }, getAttribute: (k) => thuoc.get(k) ?? null, removeAttribute(k) { thuoc.delete(k); },
+    focus() { document.activeElement = this; }, select() {}, remove() {}, appendChild(c) { this.them.push(c); }, scrollIntoView() { this.cuon++; },
+    getBoundingClientRect() { return this.khung; },
     showModal() { this.open = true; }, close() { this.open = false; },
     closest: () => null,
+    // canvas của "Lưu ảnh": ghi lại các dòng chữ được vẽ
+    getContext: () => ({ measureText: (s) => ({ width: s.length }), fillRect() {}, fillText: (s) => chuVe.push(s) }),
+    toBlob: (f) => f(new Blob(['anh'])),
   };
 }
+let chuVe = [];
 
 async function cho(dk, ten) {
   for (let i = 0; i < 400; i++) { if (dk()) return; await new Promise((r) => setTimeout(r, 5)); }
@@ -36,7 +43,8 @@ async function cho(dk, ten) {
 }
 
 let lanNap = 0;
-async function dungTrang({ tt = { dia_chi_ai: DC, khoa_turnstile: 'khoa-mau' }, hash = `#moi=${MA}`, chanLuu = false, tsHong = false, traLoi = [] } = {}) {
+async function dungTrang({ tt = { dia_chi_ai: DC, khoa_turnstile: 'khoa-mau' }, hash = `#moi=${MA}`, chanLuu = false, tsHong = false, traLoi = [], mau = [], treo = '', dienThoai = false } = {}) {
+  chuVe = [];
   const goc = nut();
   const kho = new Map();
   const nem = () => { throw new Error('bị chặn'); };
@@ -51,6 +59,7 @@ async function dungTrang({ tt = { dia_chi_ai: DC, khoa_turnstile: 'khoa-mau' }, 
   globalThis.history = { replaceState: (a, b, u) => { dia.hash = u.includes('#') ? u.slice(u.indexOf('#')) : ''; } };
   const ngheCua = nut();
   globalThis.window = { localStorage, innerWidth: 1200, innerHeight: 800, addEventListener: ngheCua.addEventListener, removeEventListener() {} };
+  if (dienThoai) window.matchMedia = (q) => ({ matches: q.includes('max-width') });
   globalThis.document = {
     querySelector: (s) => goc.querySelector(s),
     querySelectorAll: (s) => (s === '#cho .steps li' ? buoc : []),
@@ -64,18 +73,30 @@ async function dungTrang({ tt = { dia_chi_ai: DC, khoa_turnstile: 'khoa-mau' }, 
   globalThis.fetch = async (u, o) => {
     if (o?.method === 'POST') {
       gui.push([u, JSON.parse(o.body)]);
+      if (treo && u.endsWith(treo)) { // máy im lặng giữa chừng, chỉ nhả ra khi trang huỷ
+        return new Response(new ReadableStream({
+          start(c) {
+            c.enqueue(new TextEncoder().encode('{"buoc":"tim"}\n'));
+            o.signal?.addEventListener('abort', () => c.error(o.signal.reason));
+          },
+        }));
+      }
       if (u.endsWith('/gop-y')) return new Response('{"ok":true}');
       const r = traLoi.length > 1 ? traLoi.shift() : traLoi[0];
       return new Response(`{"buoc":"tim"}\n{"buoc":"soan"}\n{"buoc":"soat"}\n${JSON.stringify(r)}\n`);
     }
-    return new Response(JSON.stringify(u.includes('trang-thai') ? tt : { cau: [] }));
+    return new Response(JSON.stringify(u.includes('trang-thai') ? tt : { cau: u.includes('minh-hoa') ? mau : [] }));
   };
   await import(`../thu/js/trang.js?n=${++lanNap}`);
   const $ = (s) => goc.querySelector(s);
   await cho(() => $('#faq-sub').innerHTML, 'tải dữ liệu');
   const hop = $('#dlcn');
   const t = {
-    $, gui, nap, buoc, kho, dia, hop,
+    $, gui, nap, buoc, kho, dia, hop, cua: ngheCua,
+    moCanCu(k) {
+      const b = Object.assign(nut(), { dataset: { uid: 'kq', k: String(k) }, parentNode: nut() });
+      goc.phat('click', { target: { closest: (s) => (s === '.chip' ? b : null) } });
+    },
     async hoi(cau) {
       $('#cau-hoi').value = cau;
       $('#o-hoi').phat('submit');
@@ -84,8 +105,7 @@ async function dungTrang({ tt = { dia_chi_ai: DC, khoa_turnstile: 'khoa-mau' }, 
       await cho(() => hop.open, 'mở hộp dữ liệu');
       hop.querySelector('#dlcn-hieu').phat('click');
     },
-    bam(act) {
-      const b = Object.assign(nut(), { dataset: { act } });
+    bam(act, b = Object.assign(nut(), { dataset: { act } })) {
       goc.phat('click', { target: { closest: (s) => (s === '[data-act]' ? b : null) } });
       return b;
     },
@@ -189,4 +209,174 @@ test('giay-moi-sai: xoá mã đã lưu, báo đúng câu, câu hỏi còn trong 
   assert.equal(t.kho.has('giay_moi'), false);
   assert.match(t.$('#ket-qua').innerHTML, /Mã mời không còn dùng được/);
   assert.equal(t.$('#cau-hoi').value, 'Câu hỏi thử');
+});
+
+/** Rút ngắn hạn chờ trong một ca thử rồi trả lại như cũ. */
+function rutHan(ca, moi) {
+  assert.ok(goiAI.HAN, 'goi-ai.js có hạn chờ');
+  const cu = { ...goiAI.HAN };
+  Object.assign(goiAI.HAN, moi);
+  ca.after(() => Object.assign(goiAI.HAN, cu));
+}
+const TOT = { ...TRA_LOI, noi_dung: 'Trả lời thật', luu_y: '', ma_cau: 'KV24-231226-0007' };
+const thu = async (ts, cau = 'Câu hỏi thử') => { const t = await dungTrang(ts); await t.hoi(cau); await t.dongY(); await t.xong(); return t; };
+
+test('máy im lặng giữa chừng: quá hạn thì câu hỏi trở lại ô, có câu báo, nút bấm lại được', async (ca) => {
+  rutHan(ca, { im: 40 });
+  const t = await thu({ treo: '/hoi' });
+  assert.equal(t.$('#cau-hoi').value, 'Câu hỏi thử');
+  assert.match(t.$('#ket-qua').innerHTML, /Chưa liên lạc được với trợ lý/);
+  assert.equal(t.$('#cho').hidden, true);
+  await t.hoi('Câu hỏi thử');
+  await cho(() => t.gui.length === 2, 'gửi lại được');
+  await t.xong();
+});
+
+test('góp ý không được trả lời: quá hạn thì có câu báo, chữ còn nguyên, gửi lại được', async (ca) => {
+  rutHan(ca, { gopY: 40 });
+  const t = await thu({ traLoi: [TOT], treo: '/gop-y' });
+  t.bam('chua-dung');
+  const f = t.$('#gop-y').querySelector('form');
+  f.querySelector('#gy-nd').value = 'Sai điều khoản';
+  f.querySelector('.gy-e').textContent = '';
+  f.phat('submit');
+  await cho(() => f.querySelector('.gy-e').textContent, 'câu báo góp ý');
+  assert.match(f.querySelector('.gy-e').textContent, /Chưa gửi được góp ý/);
+  assert.equal(f.querySelector('#gy-nd').value, 'Sai điều khoản');
+  f.phat('submit');
+  await cho(() => t.gui.filter((g) => g[0].endsWith('/gop-y')).length === 2, 'gửi lại góp ý');
+});
+
+test('dòng nhịp lặp lại bước đang làm: không vẽ lại khung chờ', async () => {
+  const t = await dungTrang({ traLoi: [{ buoc: 'soat' }] }); // sau tim, soan, soat máy lặp thêm một soat
+  let lan = 0;
+  Object.defineProperty(t.buoc[2], 'className', { set() { lan++; }, get: () => '' });
+  await t.hoi('Câu hỏi thử');
+  await t.dongY();
+  await t.xong();
+  assert.equal(lan, 4, 'bắt đầu, tim, soan, soat: mỗi bước một lần');
+});
+
+test('giay-moi-sai rồi gửi lại: vẫn hỏi máy, không rơi về câu mẫu; được trả lời thì lưu lại mã', async () => {
+  const t = await thu({ traLoi: [{ loai: 'giay-moi-sai', noi_dung: '' }, { loai: 'giay-moi-sai', noi_dung: '' }, TOT] });
+  for (const lan of [2, 3]) {
+    assert.equal(t.kho.has('giay_moi'), false);
+    await t.hoi('Câu hỏi thử');
+    await cho(() => t.gui.length === lan, `lần gọi máy thứ ${lan}`);
+    await t.xong();
+    if (lan === 2) assert.match(t.$('#ket-qua').innerHTML, /Mã mời không còn dùng được/);
+  }
+  assert.equal(t.gui[2][1].ma, MA);
+  assert.match(t.$('#ket-qua').innerHTML, /Trả lời thật/);
+  assert.equal(t.kho.get('giay_moi'), MA);
+});
+
+test('góp ý bị báo giay-moi-sai: câu hỏi sau vẫn đi đường AI', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  const cu = globalThis.fetch;
+  globalThis.fetch = async (u, o) => (u.endsWith('/gop-y') ? new Response('{"loai":"giay-moi-sai"}') : cu(u, o));
+  t.bam('huu-ich');
+  await cho(() => /Mã mời/.test(t.$('#ket-qua').querySelector('.c-msg').textContent), 'câu báo góp ý');
+  await t.hoi('Câu hai');
+  await cho(() => t.gui.length === 2, 'câu hai gọi máy');
+  await t.xong();
+});
+
+const NHAN_AI = 'Thử nghiệm kín, câu trả lời do AI soạn, cần đối chiếu văn bản gốc';
+const NHAN_CU = 'Đang nâng cấp, dữ liệu mẫu';
+
+test('nhãn: có giấy mời thì đầu trang và ảnh ghi nhãn AI, không ghi "dữ liệu mẫu"', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  assert.equal(t.$('#st-nhan').textContent, NHAN_AI);
+  t.bam('anh');
+  await cho(() => t.$('#anh').open, 'mở ảnh');
+  assert.ok(chuVe.includes(NHAN_AI));
+  assert.ok(!chuVe.includes(NHAN_CU));
+});
+
+test('nhãn: không có giấy mời thì giữ nhãn cũ, cả trên ảnh; mở liên kết mời khi trang đang mở thì đổi nhãn', async () => {
+  const mau = [{ ma: 'M01', hoi: 'Quán ăn nhỏ', tra_loi: 'Mẫu', can_cu: [{ ma_van_ban: 'v', van_ban: 'V', vi_tri: 'Đ', trich: 'T' }] }];
+  const t = await dungTrang({ hash: '', mau });
+  assert.equal(t.$('#st-nhan').textContent, NHAN_CU);
+  await t.hoi('Quán ăn nhỏ');
+  await t.dongY();
+  await cho(() => t.$('#ket-qua').innerHTML, 'trả lời mẫu');
+  const luuAnh = async () => { chuVe = []; t.$('#anh').open = false; t.bam('anh'); await cho(() => t.$('#anh').open, 'mở ảnh'); };
+  await luuAnh();
+  assert.ok(chuVe.includes(NHAN_CU));
+  assert.equal(t.gui.length, 0);
+  t.dia.hash = `#moi=${MA}`;
+  t.cua.phat('hashchange');
+  assert.equal(t.$('#st-nhan').textContent, NHAN_AI);
+  await luuAnh();
+  assert.ok(chuVe.includes(NHAN_CU) && !chuVe.includes(NHAN_AI), 'câu mẫu còn trên màn thì ảnh của nó vẫn ghi dữ liệu mẫu');
+});
+
+test('nhãn hiệu lực của căn cứ: hiện trong khung trích, bản sao chép và ảnh, kèm ngày kho; chỉ là chữ', async () => {
+  const canCu = [{ ten: 'Luật PCCC', vi_tri: 'Điều 1', trich: 'T', nhan: ['khoản 1 được sửa', AC], dieu_kien: 'Chỉ ở TP.HCM' }];
+  const t = await thu({ traLoi: [{ ...TOT, can_cu: canCu, ngay_kho: '2026-12-16' }] });
+  t.moCanCu(0);
+  const ex = t.$('#kq-ex');
+  assert.deepEqual(ex.them.map((p) => [p.className, p.textContent]), [['ex-w', 'Chỉ ở TP.HCM'], ['vb-sua', 'khoản 1 được sửa'], ['vb-sua', AC]]);
+  assert.ok(!ex.innerHTML.includes('khoản 1 được sửa') && !ex.innerHTML.includes('<img'));
+  const NGAY = 'Kho văn bản cập nhật đến ngày 16/12/2026.';
+  assert.match(t.$('#ket-qua').innerHTML, /id="kq-kho"/);
+  assert.equal(t.$('#ket-qua').querySelector('#kq-kho').textContent, NGAY);
+  let chep = '';
+  Object.defineProperty(globalThis, 'navigator', { value: { clipboard: { writeText: async (s) => { chep = s; } } }, configurable: true, writable: true });
+  t.bam('chep');
+  t.bam('anh');
+  await cho(() => t.$('#anh').open, 'mở ảnh');
+  for (const s of ['Chỉ ở TP.HCM', 'khoản 1 được sửa', NGAY]) {
+    assert.ok(chep.includes(s), `sao chép: ${s}`);
+    assert.ok(chuVe.includes(s), `ảnh: ${s}`);
+  }
+});
+
+const FAQ = { loai: 'faq', faq: { hoi: 'Câu có sẵn?', tra_loi: 'Trả lời sẵn', can_cu: [] } };
+for (const [ten, tl, chon] of [['câu báo lỗi', { loai: 'tam-ngung' }, '.miss p'], ['câu thường gặp', FAQ, '.c-h']]) {
+  for (const dienThoai of [false, true]) {
+    test(`${ten} nằm dưới mép màn hình (${dienThoai ? 'điện thoại' : 'máy tính'}): chuyển tiêu điểm và cuộn tới`, async () => {
+      const t = await dungTrang({ traLoi: [tl], dienThoai });
+      const kq = t.$('#ket-qua');
+      kq.khung = { top: 784, bottom: 900 };
+      await t.hoi('Câu hỏi thử');
+      await t.dongY();
+      await t.xong();
+      assert.equal(document.activeElement, kq.querySelector(chon));
+      assert.match(kq.innerHTML, chon === '.c-h' ? /class="c-h" tabindex="-1"/ : /<p tabindex="-1">/);
+      // điện thoại: câu thường gặp thì khung trình diễn đã thu thành dải, cuộn tới dải như câu trả lời;
+      // câu báo lỗi thì khung còn mở đủ, phải cuộn tới chính câu báo
+      const dai = t.$('#an-dt');
+      const truoc = dai.cuon;
+      const [toi, kia, kiaTruoc] = dienThoai && tl === FAQ ? [dai, kq, 0] : [kq, dai, truoc];
+      const toiTruoc = toi.cuon;
+      await cho(() => toi.cuon === toiTruoc + 1, 'cuộn tới kết quả');
+      assert.equal(kia.cuon, kiaTruoc);
+    });
+  }
+}
+
+test('bấm "Hữu ích" nhiều lần chỉ gửi một góp ý', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  const b = t.bam('huu-ich');
+  t.bam('huu-ich', b);
+  await cho(() => t.$('#ket-qua').querySelector('.c-msg').textContent, 'góp ý');
+  t.bam('huu-ich', b);
+  await new Promise((r) => setTimeout(r, 30));
+  assert.equal(t.gui.filter((g) => g[0].endsWith('/gop-y')).length, 1);
+});
+
+test('faq.json không tải được: thẻ câu thường gặp của AI không ghi "Đã duyệt"', async () => {
+  const t = await dungTrang({ traLoi: [FAQ] });
+  const cu = globalThis.fetch;
+  assert.match((await (async () => { await t.hoi('Câu hỏi thử'); await t.dongY(); await t.xong(); return t; })()).$('#ket-qua').innerHTML, /Đã duyệt/);
+  globalThis.fetch = async (u, o) => (u.includes('faq.json') ? new Response('', { status: 500 }) : cu(u, o));
+  t.$('#ds-faq').innerHTML = 'x';
+  t.$('#thu-lai').phat('click');
+  await cho(() => t.$('#ds-faq').innerHTML === '', 'faq lỗi');
+  await t.hoi('Câu hỏi thử');
+  await cho(() => t.gui.length === 2, 'gọi máy');
+  await t.xong();
+  assert.doesNotMatch(t.$('#ket-qua').innerHTML, /Đã duyệt/);
 });

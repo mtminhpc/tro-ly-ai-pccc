@@ -5,6 +5,9 @@ const KHOA_MOI = 'giay_moi';
 const KHUON_MOI = /^[A-Z2-7]{24}$/;
 const KICH_BAN = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
+// Hạn chờ (mili giây): header của /hoi; im lặng giữa hai dòng (máy gửi dòng nhịp mỗi 15 giây); cả lượt góp ý
+export const HAN = { dau: 20000, im: 45000, gopY: 20000 };
+
 export const CHU_LOAI = {
   'giay-moi-sai': 'Mã mời không còn dùng được. Liên hệ người đã gửi mã.',
   'ngoai-gio': 'Trợ lý đang ngoài giờ hoạt động. Mời xem câu hỏi thường gặp.',
@@ -15,16 +18,18 @@ export const CHU_LOAI = {
   'het-luot': 'Anh/chị đã dùng hết lượt hỏi hôm nay. Mời quay lại ngày mai.',
 };
 
-/** '#moi=<mã>' thì lưu rồi gọi xoaHash(); không có thì đọc mã đã lưu. Sai khuôn: null. */
+export function luuGiayMoi(luu, ma) {
+  try { luu?.setItem(KHOA_MOI, ma); } catch { /* trình duyệt chặn lưu: chỉ dùng được trong lần mở này */ }
+}
+
+/** '#moi=<mã>' thì lưu rồi gọi xoaHash(); không có hoặc sai khuôn (liên kết bị cắt) thì đọc mã đã lưu, không thì null. */
 export function docGiayMoi(diaChiTrang, luu, xoaHash) {
   const dia = String(diaChiTrang);
   const i = dia.indexOf('#moi=');
   if (i >= 0) {
     const ma = dia.slice(i + 5);
     xoaHash?.();
-    if (!KHUON_MOI.test(ma)) return null;
-    try { luu?.setItem(KHOA_MOI, ma); } catch { /* trình duyệt chặn lưu: chỉ dùng được trong lần mở này */ }
-    return ma;
+    if (KHUON_MOI.test(ma)) { luuGiayMoi(luu, ma); return ma; }
   }
   try {
     const ma = luu?.getItem(KHOA_MOI) ?? '';
@@ -38,8 +43,8 @@ export function quenGiayMoi(luu) {
   try { luu?.removeItem(KHOA_MOI); } catch { /* không lưu được thì cũng không có gì để quên */ }
 }
 
-/** Đọc từng dòng NDJSON, gọi khiDong cho mỗi dòng; trả đối tượng cuối có `loai`. */
-export async function docNDJSON(body, khiDong) {
+/** Đọc từng dòng NDJSON, gọi khiDong cho mỗi dòng, khiNhan mỗi lần có dữ liệu về; trả đối tượng cuối có `loai`. */
+export async function docNDJSON(body, khiDong, khiNhan) {
   let cuoi = null;
   let du = '';
   const xet = (dong) => {
@@ -54,6 +59,7 @@ export async function docNDJSON(body, khiDong) {
     const giai = new TextDecoder();
     for (;;) {
       const { done, value } = await doc.read();
+      khiNhan?.();
       du += done ? giai.decode() : giai.decode(value, { stream: true });
       const ds = du.split('\n');
       du = ds.pop();
@@ -114,32 +120,49 @@ export async function layTurnstile(sitekey, action, { taiKichBan = napKichBan, h
   }
 }
 
-const guiJSON = (goi, url, than) => goi(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(than) });
+const guiJSON = (goi, url, than, signal) => goi(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(than), signal });
 
-export async function hoiAI({ diaChi, sitekey, ma, cau, boQuaFaq, dongY, khiBuoc, layTs = layTurnstile, goi = fetch }) {
+/** Đồng hồ hạn chờ của một lần gọi: quá hạn thì huỷ, fetch và việc đọc thân đang dở tự báo lỗi. */
+function henHuy() {
+  const huy = new AbortController();
+  let hen;
+  const tha = () => clearTimeout(hen);
+  return { signal: huy.signal, tha, dat(ms) { tha(); hen = setTimeout(() => huy.abort(), ms); } };
+}
+
+export async function hoiAI({ diaChi, sitekey, ma, cau, boQuaFaq, dongY, khiBuoc, layTs = layTurnstile, goi = fetch, han = HAN }) {
   if (!dongY) return { loai: 'can-dong-y' }; // chưa đồng ý: không nạp Turnstile, không gửi gì
   let ts;
   try { ts = await layTs(sitekey, 'hoi'); } catch { return { loai: 'xac-minh-lai' }; }
+  const hen = henHuy();
   try {
-    const r = await guiJSON(goi, `${diaChi}/hoi`, { cau, ma, dong_y: dongY, bo_qua_faq: boQuaFaq === true, ts });
+    hen.dat(han.dau);
+    const r = await guiJSON(goi, `${diaChi}/hoi`, { cau, ma, dong_y: dongY, bo_qua_faq: boQuaFaq === true, ts }, hen.signal);
     if (r.status !== 200) return { loai: 'khong-lien-lac' };
-    return await docNDJSON(r.body, (o) => { if (typeof o.buoc === 'string') khiBuoc?.(o.buoc); });
+    hen.dat(han.im);
+    return await docNDJSON(r.body, (o) => { if (typeof o.buoc === 'string') khiBuoc?.(o.buoc); }, () => hen.dat(han.im));
   } catch {
     return { loai: 'khong-lien-lac' };
+  } finally {
+    hen.tha();
   }
 }
 
 /** Thành công: {ok:true}; còn lại: {loai}. */
-export async function gopYAI({ diaChi, sitekey, ma, than, layTs = layTurnstile, goi = fetch }) {
+export async function gopYAI({ diaChi, sitekey, ma, than, layTs = layTurnstile, goi = fetch, han = HAN }) {
   let ts;
   try { ts = await layTs(sitekey, 'gop-y'); } catch { return { loai: 'xac-minh-lai' }; }
+  const hen = henHuy();
   try {
-    const r = await guiJSON(goi, `${diaChi}/gop-y`, { ...than, ma, ts });
+    hen.dat(han.gopY);
+    const r = await guiJSON(goi, `${diaChi}/gop-y`, { ...than, ma, ts }, hen.signal);
     const j = await r.json();
     if (r.status === 200 && j?.ok === true) return { ok: true };
     return { loai: r.status === 200 && typeof j?.loai === 'string' ? j.loai : 'khong-lien-lac' };
   } catch {
     return { loai: 'khong-lien-lac' };
+  } finally {
+    hen.tha();
   }
 }
 
@@ -160,8 +183,12 @@ export function doiKetQua(r) {
     hoi: null,
     tra_loi: chuoi(r?.noi_dung),
     luu_y: chuoi(r?.luu_y),
-    can_cu: mang(r?.can_cu).map((c) => ({ ma_van_ban: '', van_ban: tenVanBan(c), vi_tri: chuoi(c.vi_tri), trich: chuoi(c.trich) })),
+    can_cu: mang(r?.can_cu).map((c) => ({
+      ma_van_ban: '', van_ban: tenVanBan(c), vi_tri: chuoi(c.vi_tri), trich: chuoi(c.trich),
+      dieu_kien: chuoi(c.dieu_kien), nhan: Array.isArray(c.nhan) ? c.nhan.filter(chuoi) : [], // điều kiện áp dụng, cảnh báo sửa đổi
+    })),
     tham_khao: mang(r?.tham_khao).map((t) => ({ nguon: chuoi(t.nguon), ten: chuoi(t.ten), ngay: chuoi(t.ngay), link: chuoi(t.link) })),
     con_lai: Number.isInteger(r?.con_lai) ? r.con_lai : null,
+    ngay_kho: chuoi(r?.ngay_kho),
   };
 }
