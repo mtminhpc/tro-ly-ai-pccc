@@ -507,7 +507,7 @@ test('góp ý: email máy không nhận thì báo ngay ở ô, không gửi; ema
   assert.equal(t.gui[1][1].email, 'nguyen.an+pccc@thu.example.vn');
 });
 
-test('góp ý hết lượt: báo mai gửi lại, không nói về lượt hỏi, chữ còn nguyên', async () => {
+test('góp ý hết lượt: nói rõ là lượt góp ý, chữ còn nguyên', async () => {
   const t = await thu({ traLoi: [TOT] });
   const cu = globalThis.fetch;
   globalThis.fetch = async (u, o) => (u.endsWith('/gop-y') ? new Response('{"loai":"het-luot","noi_dung":""}') : cu(u, o));
@@ -515,6 +515,27 @@ test('góp ý hết lượt: báo mai gửi lại, không nói về lượt hỏ
   f.querySelector('#gy-nd').value = 'Sai điều khoản';
   f.phat('submit');
   await cho(() => f.querySelector('.gy-e').textContent, 'câu báo góp ý');
-  assert.equal(f.querySelector('.gy-e').textContent, 'Hôm nay anh/chị đã gửi đủ số góp ý. Mời gửi lại vào ngày mai.');
+  assert.equal(f.querySelector('.gy-e').textContent, 'Anh/chị đã hết lượt góp ý hôm nay (lượt hỏi tính riêng). Mời gửi góp ý lại vào ngày mai.');
   assert.equal(f.querySelector('#gy-nd').value, 'Sai điều khoản');
+});
+
+test('gửi góp ý mới: dòng cảm ơn cũ biến ngay lúc gửi, bị từ chối cũng không còn', async () => {
+  const t = await thu({ traLoi: [TOT] });
+  const msg = t.$('#ket-qua').querySelector('.c-msg');
+  t.bam('huu-ich');
+  await cho(() => msg.textContent, 'góp ý đầu');
+  const cu = globalThis.fetch;
+  let tha;
+  globalThis.fetch = (u, o) => (u.endsWith('/gop-y') ? new Promise((x) => { tha = () => x(new Response('{"loai":"het-luot"}')); }) : cu(u, o));
+  const f = moGopY(t);
+  f.querySelector('#gy-nd').value = 'Sai điều khoản';
+  f.phat('submit');
+  assert.equal(msg.textContent, '');
+  await cho(() => tha, 'gửi tới máy');
+  tha();
+  await cho(() => f.querySelector('.gy-e').textContent, 'câu báo góp ý');
+  assert.equal(msg.textContent, '');
+  msg.textContent = 'Cảm ơn. Góp ý đã được ghi nhận.';
+  t.bam('huu-ich');
+  assert.equal(msg.textContent, '');
 });

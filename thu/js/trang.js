@@ -45,7 +45,7 @@ const CAM_ON_GY_AI = 'Cảm ơn. Góp ý đã được ghi nhận.';
 // Nhãn ở đầu trang và trên ảnh khi câu trả lời do AI thật soạn; câu mẫu vẫn theo tinh_trang của trang-thai.json
 const NHAN_AI = 'Thử nghiệm kín, câu trả lời do AI soạn, cần đối chiếu văn bản gốc';
 const LOI_GY = 'Chưa gửi được góp ý. Thử lại sau ít phút.';
-const HET_LUOT_GY = 'Hôm nay anh/chị đã gửi đủ số góp ý. Mời gửi lại vào ngày mai.'; // câu het-luot của CHU_LOAI nói về lượt hỏi
+const HET_LUOT_GY = 'Anh/chị đã hết lượt góp ý hôm nay (lượt hỏi tính riêng). Mời gửi góp ý lại vào ngày mai.'; // câu het-luot của CHU_LOAI nói về lượt hỏi
 // Cùng khuôn với máy (_EMAIL trong tra_loi/may_chu.py): nhận rộng hơn thì máy bỏ cả góp ý mà người gửi không biết vì sao
 const KHUON_EMAIL = /^[\p{L}\p{N}_.+-]{1,64}@[\p{L}\p{N}_-]{1,63}(?:\.[\p{L}\p{N}_-]{1,63}){1,4}$/u;
 // Bước máy báo về -> [vị trí trong khung chờ, khoá nhật ký]
@@ -400,12 +400,12 @@ function xongHoi(q) {
   hienTraLoi();
 }
 function hienTraLoi() {
-  const { kq, ma } = traLoi;
+  const { kq, ma, ai } = traLoi;
   const dsMa = (kq.can_cu || []).map((k) => k.ma_van_ban).filter(Boolean);
-  hud?.tat(dsMa);
+  if (ai) hud?.tatAI(dsMa); else hud?.tat(dsMa);
   hud?.nhatKy.buoc('xong', `mã câu ${ma}`, 'nong');
   const soDoan = (kq.can_cu || []).length;
-  datPha('answer', `${soDoan} đoạn, ${new Set((kq.can_cu || []).map((k) => k.van_ban)).size} văn bản`);
+  datPha('answer', ai && !soDoan ? 'không có căn cứ' : `${soDoan} ${ai ? 'căn cứ' : 'đoạn'}, ${new Set((kq.can_cu || []).map((k) => k.van_ban)).size} văn bản`);
   el.kq.innerHTML = theTraLoiHTML(traLoi);
   dienCanhBao(kq.can_cu);
   if (kq.ngay_kho) el.kq.querySelector('#kq-kho').textContent = dongKho(kq);
@@ -471,7 +471,6 @@ function hienKetQuaAI(r, q) {
     return;
   }
   traLoi = null;
-  hud?.tat([]);
   const conLai = Number.isInteger(r.con_lai) ? `<p class="c-meta">Còn ${r.con_lai} câu hôm nay</p>` : '';
   const laFaq = Boolean(r.loai === 'faq' && r.faq);
   if (laFaq) {
@@ -479,11 +478,13 @@ function hienKetQuaAI(r, q) {
     nk?.buoc('xong', 'câu hỏi thường gặp', 'nong');
     datPha('answer', 'câu hỏi thường gặp');
     const c = doiKetQua({ ...r.faq, noi_dung: r.faq.tra_loi });
+    hud?.tatAI(c.can_cu.map((k) => k.ma_van_ban).filter(Boolean));
     el.kq.innerHTML = '<h2 class="c-h" tabindex="-1">Có phải ý anh/chị là câu này?</h2>' +
       `<p class="c-q">${esc(r.faq.hoi)}</p>${theFaqHTML(c, 'kq')}` +
       `<div class="btn-row"><button type="button" class="btn pri" data-act="bo-qua-faq">Không phải, trả lời câu của tôi</button></div>${conLai}`;
     dienCanhBao(c.can_cu);
   } else {
+    hud?.tat([]);
     nk?.buoc('xong', 'chưa có câu trả lời', 'bo');
     datPha('idle');
     if (r.loai !== 'chao') traCauLai(q);
@@ -571,6 +572,7 @@ function moGopY(nut) {
     else if (em && !KHUON_EMAIL.test(em)) m = 'Email chưa đúng dạng. Sửa lại hoặc để trống.';
     else if (em && !dongY) m = 'Muốn để lại email thì đánh dấu ô đồng ý, hoặc xoá email.';
     if (m) { loi.textContent = m; loi.hidden = false; return; }
+    baoThe(''); // dòng cảm ơn của lần gửi trước
     const t = traLoi;
     if (t?.ai) {
       if (dangGui) return;
@@ -776,6 +778,7 @@ function khiBam(e) {
     if (!traLoi.ai) baoThe(CAM_ON_GY);
     else {
       const t = traLoi;
+      baoThe('');
       guiGopY(t, { loai: 'huu-ich', chu: '', email: '', dong_y_email: false }).then((hong) => {
         if (traLoi !== t) return;
         if (hong) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Hữu ích'; }

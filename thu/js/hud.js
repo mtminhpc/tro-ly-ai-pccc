@@ -1,7 +1,8 @@
 // Lớp phân tích trang trí (canvas mạng sợi hội tụ). Chỉ để xem: khung chứa đặt aria-hidden.
-// taoHud(canvas, dsVanBan) -> { bat, tat, chieuSang, nhatKy }
+// taoHud(canvas, dsVanBan) -> { bat, tat, tatAI, chieuSang, nhatKy }
 //   bat()             : vào trạng thái đang tìm (sợi sáng dần, hội tụ)
 //   tat(dsMa?)        : hết tìm; dsMa là các ma_van_ban làm căn cứ (sáng lên), bỏ trống thì về nghỉ
+//   tatAI(ma)         : câu trả lời thật vừa về; ma là số hiệu (hoặc tên) văn bản của từng căn cứ, văn bản ngoài danh sách cũng hiện
 //   chieuSang(ma)     : làm sáng văn bản có ma_van_ban tương ứng trong chốc lát
 //   nhatKy.moi(cau)   : mở một lượt tra cứu mới trong nhật ký (các bước chờ, xếp từ trên xuống)
 //   nhatKy.buoc(khoa, chiTiet, kieu?) : đánh dấu một bước xong, có giờ; kieu 'nong' | 'bo'
@@ -49,7 +50,11 @@ export function taoHud(canvas, dsVanBan) {
       daCo.add(v.ma_van_ban);
       vb.push({ ma: v.ma_van_ban, nhan: String(v.nhan || v.ma_van_ban) });
     }
-    docs = vb.slice(0, 11);
+    xepCot(vb);
+  }
+  /** Các văn bản đứng ở cột trái; khung hẹp chỉ vẽ mấy tên đầu. */
+  function xepCot(ds) {
+    docs = ds.slice(0, 11);
     L = [...docs.map((d) => d.nhan), ...HE_THONG];
     GUARD = docs.length + 1;
   }
@@ -84,6 +89,18 @@ export function taoHud(canvas, dsVanBan) {
   };
   const taoTheVb = () => docs.map((d, i) => ({ i, t: tag(ngan(d.nhan, 28), 'căn cứ', { ma: d.ma }) }));
   let docTags = taoTheVb();
+  function veLaiCot() {
+    for (const { t } of docTags) { t.el.remove(); const j = tags.indexOf(t); if (j >= 0) tags.splice(j, 1); }
+    docTags = taoTheVb();
+    W = 0; resize();
+  }
+  let soCanCu = null; // số căn cứ của câu trả lời AI đang hiện; null: không phải câu AI
+  function boCauAI() {
+    if (soCanCu === null) return;
+    soCanCu = null;
+    xepCot(vb);
+    veLaiCot();
+  }
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -292,6 +309,13 @@ export function taoHud(canvas, dsVanBan) {
   }
   function setStrip(mode) {
     if (roT) { clearInterval(roT); roT = 0; }
+    const laAI = mode === 'answer' && soCanCu !== null;
+    if (roDoan) roDoan.parentElement.hidden = laAI; // máy không gửi số đoạn tìm thấy
+    if (laAI) {
+      const ten = docs.filter((d) => hotDocs.has(d.ma)).map((d) => d.nhan);
+      datRo(soCanCu ? `${soCanCu} căn cứ: ${ten.join(', ')}` : 'không có căn cứ', null);
+      return;
+    }
     if (mode === 'search') {
       datRo(vb.length ? vb[0].nhan : `${vb.length} văn bản`, 'đang tìm');
       if (!RM.matches && vb.length > 1) {
@@ -402,21 +426,32 @@ export function taoHud(canvas, dsVanBan) {
     /** Nạp danh sách văn bản sau khi dữ liệu tải xong (khung đã hiện từ trước). */
     datVanBan(ds) {
       nhanVanBan(ds);
-      for (const { t } of docTags) { t.el.remove(); const j = tags.indexOf(t); if (j >= 0) tags.splice(j, 1); }
-      docTags = taoTheVb();
+      soCanCu = null;
+      veLaiCot();
       T.idx.set('chỉ mục', `${vb.length} văn bản`);
       if (khoi && khoi.k.classList.contains('cho')) { const h = khoi.k.querySelector('.nk-q'); if (h) h.textContent = chuCho(); }
-      W = 0; resize();
       setStrip(P.state);
     },
     bat() {
+      boCauAI();
       hotDocs = new Set();
       datTrangThai('search');
     },
     tat(dsMa) {
+      boCauAI();
       hotDocs = new Set((dsMa || []).filter((m) => daCo.has(m)));
       datTrangThai(hotDocs.size || (dsMa && dsMa.length) ? 'answer' : 'idle');
       if (P.state === 'answer') datRo(null, `${dsMa.length} đoạn`);
+    },
+    tatAI(dsMa) {
+      soCanCu = dsMa.length;
+      hotDocs = new Set(dsMa);
+      // tên mẫu là số hiệu có thể kèm loại đứng trước ("NĐ 105/2025/NĐ-CP"); có chữ số ở trước thì là văn bản khác
+      const mau = (ma) => vb.find((v) => v.nhan === ma || (v.nhan.endsWith(` ${ma}`) && !/\d/.test(v.nhan.slice(0, -ma.length))));
+      const dan = [...hotDocs].map((ma) => ({ ma, mau: mau(ma) }));
+      xepCot([...dan.map((d) => ({ ma: d.ma, nhan: d.mau?.nhan ?? d.ma })), ...vb.filter((v) => !dan.some((d) => d.mau === v))]);
+      veLaiCot();
+      datTrangThai('answer');
     },
     chieuSang(maVanBan) {
       const until = performance.now() + 1800;

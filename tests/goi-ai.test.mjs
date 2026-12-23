@@ -159,7 +159,7 @@ test('doiKetQua: tên văn bản kèm số hiệu khi tên chưa chứa; trườ
   assert.equal(k.tra_loi, 'N');
   assert.equal(k.con_lai, 2);
   assert.deepEqual(k.can_cu.map((c) => c.van_ban), ['Luật PCCC (55/2024/QH15)', 'Nghị định 105/2025/NĐ-CP', 'QCVN 06']);
-  assert.ok(k.can_cu.every((c) => c.ma_van_ban === ''));
+  assert.deepEqual(k.can_cu.map((c) => c.ma_van_ban), ['55/2024/QH15', '105/2025/NĐ-CP', 'QCVN 06'], 'mã là số hiệu, không có thì tên văn bản');
   assert.deepEqual(doiKetQua({}), { hoi: null, tra_loi: '', luu_y: '', can_cu: [], tham_khao: [], con_lai: null, ngay_kho: '' });
 });
 

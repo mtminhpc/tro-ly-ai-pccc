@@ -184,7 +184,7 @@ export function doiKetQua(r) {
     tra_loi: chuoi(r?.noi_dung),
     luu_y: chuoi(r?.luu_y),
     can_cu: mang(r?.can_cu).map((c) => ({
-      ma_van_ban: '', van_ban: tenVanBan(c), vi_tri: chuoi(c.vi_tri), trich: chuoi(c.trich),
+      ma_van_ban: chuoi(c.so_hieu) || tenVanBan(c), van_ban: tenVanBan(c), vi_tri: chuoi(c.vi_tri), trich: chuoi(c.trich),
       dieu_kien: chuoi(c.dieu_kien), nhan: Array.isArray(c.nhan) ? c.nhan.filter(chuoi) : [], // điều kiện áp dụng, cảnh báo sửa đổi
     })),
     tham_khao: mang(r?.tham_khao).map((t) => ({ nguon: chuoi(t.nguon), ten: chuoi(t.ten), ngay: chuoi(t.ngay), link: chuoi(t.link) })),
