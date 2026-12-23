@@ -39,7 +39,8 @@ function nut() {
 let chuVe = [];
 
 async function cho(dk, ten) {
-  for (let i = 0; i < 400; i++) { if (dk()) return; await new Promise((r) => setTimeout(r, 5)); }
+  const han = Date.now() + 15000; // theo giờ, không đếm nhịp: 5 ms ở Linux là 5 ms, ở Windows khoảng 15 ms
+  while (Date.now() < han) { if (dk()) return; await new Promise((r) => setTimeout(r, 5)); }
   assert.fail(`chờ mãi: ${ten}`);
 }
 
