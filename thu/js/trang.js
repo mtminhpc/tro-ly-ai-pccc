@@ -387,7 +387,7 @@ function xongHoi(q) {
   const kq = timMinhHoa(q, mh);
   if (!kq) {
     traLoi = null;
-    hud?.tat([]);
+    hud?.tat([], true);
     hud?.nhatKy.buoc('xong', 'mời xem câu hỏi thường gặp', 'bo');
     datPha('idle');
     el.kq.innerHTML = `<div class="miss" role="status"><p>${esc(BAO_KHONG_KHOP)}</p><button type="button" class="btn pri" data-act="den-faq">Xem câu hỏi thường gặp</button></div>`;
@@ -484,7 +484,7 @@ function hienKetQuaAI(r, q) {
       `<div class="btn-row"><button type="button" class="btn pri" data-act="bo-qua-faq">Không phải, trả lời câu của tôi</button></div>${conLai}`;
     dienCanhBao(c.can_cu);
   } else {
-    hud?.tat([]);
+    hud?.tat([], true);
     nk?.buoc('xong', 'chưa có câu trả lời', 'bo');
     datPha('idle');
     if (r.loai !== 'chao') traCauLai(q);

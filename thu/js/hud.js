@@ -1,7 +1,7 @@
 // Lớp phân tích trang trí (canvas mạng sợi hội tụ). Chỉ để xem: khung chứa đặt aria-hidden.
 // taoHud(canvas, dsVanBan) -> { bat, tat, tatAI, chieuSang, nhatKy }
 //   bat()             : vào trạng thái đang tìm (sợi sáng dần, hội tụ)
-//   tat(dsMa?)        : hết tìm; dsMa là các ma_van_ban làm căn cứ (sáng lên), bỏ trống thì về nghỉ
+//   tat(dsMa?, daHoi?) : hết tìm; dsMa là các ma_van_ban làm căn cứ (sáng lên), bỏ trống thì về nghỉ; daHoi: đã hỏi mà không có câu trả lời
 //   tatAI(ma)         : câu trả lời thật vừa về; ma là số hiệu (hoặc tên) văn bản của từng căn cứ, văn bản ngoài danh sách cũng hiện
 //   chieuSang(ma)     : làm sáng văn bản có ma_van_ban tương ứng trong chốc lát
 //   nhatKy.moi(cau)   : mở một lượt tra cứu mới trong nhật ký (các bước chờ, xếp từ trên xuống)
@@ -94,7 +94,16 @@ export function taoHud(canvas, dsVanBan) {
     docTags = taoTheVb();
     W = 0; resize();
   }
+  let chuNghi = 'chưa có câu hỏi'; // dòng "Đang tra" khi khung nghỉ
   let soCanCu = null; // số căn cứ của câu trả lời AI đang hiện; null: không phải câu AI
+  // Tên gọn trong khung: bỏ phần ngoặc cuối ("QCVN 10:2025/BCA (kèm TT …)")
+  const boNgoac = (s) => s.replace(/(\S)\s+\([^()]*\)$/, '$1');
+  /** Số hiệu (hoặc tên) của căn cứ thành tên trong khung; trùng số hiệu với tên mẫu thì dùng tên mẫu. */
+  function tenKhung(ma) {
+    const so = boNgoac(ma);
+    // tên mẫu là số hiệu có thể kèm loại đứng trước ("NĐ 105/2025/NĐ-CP"); có chữ số ở trước thì là văn bản khác
+    return vb.map((v) => boNgoac(v.nhan)).find((t) => t === so || (t.endsWith(` ${so}`) && !/\d/.test(t.slice(0, -so.length)))) ?? so;
+  }
   function boCauAI() {
     if (soCanCu === null) return;
     soCanCu = null;
@@ -329,7 +338,7 @@ export function taoHud(canvas, dsVanBan) {
       datRo(ten.length ? ten.join(', ') : 'không thấy văn bản khớp', null);
       return;
     }
-    datRo('chưa có câu hỏi', 'chưa có');
+    datRo(chuNghi, 'chưa có');
   }
 
   function datTrangThai(s) {
@@ -401,7 +410,10 @@ export function taoHud(canvas, dsVanBan) {
       li.className = 'xong' + (kieu ? ' ' + kieu : '') + (RM.matches ? '' : ' moi');
       li.querySelector('.nk-ts').textContent = gio();
       li.querySelector('.nk-t > span').textContent = chiTiet ? ': ' + chiTiet : '';
-      if (khoa === 'xong') khoi.ket = chiTiet || '';
+      if (khoa === 'xong') {
+        khoi.ket = chiTiet || '';
+        for (const d of Object.values(khoi.dong)) if (!d.classList.contains('xong')) d.remove(); // bước máy không báo: không để trống giờ
+      }
       cuonXuong();
     },
   };
@@ -437,23 +449,27 @@ export function taoHud(canvas, dsVanBan) {
       hotDocs = new Set();
       datTrangThai('search');
     },
-    tat(dsMa) {
+    tat(dsMa, daHoi = false) {
       boCauAI();
+      chuNghi = daHoi ? 'chưa có câu trả lời' : 'chưa có câu hỏi';
       hotDocs = new Set((dsMa || []).filter((m) => daCo.has(m)));
       datTrangThai(hotDocs.size || (dsMa && dsMa.length) ? 'answer' : 'idle');
       if (P.state === 'answer') datRo(null, `${dsMa.length} đoạn`);
     },
     tatAI(dsMa) {
       soCanCu = dsMa.length;
-      hotDocs = new Set(dsMa);
-      // tên mẫu là số hiệu có thể kèm loại đứng trước ("NĐ 105/2025/NĐ-CP"); có chữ số ở trước thì là văn bản khác
-      const mau = (ma) => vb.find((v) => v.nhan === ma || (v.nhan.endsWith(` ${ma}`) && !/\d/.test(v.nhan.slice(0, -ma.length))));
-      const dan = [...hotDocs].map((ma) => ({ ma, mau: mau(ma) }));
-      xepCot([...dan.map((d) => ({ ma: d.ma, nhan: d.mau?.nhan ?? d.ma })), ...vb.filter((v) => !dan.some((d) => d.mau === v))]);
+      hotDocs = new Set(dsMa.map(tenKhung));
+      xepCot([...[...hotDocs].map((ten) => ({ ma: ten, nhan: ten })), ...vb.filter((v) => !hotDocs.has(boNgoac(v.nhan)))]);
       veLaiCot();
       datTrangThai('answer');
     },
-    chieuSang(maVanBan) {
+    chieuSang(ma) {
+      let maVanBan = ma;
+      if (soCanCu !== null) {
+        // câu AI: chỉ làm sáng văn bản nó dẫn, không lẫn căn cứ của câu thường gặp bên dưới
+        maVanBan = tenKhung(vb.find((v) => v.ma === ma)?.nhan ?? ma);
+        if (!hotDocs.has(maVanBan)) return;
+      }
       const until = performance.now() + 1800;
       pingUntil = until;
       for (const { t } of docTags) {
