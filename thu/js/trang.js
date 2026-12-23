@@ -623,7 +623,6 @@ function xuongDong(ctx, chu, rong) {
 }
 // Vẽ lại thẻ trả lời lên canvas (không dùng thư viện), nền sáng, ra PNG
 async function taoAnh(t) {
-  if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch { /* dùng phông dự phòng */ } }
   const SERIF = "'Source Serif 4', Georgia, serif";
   const RONG = 1080, LE = 64, ND = RONG - LE * 2;
   const k = t.kq;
@@ -657,6 +656,15 @@ async function taoAnh(t) {
   khoi.push({ f: 'italic 400 23px', c: '#46534F', t: DISC_NGAN, lh: 34, sau: 12 });
   khoi.push({ f: '700 27px', c: '#8A2E05', t: 'Khi có cháy, gọi ngay 114.', lh: 38 });
 
+  // Phông chỉ dùng trong ảnh nên phải tự gọi tải, kèm chữ để có cả phần tiếng Việt; hỏng hoặc quá 3 giây thì vẽ bằng phông dự phòng
+  if (document.fonts && document.fonts.load) {
+    let het;
+    await Promise.race([
+      Promise.allSettled(khoi.filter((b) => b.f).map(async (b) => document.fonts.load(`${b.f} ${SERIF}`, b.t))),
+      new Promise((r) => { het = setTimeout(r, 3000); }),
+    ]);
+    clearTimeout(het);
+  }
   const cv = document.createElement('canvas');
   const ctx = cv.getContext('2d');
   const chay = (ve) => {
