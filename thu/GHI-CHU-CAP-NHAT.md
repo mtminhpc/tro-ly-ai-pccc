@@ -2,7 +2,7 @@
 
 ## TL3 — cập nhật câu hỏi thường gặp 24/12/2026
 - Sạc xe điện ở chung cư: tách riêng yêu cầu cho khu sạc trong nhà và ngoài nhà; khu ngoài nhà cũng phải được giám sát 24/24 giờ.
-- Quán ăn thuộc diện quản lý: thêm việc gửi báo cáo trước ngày 15/6 và trước ngày 15/12 hằng năm.
+- Quán ăn thuộc diện quản lý: thêm việc gửi báo cáo trước ngày 15/6 và trước ngày 15/12 hằng năm, duy trì lối thoát nạn và giải pháp ngăn cháy.
 - Nhà trọ: nói rõ mốc 200 m² khi chủ ở cùng nhà và trường hợp nhà từ 3 tầng nên hỏi Công an phường, xã.
 - Tạp hóa, cửa hàng nhỏ, kho, xưởng: tách trường hợp nằm trong nhà ở (từ 50 m² diện tích kinh doanh) và cửa hàng riêng; nêu trường hợp nên hỏi Công an phường, xã.
 - Xưởng trong nhà ở: thêm phương tiện chữa cháy, lối thoát nạn và những việc phải làm khi từ 50 m² trở lên.

@@ -300,13 +300,31 @@
    "ma": "F07",
    "chu_de": "quan-an",
    "hoi": "Quán ăn thuộc diện quản lý về PCCC thì chủ quán phải chuẩn bị những gì?",
-   "tra_loi": "Chủ quán (người đứng đầu cơ sở) phải: có nội quy PCCC; trang bị phương tiện chữa cháy theo quy định; có phương án chữa cháy, cứu nạn, cứu hộ tự xây dựng, phê duyệt theo Mẫu số PC06 và tổ chức thực tập ít nhất mỗi năm một lần; thành lập Đội PCCC và CNCH cơ sở nếu có từ 20 người thường xuyên làm việc trở lên, dưới 20 người thì phân công người làm nhiệm vụ PCCC bằng văn bản; chủ quán và người làm nhiệm vụ này phải được huấn luyện nghiệp vụ; tự kiểm tra, lập và quản lý hồ sơ PCCC; gửi báo cáo kết quả công tác PCCC (Mẫu số PC04) đến Ủy ban nhân dân cấp xã, cơ quan Công an, cơ quan chuyên môn về xây dựng trực tiếp quản lý, hoặc cập nhật trên hệ thống Cơ sở dữ liệu về PCCC, trước ngày 15/6 và trước ngày 15/12 hằng năm; trang bị, kết nối thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027 và khai báo dữ liệu của quán trong không quá 03 ngày sau khi kết nối. Quán có tổng diện tích sàn từ 300 m² trở lên (quán trong nhà ở: từ 200 m² diện tích phục vụ kinh doanh) còn phải mua bảo hiểm cháy, nổ bắt buộc.",
+   "tra_loi": "Chủ quán (người đứng đầu cơ sở) phải: có nội quy PCCC; trang bị phương tiện chữa cháy theo quy định; duy trì lối thoát nạn, giải pháp ngăn cháy; có phương án chữa cháy, cứu nạn, cứu hộ tự xây dựng, phê duyệt theo Mẫu số PC06 và tổ chức thực tập ít nhất mỗi năm một lần; thành lập Đội PCCC và CNCH cơ sở nếu có từ 20 người thường xuyên làm việc trở lên, dưới 20 người thì phân công người làm nhiệm vụ PCCC bằng văn bản; chủ quán và người làm nhiệm vụ này phải được huấn luyện nghiệp vụ; tự kiểm tra, lập và quản lý hồ sơ PCCC; gửi báo cáo kết quả công tác PCCC (Mẫu số PC04) đến Ủy ban nhân dân cấp xã, cơ quan Công an, cơ quan chuyên môn về xây dựng trực tiếp quản lý, hoặc cập nhật trên hệ thống Cơ sở dữ liệu về PCCC, trước ngày 15/6 và trước ngày 15/12 hằng năm; trang bị, kết nối thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027 và khai báo dữ liệu của quán trong không quá 03 ngày sau khi kết nối. Quán có tổng diện tích sàn từ 300 m² trở lên (quán trong nhà ở: từ 200 m² diện tích phục vụ kinh doanh) còn phải mua bảo hiểm cháy, nổ bắt buộc.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
      "vi_tri": "Điều 23 khoản 1",
      "trich": "Có nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ phù hợp với từng loại hình cơ sở … Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Có phương án chữa cháy, cứu nạn, cứu hộ … phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1 điểm d",
+     "trich": "Thực hiện các yêu cầu về phòng cháy và chữa cháy quy định tại các điểm a, b, c, d, đ và e khoản 1 Điều 16 của Luật này"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 16 khoản 1 điểm c, điểm d",
+     "trich": "Giải pháp thoát nạn … Dự kiến bậc chịu lửa, giải pháp ngăn cháy, chống cháy lan"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 13 khoản 1 điểm h, khoản 2 điểm đ",
+     "trich": "Duy trì giải pháp thoát nạn, ngăn cháy, chống cháy lan, chống khói … Nội dung kiểm tra thường xuyên theo quy định tại các điểm d, e, h và điểm l khoản 1 Điều này"
     },
     {
      "ma_van_ban": "nd-105-2025",
