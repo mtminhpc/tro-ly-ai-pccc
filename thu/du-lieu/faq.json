@@ -1,6 +1,6 @@
 {
  "phien_ban": "TL3",
- "cap_nhat": "2026-12-23",
+ "cap_nhat": "2026-12-24",
  "cau": [
   {
    "ma": "F01",
@@ -75,7 +75,7 @@
      "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 200 m2 trở lên"
     }
    ],
-   "luu_y": "Danh mục cơ sở không ghi riêng tên \"nhà trọ\"; cách xếp này theo mục 14 Phụ lục I NĐ 105/2025 và câu trả lời công dân của Cục số 731 ngày 30/12/2025 (về một nhà trọ 4 tầng). Trường hợp chủ ở cùng nhà: câu trả lời số 128 ngày 29/07/2025. Khi thiết kế, QCVN 06:2022/BXD cũng xếp nhà trọ cùng nhóm với khách sạn, nhà nghỉ (nhóm F1.2)."
+   "luu_y": "Danh mục cơ sở không ghi riêng tên \"nhà trọ\"; cách xếp này theo mục 14 Phụ lục I NĐ 105/2025 và câu trả lời công dân của Cục số 731 ngày 30/12/2025 (về một nhà trọ 4 tầng). Trường hợp chủ ở cùng nhà: câu trả lời số 128 ngày 29/07/2025. Theo danh mục, nhà ở kết hợp kinh doanh chỉ vào nhóm nguy hiểm về cháy, nổ khi diện tích cho thuê, kinh doanh từ 200 m² trở lên. Nếu nhà từ 3 tầng trở lên mà dưới mức này, nên hỏi Công an phường, xã xem nhà mình được xếp là nhà ở kết hợp kinh doanh hay cơ sở lưu trú, vì cơ sở lưu trú từ 3 tầng trở lên đã thuộc nhóm này. Khi thiết kế, QCVN 06:2022/BXD cũng xếp nhà trọ cùng nhóm với khách sạn, nhà nghỉ (nhóm F1.2)."
   },
   {
    "ma": "F02",
@@ -300,7 +300,7 @@
    "ma": "F07",
    "chu_de": "quan-an",
    "hoi": "Quán ăn thuộc diện quản lý về PCCC thì chủ quán phải chuẩn bị những gì?",
-   "tra_loi": "Chủ quán (người đứng đầu cơ sở) phải: có nội quy PCCC; trang bị phương tiện chữa cháy theo quy định; có phương án chữa cháy, cứu nạn, cứu hộ tự xây dựng, phê duyệt theo Mẫu số PC06 và tổ chức thực tập ít nhất mỗi năm một lần; thành lập Đội PCCC và CNCH cơ sở nếu có từ 20 người thường xuyên làm việc trở lên, dưới 20 người thì phân công người làm nhiệm vụ PCCC bằng văn bản; chủ quán và người làm nhiệm vụ này phải được huấn luyện nghiệp vụ; tự kiểm tra và lập, quản lý hồ sơ PCCC; trang bị, kết nối thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027 và khai báo dữ liệu của quán trong không quá 03 ngày sau khi kết nối. Quán có tổng diện tích sàn từ 300 m² trở lên (quán trong nhà ở: từ 200 m² diện tích phục vụ kinh doanh) còn phải mua bảo hiểm cháy, nổ bắt buộc.",
+   "tra_loi": "Chủ quán (người đứng đầu cơ sở) phải: có nội quy PCCC; trang bị phương tiện chữa cháy theo quy định; có phương án chữa cháy, cứu nạn, cứu hộ tự xây dựng, phê duyệt theo Mẫu số PC06 và tổ chức thực tập ít nhất mỗi năm một lần; thành lập Đội PCCC và CNCH cơ sở nếu có từ 20 người thường xuyên làm việc trở lên, dưới 20 người thì phân công người làm nhiệm vụ PCCC bằng văn bản; chủ quán và người làm nhiệm vụ này phải được huấn luyện nghiệp vụ; tự kiểm tra, lập và quản lý hồ sơ PCCC; gửi báo cáo kết quả công tác PCCC (Mẫu số PC04) đến Ủy ban nhân dân cấp xã, cơ quan Công an, cơ quan chuyên môn về xây dựng trực tiếp quản lý, hoặc cập nhật trên hệ thống Cơ sở dữ liệu về PCCC, trước ngày 15/6 và trước ngày 15/12 hằng năm; trang bị, kết nối thiết bị truyền tin báo cháy chậm nhất ngày 01/7/2027 và khai báo dữ liệu của quán trong không quá 03 ngày sau khi kết nối. Quán có tổng diện tích sàn từ 300 m² trở lên (quán trong nhà ở: từ 200 m² diện tích phục vụ kinh doanh) còn phải mua bảo hiểm cháy, nổ bắt buộc.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -349,6 +349,12 @@
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Điều 13 khoản 2 điểm đ",
      "trich": "Người đứng đầu cơ sở tự tổ chức kiểm tra thường xuyên, định kỳ đối với cơ sở thuộc phạm vi quản lý"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 14 khoản 2",
+     "trich": "Gửi báo cáo kết quả thực hiện công tác phòng cháy, chữa cháy của cơ sở theo Mẫu số PC04 kèm theo Nghị định này đến Ủy ban nhân dân cấp xã, cơ quan Công an, cơ quan chuyên môn về xây dựng trực tiếp quản lý hoặc cập nhật thông tin, dữ liệu trên hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy trước ngày 15 tháng 6 và trước ngày 15 tháng 12 hằng năm"
     },
     {
      "ma_van_ban": "nd-105-2025",
@@ -564,19 +570,31 @@
    "ma": "F13",
    "chu_de": "chung-cu",
    "hoi": "Chung cư bố trí chỗ sạc xe điện phải theo quy định gì?",
-   "tra_loi": "Từ ngày 15/12/2026, khu vực sạc xe điện của nhà chung cư phải ưu tiên bố trí ngoài trời, trên mặt đất; đặt ở tầng bán hầm, tầng hầm thì phải có giải pháp đưa xe bị cháy ra ngoài hoặc cô lập xe bị cháy. Khu vực sạc phải là khoang cháy riêng, có hệ thống báo cháy tự động, camera kết nối về phòng trực có người trực 24/24 giờ, hệ thống chữa cháy tự động và thiết bị cảnh báo khí CO, HF. Chung cư hiện hữu phải rà soát xong trong 6 tháng.",
+   "tra_loi": "Từ ngày 15/12/2026, khu sạc xe điện của chung cư phải ưu tiên đặt ngoài trời, trên mặt đất; không bố trí được mới đặt ở tầng bán hầm, tầng hầm và phải có giải pháp đưa xe bị cháy ra ngoài hoặc cô lập xe bị cháy. Khu sạc trong nhà phải là khoang cháy riêng, có báo cháy tự động, chữa cháy tự động, camera kết nối về phòng trực 24/24 giờ và cảnh báo khí CO, HF. Khu sạc ngoài nhà phải giữ khoảng cách phòng cháy với nhà, công trình lân cận theo quy chuẩn và không dưới 3 m (có tường hoặc vách đặc không cháy cao từ 2 m thì được giảm, nhưng không dưới 1 m), có phương tiện chữa cháy và được giám sát 24/24 giờ. Chung cư hiện hữu phải rà soát xong trong 6 tháng kể từ ngày 15/12/2026; chỗ chưa đạt phải sửa chữa, cải tạo, trừ khu sạc đã được thẩm duyệt, thẩm định thiết kế PCCC hoặc đã đáp ứng yêu cầu của cơ quan có thẩm quyền trước ngày này.",
    "can_cu": [
     {
      "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
      "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
-     "vi_tri": "mục 2.10.2.1",
-     "trich": "Phải theo thứ tự ưu tiên: ngoài trời, trên mặt đất, tầng bán hầm, tầng hầm 1 rồi đến các tầng hầm tiếp theo … giải pháp phù hợp, hiệu quả để giải phóng xe bị cháy ra khỏi nhà chung cư hoặc cô lập xe bị cháy … Khu vực sạc phải được bố trí thành khoang cháy riêng … Hệ thống báo cháy tự động, hệ thống camera giám sát kết nối về phòng trực có người trực 24/24 giờ … Hệ thống chữa cháy tự động … Phải có cảnh báo khí carbon monoxide (CO) và Hydrofluoric acid (HF)"
+     "vi_tri": "mục 2.10.2.1 điểm a, điểm e",
+     "trich": "Phải theo thứ tự ưu tiên: ngoài trời, trên mặt đất, tầng bán hầm, tầng hầm 1 rồi đến các tầng hầm tiếp theo … giải pháp phù hợp, hiệu quả để giải phóng xe bị cháy ra khỏi nhà chung cư hoặc cô lập xe bị cháy … Yêu cầu về phòng cháy chữa cháy cho khu vực để xe điện trong nhà chung cư phải tuân thủ … Khu vực sạc phải được bố trí thành khoang cháy riêng … Hệ thống báo cháy tự động, hệ thống camera giám sát kết nối về phòng trực có người trực 24/24 giờ … Hệ thống chữa cháy tự động … Phải có cảnh báo khí carbon monoxide (CO) và Hydrofluoric acid (HF)"
+    },
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "mục 2.10.2.1 điểm i",
+     "trich": "Khoảng cách từ khu vực sạc xe điện đến nhà, công trình hoặc kết cấu lân cận phải tuân thủ về khoảng cách phòng cháy chống cháy nhưng không nhỏ hơn 3 m. Cho phép giảm khoảng cách này nhưng không nhỏ hơn 1 m nếu có tường hoặc vách ngăn đặc làm bằng vật liệu không cháy có chiều cao tối thiểu 2 m … Khu vực sạc xe điện phải được trang bị phương tiện chữa cháy phù hợp theo quy định"
+    },
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "mục 3.5",
+     "trich": "Khu vực để xe điện, khu vực sạc xe điện, khu vực đổi pin phải được giám sát 24/24 giờ"
     },
     {
      "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
      "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
      "vi_tri": "Điều 2 Thông tư 31/2026/TT-BXD",
-     "trich": "Thông tư này có hiệu lực kể từ ngày 15 tháng 12 năm 2026 … trong thời hạn 6 tháng kể từ ngày Thông tư này có hiệu lực thi hành, chủ sở hữu nhà chung cư theo quy định của pháp luật nhà ở hoặc tổ chức, cá nhân được ủy quyền phải hoàn thành việc rà soát"
+     "trich": "Thông tư này có hiệu lực kể từ ngày 15 tháng 12 năm 2026 … trong thời hạn 6 tháng kể từ ngày Thông tư này có hiệu lực thi hành, chủ sở hữu nhà chung cư theo quy định của pháp luật nhà ở hoặc tổ chức, cá nhân được ủy quyền phải hoàn thành việc rà soát theo quy định tại điểm 3.3 của quy chuẩn này; trường hợp chưa tuân thủ các quy định của quy chuẩn này thì phải thực hiện sửa chữa, cải tạo công trình"
     }
    ],
    "luu_y": "Khu vực sạc đã được thẩm định, thẩm duyệt thiết kế PCCC hoặc đã đáp ứng yêu cầu của cơ quan có thẩm quyền trước ngày 15/12/2026 thì tiếp tục thực hiện; thiết kế đã duyệt nhưng chưa có khu vực sạc thì phải rà soát theo quy chuẩn mới, chưa đạt phải cải tạo (điểm 3.3 bổ sung, Sửa đổi 01:2026 QCVN 04:2021/BXD, Thông tư 31/2026/TT-BXD)."

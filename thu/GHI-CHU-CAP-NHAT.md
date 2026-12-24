@@ -1,5 +1,10 @@
 # Ghi chú cập nhật — Trợ lý AI tư vấn kiến thức pháp luật về PCCC và CNCH
 
+## TL3 — cập nhật câu hỏi thường gặp 24/12/2026
+- Sạc xe điện ở chung cư: tách riêng yêu cầu cho khu sạc trong nhà và ngoài nhà; khu ngoài nhà cũng phải được giám sát 24/24 giờ.
+- Quán ăn thuộc diện quản lý: thêm việc gửi báo cáo trước ngày 15/6 và trước ngày 15/12 hằng năm.
+- Nhà trọ: nói rõ mốc 200 m² khi chủ ở cùng nhà và trường hợp nhà từ 3 tầng nên hỏi Công an phường, xã.
+
 ## TL3 — cập nhật câu hỏi thường gặp 23/12/2026
 - Viết lại 6 câu cho rõ và đủ hơn: nhà trọ có thuộc diện quản lý không, trách nhiệm của chủ trọ và người thuê, nhà trọ trong hẻm nhỏ, diện tích quán ăn thuộc diện quản lý, việc chủ quán ăn phải chuẩn bị, xử phạt khi chưa lắp thiết bị truyền tin báo cháy.
 - Tách riêng trường hợp chủ ở cùng nhà với phòng cho thuê, quán ăn trong nhà ở; thêm căn cứ cho các phần mới.
