@@ -712,9 +712,21 @@
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Phụ lục I mục 32",
      "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 21",
+     "trich": "Cơ sở sản xuất công nghiệp có nhà phục vụ sản xuất thuộc hạng nguy hiểm cháy nổ A, B; cơ sở sản xuất công nghiệp có nhà phục vụ sản xuất thuộc hạng nguy hiểm cháy C; cơ sở sản xuất công nghiệp có nhà phục vụ sản xuất thuộc hạng nguy hiểm cháy D, E có tổng khối tích từ 2.500 m3 trở lên hoặc tổng diện tích sàn từ 500 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "qcvn-06-2022-bxd",
+     "van_ban": "QCVN 06:2022/BXD (Sửa đổi 1:2023)",
+     "vi_tri": "Phụ lục C Bảng C.1",
+     "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi)"
     }
    ],
-   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc."
+   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nghị định 105/2025/NĐ-CP không ghi rõ xưởng hạng nguy hiểm cháy A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện quản lý hay không (xưởng làm hàng giấy, vải, gỗ, nhựa thường thuộc hạng C); trường hợp này nên hỏi Công an phường, xã."
   },
   {
    "ma": "F17",

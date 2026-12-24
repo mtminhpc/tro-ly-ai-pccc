@@ -5,6 +5,7 @@
 - Quán ăn thuộc diện quản lý: thêm việc gửi báo cáo trước ngày 15/6 và trước ngày 15/12 hằng năm.
 - Nhà trọ: nói rõ mốc 200 m² khi chủ ở cùng nhà và trường hợp nhà từ 3 tầng nên hỏi Công an phường, xã.
 - Tạp hóa, cửa hàng nhỏ, kho, xưởng: tách trường hợp nằm trong nhà ở (từ 50 m² diện tích kinh doanh) và cửa hàng riêng; nêu trường hợp nên hỏi Công an phường, xã.
+- Xưởng trong nhà ở: thêm lưu ý xưởng dưới 50 m² làm hàng cháy được (giấy, vải, gỗ, nhựa) nên hỏi Công an phường, xã.
 
 ## TL3 — cập nhật câu hỏi thường gặp 23/12/2026
 - Viết lại 6 câu cho rõ và đủ hơn: nhà trọ có thuộc diện quản lý không, trách nhiệm của chủ trọ và người thuê, nhà trọ trong hẻm nhỏ, diện tích quán ăn thuộc diện quản lý, việc chủ quán ăn phải chuẩn bị, xử phạt khi chưa lắp thiết bị truyền tin báo cháy.
