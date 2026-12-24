@@ -381,13 +381,19 @@
    "ma": "F08",
    "chu_de": "cua-hang",
    "hoi": "Cửa hàng tạp hóa, cửa hàng quần áo nhỏ có thuộc diện quản lý về PCCC không?",
-   "tra_loi": "Cửa hàng kinh doanh hàng hóa dễ cháy có tổng diện tích phục vụ kinh doanh từ 30 m² trở lên thuộc diện quản lý. Quần áo, vải, giấy, đồ nhựa, đồ gỗ là chất cháy được ở thể rắn, thường được coi là hàng dễ cháy, nên cửa hàng loại này từ 30 m² diện tích kinh doanh trở lên là thuộc diện quản lý. Cửa hàng hàng hóa khó cháy, hoặc hàng không cháy đựng trong bao bì dễ cháy, có ngưỡng từ 300 m² trở lên. Cửa hàng trong nhà ở còn xét ngưỡng nhà ở kết hợp kinh doanh: diện tích phục vụ kinh doanh từ 50 m² trở lên.",
+   "tra_loi": "Tùy cửa hàng có nằm trong nhà ở hay không. Cửa hàng trong nhà đang ở (tạp hóa, quần áo hay hàng khác, trừ gas, xăng dầu) xét theo nhà ở kết hợp sản xuất, kinh doanh: thuộc diện quản lý khi diện tích phục vụ kinh doanh từ 50 m² trở lên, không tính phần chỉ để ở. Cửa hàng riêng, không có người ở: tạp hóa, cửa hàng tiện lợi từ 100 m² diện tích kinh doanh trở lên; cửa hàng bán hàng dễ cháy (thường gồm quần áo, vải, giấy, đồ nhựa, đồ gỗ) từ 30 m² trở lên; cửa hàng chỉ bán hàng khó cháy, hoặc hàng không cháy đựng trong bao bì dễ cháy, từ 300 m² trở lên. Cửa hàng bán gas, xăng dầu thuộc diện quản lý dù lớn hay nhỏ. Nhỏ hơn các mức này vẫn phải bảo đảm an toàn PCCC; cửa hàng trong nhà ở bán hàng có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với chỗ ở.",
    "can_cu": [
     {
      "ma_van_ban": "nd-105-2025",
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Phụ lục I mục 12",
      "trich": "Cơ sở kinh doanh hàng hóa dễ cháy có tổng diện tích phục vụ kinh doanh từ 30 m2 trở lên; cơ sở kinh doanh hàng hóa khó cháy hoặc hàng hóa không cháy đựng trong bao bì dễ cháy có tổng diện tích phục vụ kinh doanh từ 300 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 13",
+     "trich": "Cơ sở kinh doanh khí đốt; cửa hàng xăng dầu"
     },
     {
      "ma_van_ban": "nd-105-2025",
@@ -400,9 +406,15 @@
      "van_ban": "QCVN 06:2022/BXD (Sửa đổi 1:2023)",
      "vi_tri": "Phụ lục C Bảng C.1",
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi)"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 21 khoản 1 điểm c",
+     "trich": "phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở"
     }
    ],
-   "luu_y": "Hàng hóa dễ cháy hay khó cháy xác định theo quy định pháp luật và tính chất thực tế của hàng; nếu chưa rõ, hỏi cơ quan Công an để được hướng dẫn."
+   "luu_y": "Danh mục không ghi riêng tên tạp hóa. Mức 100 m² theo câu trả lời công dân của Cục Cảnh sát PCCC và CNCH số 1078 ngày 09/04/2026 về cửa hàng tiện lợi; trang này hiểu tạp hóa tương tự, Cục chưa trả lời riêng về tạp hóa. Hai trường hợp có thể bị tính theo mức 30 m² của hàng dễ cháy, nên hỏi Công an phường, xã: tạp hóa riêng từ 30 đến dưới 100 m² bán chủ yếu hàng dễ cháy; cửa hàng trong nhà ở từ 30 đến dưới 50 m² bán hàng dễ cháy. Hàng dễ cháy hay khó cháy xác định theo quy định pháp luật và tính chất thực tế của hàng."
   },
   {
    "ma": "F09",
@@ -636,7 +648,7 @@
    "ma": "F15",
    "chu_de": "kho-xuong",
    "hoi": "Kho chứa hàng, xưởng sản xuất, bãi phế liệu có thuộc diện quản lý về PCCC không?",
-   "tra_loi": "Kho chứa hàng hạng nguy hiểm cháy nổ A, B hoặc hạng nguy hiểm cháy C thuộc diện quản lý không phụ thuộc quy mô; kho hạng D, E thuộc diện quản lý khi tổng khối tích từ 2.500 m³ trở lên hoặc tổng diện tích sàn từ 500 m² trở lên. Chất, vật liệu cháy được ở thể rắn (như giấy, vải, gỗ, nhựa) thuộc hạng C, nên kho hàng thông thường loại này thuộc diện quản lý dù nhỏ; hạng E là chất, vật liệu không cháy ở trạng thái nguội. Bãi chứa hàng hóa, vật tư, phế liệu cháy được từ 500 m² trở lên cũng thuộc diện quản lý.",
+   "tra_loi": "Kho hàng và xưởng sản xuất công nghiệp xét theo hạng nguy hiểm cháy: hạng A, B, C thuộc diện quản lý dù lớn hay nhỏ; hạng D, E thuộc diện khi tổng khối tích từ 2.500 m³ trở lên hoặc tổng diện tích sàn từ 500 m² trở lên. Hàng, vật liệu rắn cháy được như giấy, vải, gỗ, nhựa thường thuộc hạng C; vật liệu không cháy ở trạng thái nguội thuộc hạng E. Kho, xưởng trong nhà đang ở xét theo nhà ở kết hợp sản xuất, kinh doanh: từ 50 m² diện tích phục vụ sản xuất, kinh doanh trở lên. Bãi chứa hàng hóa, vật tư, phế liệu cháy được thuộc diện khi có diện tích từ 500 m² trở lên.",
    "can_cu": [
     {
      "ma_van_ban": "nd-105-2025",
@@ -657,13 +669,25 @@
      "trich": "Bãi chứa hàng hóa, vật tư, phế liệu cháy được có diện tích từ 500 m² trở lên"
     },
     {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 32",
+     "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Phụ lục I mục 12",
+     "trich": "Cơ sở kinh doanh hàng hóa dễ cháy có tổng diện tích phục vụ kinh doanh từ 30 m2 trở lên; cơ sở kinh doanh hàng hóa khó cháy hoặc hàng hóa không cháy đựng trong bao bì dễ cháy có tổng diện tích phục vụ kinh doanh từ 300 m2 trở lên"
+    },
+    {
      "ma_van_ban": "qcvn-06-2022-bxd",
      "van_ban": "QCVN 06:2022/BXD (Sửa đổi 1:2023)",
      "vi_tri": "Phụ lục C Bảng C.1",
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi) … E Nguy hiểm cháy thấp | Các chất và vật liệu không cháy ở trạng thái nguội"
     }
    ],
-   "luu_y": "Cơ sở sản xuất công nghiệp tính tương tự theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Xưởng trong nhà ở xem thêm quy định nhà ở kết hợp sản xuất, kinh doanh."
+   "luu_y": "Xưởng xét theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Nghị định không ghi rõ kho, xưởng hạng A, B, C trong nhà ở dưới 50 m² có thuộc diện hay không; trường hợp này nên hỏi Công an phường, xã. Kho hàng không cháy đựng trong bao bì dễ cháy (như gạch trong thùng các-tông): Cục từng trả lời theo mức từ 300 m² diện tích kinh doanh (câu số 138 ngày 29/07/2025)."
   },
   {
    "ma": "F16",
