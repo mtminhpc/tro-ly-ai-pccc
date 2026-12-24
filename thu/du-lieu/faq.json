@@ -335,8 +335,8 @@
     {
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
-     "vi_tri": "Điều 45 khoản 1 điểm c",
-     "trich": "Đối tượng được huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ bao gồm … Người đứng đầu cơ sở"
+     "vi_tri": "Điều 45 khoản 1 điểm c, điểm đ",
+     "trich": "Đối tượng được huấn luyện, bồi dưỡng nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ bao gồm … Người đứng đầu cơ sở … Người được phân công thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ tại cơ sở"
     },
     {
      "ma_van_ban": "nd-105-2025",
@@ -414,7 +414,7 @@
      "trich": "phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở"
     }
    ],
-   "luu_y": "Danh mục không ghi riêng tên tạp hóa. Mức 100 m² theo câu trả lời công dân của Cục Cảnh sát PCCC và CNCH số 1078 ngày 09/04/2026 về cửa hàng tiện lợi; trang này hiểu tạp hóa tương tự, Cục chưa trả lời riêng về tạp hóa. Hai trường hợp có thể bị tính theo mức 30 m² của hàng dễ cháy, nên hỏi Công an phường, xã: tạp hóa riêng từ 30 đến dưới 100 m² bán chủ yếu hàng dễ cháy; cửa hàng trong nhà ở từ 30 đến dưới 50 m² bán hàng dễ cháy. Hàng dễ cháy hay khó cháy xác định theo quy định pháp luật và tính chất thực tế của hàng."
+   "luu_y": "Danh mục không ghi riêng tên tạp hóa. Mức 100 m² theo câu trả lời công dân của Cục Cảnh sát PCCC và CNCH số 1078 ngày 09/04/2026 về cửa hàng tiện lợi; trang này hiểu tạp hóa tương tự, Cục chưa trả lời riêng về tạp hóa. Hai trường hợp có thể bị tính theo mức 30 m² của hàng dễ cháy, nên hỏi Công an phường, xã: tạp hóa riêng từ 30 đến dưới 100 m² bán chủ yếu hàng dễ cháy; cửa hàng trong nhà ở từ 30 đến dưới 50 m² bán hàng dễ cháy. Hàng dễ cháy hay khó cháy xác định theo quy định pháp luật và tính chất thực tế của hàng; chưa rõ thì hỏi Công an phường, xã."
   },
   {
    "ma": "F09",
@@ -607,6 +607,12 @@
      "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
      "vi_tri": "Điều 2 Thông tư 31/2026/TT-BXD",
      "trich": "Thông tư này có hiệu lực kể từ ngày 15 tháng 12 năm 2026 … trong thời hạn 6 tháng kể từ ngày Thông tư này có hiệu lực thi hành, chủ sở hữu nhà chung cư theo quy định của pháp luật nhà ở hoặc tổ chức, cá nhân được ủy quyền phải hoàn thành việc rà soát theo quy định tại điểm 3.3 của quy chuẩn này; trường hợp chưa tuân thủ các quy định của quy chuẩn này thì phải thực hiện sửa chữa, cải tạo công trình"
+    },
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "điểm 3.3",
+     "trich": "Thiết kế về phòng cháy và chữa cháy khu vực để xe điện, khu vực sạc xe điện, khu vực đổi pin đã được cơ quan có thẩm quyền thẩm định hoặc thẩm duyệt, hoặc đáp ứng các yêu cầu của cơ quan có thẩm quyền theo quy định pháp luật về phòng cháy và chữa cháy trước thời điểm quy chuẩn này có hiệu lực, thì tiếp tục thực hiện"
     }
    ],
    "luu_y": "Khu vực sạc đã được thẩm định, thẩm duyệt thiết kế PCCC hoặc đã đáp ứng yêu cầu của cơ quan có thẩm quyền trước ngày 15/12/2026 thì tiếp tục thực hiện; thiết kế đã duyệt nhưng chưa có khu vực sạc thì phải rà soát theo quy chuẩn mới, chưa đạt phải cải tạo (điểm 3.3 bổ sung, Sửa đổi 01:2026 QCVN 04:2021/BXD, Thông tư 31/2026/TT-BXD)."
@@ -648,7 +654,7 @@
    "ma": "F15",
    "chu_de": "kho-xuong",
    "hoi": "Kho chứa hàng, xưởng sản xuất, bãi phế liệu có thuộc diện quản lý về PCCC không?",
-   "tra_loi": "Kho hàng và xưởng sản xuất công nghiệp xét theo hạng nguy hiểm cháy: hạng A, B, C thuộc diện quản lý dù lớn hay nhỏ; hạng D, E thuộc diện khi tổng khối tích từ 2.500 m³ trở lên hoặc tổng diện tích sàn từ 500 m² trở lên. Hàng, vật liệu rắn cháy được như giấy, vải, gỗ, nhựa thường thuộc hạng C; vật liệu không cháy ở trạng thái nguội thuộc hạng E. Kho, xưởng trong nhà đang ở xét theo nhà ở kết hợp sản xuất, kinh doanh: từ 50 m² diện tích phục vụ sản xuất, kinh doanh trở lên. Bãi chứa hàng hóa, vật tư, phế liệu cháy được thuộc diện khi có diện tích từ 500 m² trở lên.",
+   "tra_loi": "Kho hàng và xưởng sản xuất công nghiệp xét theo hạng nguy hiểm cháy: hạng A, B, C thuộc diện quản lý dù lớn hay nhỏ; hạng D, E thuộc diện khi tổng khối tích từ 2.500 m³ trở lên hoặc tổng diện tích sàn từ 500 m² trở lên. Hàng, vật liệu rắn cháy được như giấy, vải, gỗ, nhựa thường thuộc hạng C; vật liệu không cháy ở trạng thái nguội thuộc hạng E. Kho, xưởng trong nhà đang ở xét theo nhà ở kết hợp sản xuất, kinh doanh: từ 50 m² diện tích phục vụ sản xuất, kinh doanh trở lên. Bãi chứa hàng hóa, vật tư, phế liệu cháy được thuộc diện khi có diện tích từ 500 m² trở lên. Nhỏ hơn các mức này vẫn phải bảo đảm an toàn PCCC.",
    "can_cu": [
     {
      "ma_van_ban": "nd-105-2025",
@@ -685,15 +691,21 @@
      "van_ban": "QCVN 06:2022/BXD (Sửa đổi 1:2023)",
      "vi_tri": "Phụ lục C Bảng C.1",
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi) … E Nguy hiểm cháy thấp | Các chất và vật liệu không cháy ở trạng thái nguội"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 7 điểm c",
+     "trich": "Bảo đảm an toàn trong sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt, chất dễ cháy, nổ"
     }
    ],
-   "luu_y": "Xưởng xét theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Nghị định không ghi rõ kho, xưởng hạng A, B, C trong nhà ở dưới 50 m² có thuộc diện hay không; trường hợp này nên hỏi Công an phường, xã. Kho hàng không cháy đựng trong bao bì dễ cháy (như gạch trong thùng các-tông): Cục từng trả lời theo mức từ 300 m² diện tích kinh doanh (câu số 138 ngày 29/07/2025)."
+   "luu_y": "Xưởng xét theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Nghị định không ghi rõ kho, xưởng hạng A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện hay không; trường hợp này nên hỏi Công an phường, xã. Kho hàng không cháy đựng trong bao bì dễ cháy (như gạch trong thùng các-tông): Cục từng trả lời theo mức từ 300 m² diện tích kinh doanh (câu số 138 ngày 29/07/2025)."
   },
   {
    "ma": "F16",
    "chu_de": "kho-xuong",
    "hoi": "Vừa ở vừa làm xưởng sản xuất trong nhà thì cần bảo đảm điều kiện PCCC gì?",
-   "tra_loi": "Nhà ở kết hợp sản xuất, kinh doanh phải: bảo đảm an toàn điện, bếp, nơi thờ cúng như nhà ở; có biển cấm, biển báo, biển chỉ dẫn; khu vực sản xuất hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở. Nếu sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ thì không được bố trí chỗ ngủ trong khu vực sản xuất và phải ngăn cháy với lối thoát nạn của khu vực để ở. Diện tích phục vụ sản xuất, kinh doanh từ 50 m² trở lên thì thuộc diện quản lý về PCCC.",
+   "tra_loi": "Nhà ở kết hợp sản xuất, kinh doanh phải: bảo đảm an toàn điện, bếp, nơi thờ cúng như nhà ở; có phương tiện chữa cháy phù hợp; bố trí, duy trì lối thoát nạn, lối ra khẩn cấp hoặc lối đi bảo đảm thoát nạn; có biển cấm, biển báo, biển chỉ dẫn; khu vực sản xuất, kinh doanh hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở. Nếu sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ thì còn phải: không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh; có phương tiện báo cháy, giải pháp thông gió, thiết bị phát hiện rò rỉ khí nguy hiểm về cháy, nổ phù hợp với công năng, đặc điểm của nhà; ngăn cháy khu vực này với lối thoát nạn của khu vực để ở. Diện tích phục vụ sản xuất, kinh doanh từ 50 m² trở lên thì thuộc diện quản lý về PCCC, còn phải có nội quy, phương án chữa cháy, hồ sơ PCCC, người làm nhiệm vụ PCCC và thiết bị truyền tin báo cháy (chậm nhất ngày 01/7/2027).",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -705,13 +717,49 @@
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
      "vi_tri": "Điều 21 khoản 2",
-     "trich": "Không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh … Khu vực sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ phải được ngăn cháy với lối thoát nạn của khu vực để ở"
+     "trich": "Không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh … Có phương tiện báo cháy, giải pháp thông gió, thiết bị phát hiện sự cố rò rỉ chất khí nguy hiểm về cháy, nổ phù hợp với công năng, đặc điểm của nhà ở kết hợp sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ … Khu vực sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ phải được ngăn cháy với lối thoát nạn của khu vực để ở"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 20 khoản 2",
+     "trich": "Có phương tiện phòng cháy, chữa cháy phù hợp với khả năng, điều kiện thực tế để sẵn sàng chữa cháy, thoát nạn … Bố trí, duy trì lối thoát nạn, lối ra khẩn cấp hoặc lối đi bảo đảm việc thoát nạn"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 6 điểm a",
+     "trich": "Thực hiện quy định tại Điều 20 và Điều 21 của Luật này"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 13 khoản 1 điểm o, khoản 2 điểm i",
+     "trich": "Duy trì lối thoát nạn, lối ra khẩn cấp hoặc lối đi bảo đảm việc thoát nạn … Nội dung kiểm tra theo quy định tại điểm c và điểm d về trang bị phương tiện, duy trì hoạt động của phương tiện phòng cháy, chữa cháy, cứu nạn, cứu hộ và quy định tại các điểm đ, e, i, o và điểm p khoản 1 Điều này"
     },
     {
      "ma_van_ban": "nd-105-2025",
      "van_ban": "NĐ 105/2025/NĐ-CP",
      "vi_tri": "Phụ lục I mục 32",
      "trich": "Nhà ở kết hợp sản xuất, kinh doanh có tổng diện tích phục vụ sản xuất, kinh doanh từ 50 m2 trở lên"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 23 khoản 1",
+     "trich": "Có nội quy phòng cháy, chữa cháy, cứu nạn, cứu hộ phù hợp với từng loại hình cơ sở … Trang bị phương tiện, hệ thống phòng cháy, chữa cháy, cứu nạn, cứu hộ theo quy định của pháp luật … Có phương án chữa cháy, cứu nạn, cứu hộ … phân công người thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 3 điểm g",
+     "trich": "Lập, quản lý hồ sơ về phòng cháy, chữa cháy, cứu nạn, cứu hộ thuộc phạm vi quản lý"
+    },
+    {
+     "ma_van_ban": "nd-105-2025",
+     "van_ban": "NĐ 105/2025/NĐ-CP",
+     "vi_tri": "Điều 27 khoản 2",
+     "trich": "Chậm nhất đến ngày 01 tháng 7 năm 2027, người đứng đầu cơ sở thuộc diện quản lý về phòng cháy, chữa cháy thuộc danh mục quy định tại Phụ lục I kèm theo Nghị định này phải hoàn thành việc trang bị và kết nối thiết bị truyền tin báo cháy"
     },
     {
      "ma_van_ban": "nd-105-2025",
@@ -726,7 +774,7 @@
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi)"
     }
    ],
-   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nghị định 105/2025/NĐ-CP không ghi rõ xưởng hạng nguy hiểm cháy A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện quản lý hay không (xưởng làm hàng giấy, vải, gỗ, nhựa thường thuộc hạng C); trường hợp này nên hỏi Công an phường, xã."
+   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nghị định 105/2025/NĐ-CP không ghi rõ xưởng hạng nguy hiểm cháy A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện quản lý hay không (xưởng làm hàng giấy, vải, gỗ, nhựa thường thuộc hạng C); trường hợp này nên hỏi Công an phường, xã. Dù thuộc diện quản lý hay không, nhà vừa ở vừa sản xuất vẫn phải bảo đảm các điều kiện nêu trong phần trả lời, trừ những việc chỉ dành cho nhà thuộc diện quản lý. Nếu thuộc diện quản lý, xem thêm câu về những việc chủ quán ăn thuộc diện quản lý phải chuẩn bị; cơ sở thuộc diện quản lý đều phải làm các việc chung này."
   },
   {
    "ma": "F17",
@@ -1431,7 +1479,7 @@
    "ma": "F34",
    "chu_de": "khac",
    "hoi": "Sạc xe máy điện, xe đạp điện trong nhà ở hoặc chung cư có được không, cần lưu ý gì?",
-   "tra_loi": "Được, nhưng chỉ dùng bộ sạc bảo đảm quy chuẩn kỹ thuật quốc gia; nơi sạc trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy; khu vực sạc tập trung còn phải có giải pháp ngăn cháy và phương tiện chữa cháy; không để xe cản trở lối thoát nạn. Chung cư: từ 15/12/2026, khu vực sạc ưu tiên ngoài trời, trên mặt đất; chủ sở hữu chung cư hiện hữu phải rà soát khu để, sạc, đổi pin xe điện trong 6 tháng, chưa đạt thì cải tạo. Cục Cảnh sát PCCC và CNCH khuyến cáo: dùng bộ sạc chính hãng; không sạc qua đêm; sạc nơi khô ráo, thoáng, xa vật dễ cháy.",
+   "tra_loi": "Được, nhưng chỉ dùng bộ sạc bảo đảm quy chuẩn kỹ thuật quốc gia; nơi sạc trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy; khu vực sạc tập trung còn phải có giải pháp ngăn cháy và phương tiện chữa cháy; không để xe cản trở lối thoát nạn. Chung cư: từ 15/12/2026, khu vực sạc ưu tiên ngoài trời, trên mặt đất; chủ sở hữu chung cư hiện hữu phải rà soát khu để, sạc, đổi pin xe điện trong 6 tháng, chưa đạt thì cải tạo, trừ khu để, sạc, đổi pin xe điện đã được thẩm duyệt, thẩm định thiết kế PCCC hoặc đã đáp ứng yêu cầu của cơ quan có thẩm quyền trước ngày 15/12/2026 (chung cư đã thẩm duyệt nhưng thiết kế chưa có các khu này thì vẫn phải rà soát). Cục Cảnh sát PCCC và CNCH khuyến cáo: dùng bộ sạc chính hãng; không sạc qua đêm; sạc nơi khô ráo, thoáng, xa vật dễ cháy.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -1456,6 +1504,12 @@
      "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
      "vi_tri": "Điều 2 khoản 1, khoản 2 Thông tư 31/2026/TT-BXD",
      "trich": "Thông tư này có hiệu lực kể từ ngày 15 tháng 12 năm 2026 … Đối với khu vực để xe điện, khu vực sạc xe điện, khu vực đổi pin tại nhà chung cư hiện hữu, trong thời hạn 6 tháng kể từ ngày Thông tư này có hiệu lực thi hành, chủ sở hữu nhà chung cư theo quy định của pháp luật nhà ở hoặc tổ chức, cá nhân được ủy quyền phải hoàn thành việc rà soát … trường hợp chưa tuân thủ các quy định của quy chuẩn này thì phải thực hiện sửa chữa, cải tạo công trình"
+    },
+    {
+     "ma_van_ban": "qcvn-04-2021-bxd-sua-doi-1-2026",
+     "van_ban": "Sửa đổi 01:2026 QCVN 04:2021/BXD",
+     "vi_tri": "điểm 3.3",
+     "trich": "Thiết kế về phòng cháy và chữa cháy khu vực để xe điện, khu vực sạc xe điện, khu vực đổi pin đã được cơ quan có thẩm quyền thẩm định hoặc thẩm duyệt, hoặc đáp ứng các yêu cầu của cơ quan có thẩm quyền theo quy định pháp luật về phòng cháy và chữa cháy trước thời điểm quy chuẩn này có hiệu lực, thì tiếp tục thực hiện"
     }
    ],
    "luu_y": "Cục C07 còn khuyến cáo không sạc khi không có người lớn ở nhà, pin phồng, nứt thì thay. Các lời khuyên cụ thể (không sạc qua đêm, vị trí sạc, dấu hiệu pin) là khuyến cáo của Cục Cảnh sát PCCC và CNCH, không phải điều khoản luật: bài \"An toàn phòng, chống cháy khi sạc xe điện\", mục Hướng dẫn cộng đồng, 24/5/2024, https://canhsatpccc.gov.vn/vi/news/huong-dan-cong-dong/an-toan-phong-chong-chay-khi-sac-xe-dien-614. Khu vực sạc tập trung trong nhà không có giải pháp ngăn cháy bị phạt nặng (xem câu sạc xe trong nhà trọ). Phần chung cư căn cứ Sửa đổi 01:2026 QCVN 04:2021/BXD ban hành kèm Thông tư 31/2026/TT-BXD (hiệu lực 15/12/2026); yêu cầu chi tiết khu vực sạc chung (khoang cháy riêng, báo cháy, chữa cháy tự động…) xem câu về chung cư bố trí chỗ sạc."
