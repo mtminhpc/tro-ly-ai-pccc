@@ -691,6 +691,12 @@
      "van_ban": "QCVN 06:2022/BXD (Sửa đổi 1:2023)",
      "vi_tri": "Phụ lục C Bảng C.1",
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi) … E Nguy hiểm cháy thấp | Các chất và vật liệu không cháy ở trạng thái nguội"
+    },
+    {
+     "ma_van_ban": "luat-55-2024",
+     "van_ban": "Luật 55/2024/QH15",
+     "vi_tri": "Điều 8 khoản 7 điểm c",
+     "trich": "Bảo đảm an toàn trong sử dụng nguồn lửa, nguồn nhiệt, thiết bị, dụng cụ sinh lửa, sinh nhiệt, chất dễ cháy, nổ"
     }
    ],
    "luu_y": "Xưởng xét theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Nghị định không ghi rõ kho, xưởng hạng A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện hay không; trường hợp này nên hỏi Công an phường, xã. Kho hàng không cháy đựng trong bao bì dễ cháy (như gạch trong thùng các-tông): Cục từng trả lời theo mức từ 300 m² diện tích kinh doanh (câu số 138 ngày 29/07/2025)."
@@ -768,7 +774,7 @@
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi)"
     }
    ],
-   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nghị định 105/2025/NĐ-CP không ghi rõ xưởng hạng nguy hiểm cháy A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện quản lý hay không (xưởng làm hàng giấy, vải, gỗ, nhựa thường thuộc hạng C); trường hợp này nên hỏi Công an phường, xã. Dù thuộc diện quản lý hay không, nhà vừa ở vừa sản xuất vẫn phải bảo đảm các điều kiện nêu trong phần trả lời."
+   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nghị định 105/2025/NĐ-CP không ghi rõ xưởng hạng nguy hiểm cháy A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện quản lý hay không (xưởng làm hàng giấy, vải, gỗ, nhựa thường thuộc hạng C); trường hợp này nên hỏi Công an phường, xã. Dù thuộc diện quản lý hay không, nhà vừa ở vừa sản xuất vẫn phải bảo đảm các điều kiện nêu trong phần trả lời, trừ những việc chỉ áp dụng khi diện tích phục vụ sản xuất, kinh doanh từ 50 m² trở lên. Từ 50 m² trở lên, xem thêm câu về những việc chủ quán ăn thuộc diện quản lý phải chuẩn bị; cơ sở thuộc diện quản lý đều phải làm các việc chung này."
   },
   {
    "ma": "F17",
@@ -1473,7 +1479,7 @@
    "ma": "F34",
    "chu_de": "khac",
    "hoi": "Sạc xe máy điện, xe đạp điện trong nhà ở hoặc chung cư có được không, cần lưu ý gì?",
-   "tra_loi": "Được, nhưng chỉ dùng bộ sạc bảo đảm quy chuẩn kỹ thuật quốc gia; nơi sạc trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy; khu vực sạc tập trung còn phải có giải pháp ngăn cháy và phương tiện chữa cháy; không để xe cản trở lối thoát nạn. Chung cư: từ 15/12/2026, khu vực sạc ưu tiên ngoài trời, trên mặt đất; chủ sở hữu chung cư hiện hữu phải rà soát khu để, sạc, đổi pin xe điện trong 6 tháng, chưa đạt thì cải tạo, trừ khu đã được thẩm duyệt, thẩm định thiết kế PCCC hoặc đã đáp ứng yêu cầu của cơ quan có thẩm quyền trước ngày 15/12/2026. Cục Cảnh sát PCCC và CNCH khuyến cáo: dùng bộ sạc chính hãng; không sạc qua đêm; sạc nơi khô ráo, thoáng, xa vật dễ cháy.",
+   "tra_loi": "Được, nhưng chỉ dùng bộ sạc bảo đảm quy chuẩn kỹ thuật quốc gia; nơi sạc trong nhà phải có giải pháp bảo đảm an toàn về phòng cháy; khu vực sạc tập trung còn phải có giải pháp ngăn cháy và phương tiện chữa cháy; không để xe cản trở lối thoát nạn. Chung cư: từ 15/12/2026, khu vực sạc ưu tiên ngoài trời, trên mặt đất; chủ sở hữu chung cư hiện hữu phải rà soát khu để, sạc, đổi pin xe điện trong 6 tháng, chưa đạt thì cải tạo, trừ khu để, sạc, đổi pin xe điện đã được thẩm duyệt, thẩm định thiết kế PCCC hoặc đã đáp ứng yêu cầu của cơ quan có thẩm quyền trước ngày 15/12/2026 (chung cư đã thẩm duyệt nhưng thiết kế chưa có các khu này thì vẫn phải rà soát). Cục Cảnh sát PCCC và CNCH khuyến cáo: dùng bộ sạc chính hãng; không sạc qua đêm; sạc nơi khô ráo, thoáng, xa vật dễ cháy.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
