@@ -687,13 +687,13 @@
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi) … E Nguy hiểm cháy thấp | Các chất và vật liệu không cháy ở trạng thái nguội"
     }
    ],
-   "luu_y": "Xưởng xét theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Nghị định không ghi rõ kho, xưởng hạng A, B, C trong nhà ở dưới 50 m² có thuộc diện hay không; trường hợp này nên hỏi Công an phường, xã. Kho hàng không cháy đựng trong bao bì dễ cháy (như gạch trong thùng các-tông): Cục từng trả lời theo mức từ 300 m² diện tích kinh doanh (câu số 138 ngày 29/07/2025)."
+   "luu_y": "Xưởng xét theo hạng nguy hiểm cháy của nhà phục vụ sản xuất (mục 21 Phụ lục I NĐ 105/2025). Hạng nguy hiểm cháy xác định cho từng gian phòng, nhà theo QCVN 06:2022/BXD Phụ lục C; nên nhờ đơn vị tư vấn hoặc hỏi Cảnh sát PCCC. Nghị định không ghi rõ kho, xưởng hạng A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện hay không; trường hợp này nên hỏi Công an phường, xã. Kho hàng không cháy đựng trong bao bì dễ cháy (như gạch trong thùng các-tông): Cục từng trả lời theo mức từ 300 m² diện tích kinh doanh (câu số 138 ngày 29/07/2025)."
   },
   {
    "ma": "F16",
    "chu_de": "kho-xuong",
    "hoi": "Vừa ở vừa làm xưởng sản xuất trong nhà thì cần bảo đảm điều kiện PCCC gì?",
-   "tra_loi": "Nhà ở kết hợp sản xuất, kinh doanh phải: bảo đảm an toàn điện, bếp, nơi thờ cúng như nhà ở; có biển cấm, biển báo, biển chỉ dẫn; khu vực sản xuất hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở. Nếu sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ thì không được bố trí chỗ ngủ trong khu vực sản xuất và phải ngăn cháy với lối thoát nạn của khu vực để ở. Diện tích phục vụ sản xuất, kinh doanh từ 50 m² trở lên thì thuộc diện quản lý về PCCC.",
+   "tra_loi": "Nhà ở kết hợp sản xuất, kinh doanh phải: bảo đảm an toàn điện, bếp, nơi thờ cúng như nhà ở; có biển cấm, biển báo, biển chỉ dẫn; khu vực sản xuất hàng hóa có nguy cơ cháy, nổ phải có giải pháp ngăn cách hoặc ngăn cháy với khu vực để ở. Nếu sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ thì còn phải: không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh; có phương tiện báo cháy, giải pháp thông gió, thiết bị phát hiện rò rỉ khí nguy hiểm về cháy, nổ phù hợp với nhà; ngăn cháy khu vực này với lối thoát nạn của khu vực để ở. Diện tích phục vụ sản xuất, kinh doanh từ 50 m² trở lên thì thuộc diện quản lý về PCCC.",
    "can_cu": [
     {
      "ma_van_ban": "luat-55-2024",
@@ -705,7 +705,7 @@
      "ma_van_ban": "luat-55-2024",
      "van_ban": "Luật 55/2024/QH15",
      "vi_tri": "Điều 21 khoản 2",
-     "trich": "Không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh … Khu vực sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ phải được ngăn cháy với lối thoát nạn của khu vực để ở"
+     "trich": "Không bố trí chỗ ngủ trong khu vực sản xuất, kinh doanh … Có phương tiện báo cháy, giải pháp thông gió, thiết bị phát hiện sự cố rò rỉ chất khí nguy hiểm về cháy, nổ phù hợp với công năng, đặc điểm của nhà ở kết hợp sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ … Khu vực sản xuất, kinh doanh hàng hóa nguy hiểm về cháy, nổ phải được ngăn cháy với lối thoát nạn của khu vực để ở"
     },
     {
      "ma_van_ban": "nd-105-2025",
@@ -726,7 +726,7 @@
      "trich": "Nguy hiểm cháy | - Các chất lỏng cháy hoặc khó cháy, các chất và vật liệu cháy và khó cháy ở thể rắn (kể cả bụi và sợi)"
     }
    ],
-   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nghị định 105/2025/NĐ-CP không ghi rõ xưởng hạng nguy hiểm cháy A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện quản lý hay không (xưởng làm hàng giấy, vải, gỗ, nhựa thường thuộc hạng C); trường hợp này nên hỏi Công an phường, xã."
+   "luu_y": "Diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên thì thuộc nhóm cơ sở có nguy hiểm về cháy, nổ và phải mua bảo hiểm cháy, nổ bắt buộc. Nghị định 105/2025/NĐ-CP không ghi rõ xưởng hạng nguy hiểm cháy A, B, C đặt trong nhà ở, có diện tích phục vụ sản xuất, kinh doanh dưới 50 m², có thuộc diện quản lý hay không (xưởng làm hàng giấy, vải, gỗ, nhựa thường thuộc hạng C); trường hợp này nên hỏi Công an phường, xã. Dù thuộc diện quản lý hay không, nhà vừa ở vừa sản xuất vẫn phải bảo đảm các điều kiện nêu ở trên."
   },
   {
    "ma": "F17",
