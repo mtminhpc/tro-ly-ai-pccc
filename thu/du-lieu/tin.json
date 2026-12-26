@@ -1,10 +1,32 @@
 {
- "cap_nhat": "2026-12-26T17:18:36+07:00",
+ "cap_nhat": "2026-12-26T23:56:21+07:00",
  "nguon": {
   "ten": "Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM",
   "trang": "https://pccc-congan.hochiminhcity.gov.vn/"
  },
  "tin": [
+  {
+   "ma": "61d82312a29e",
+   "tieu_de": "Tổ chức thực tập phương án chữa cháy và cứu nạn, cứu hộ tại tổ liên gia an toàn PCCC ấp Phú Bình",
+   "ngay": "2026-12-26T14:38:00+07:00",
+   "don_vi": "Đội Chữa cháy và CNCH Khu vực 26",
+   "tom_tat": "Sáng ngày 22/12/2026, UBND xã Hòa Hiệp tổ chức thực tập phương án chữa cháy và cứu nạn, cứu hộ tại Tổ liên gia an toàn phòng cháy, chữa cháy (PCCC) ấp Phú…",
+   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/to-chuc-thuc-tap-phuong-an-chua-chay-va-cuu-2612261439",
+   "anh": "anh/tin/61d82312a29e.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=444696&t=1798296000795",
+   "khu_vuc_24": false
+  },
+  {
+   "ma": "6033ba7640ad",
+   "tieu_de": "Chủ động phòng ngừa, sẵn sàng ứng phó với sự cố cháy, nổ tại trụ sở cơ quan Nhà Nước",
+   "ngay": "2026-12-26T14:34:00+07:00",
+   "don_vi": "Đội Chữa cháy và CNCH Khu vực 26",
+   "tom_tat": "Ngày 26/12/2026, UBND xã Hồ Tràm phối hợp với Đội Chữa cháy và Cứu nạn, cứu hộ khu vực 26 cùng các lực lượng chức năng tổ chức thực tập phương án chữa cháy và…",
+   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/chu-dong-phong-ngua-san-sang-ung-pho-voi-su-2612261436",
+   "anh": "anh/tin/6033ba7640ad.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=444656&t=1798295881784",
+   "khu_vuc_24": false
+  },
   {
    "ma": "0d107b4f9ad2",
    "tieu_de": "Tăng cường tuyên truyền, hướng dẫn công tác bảo đảm an toàn PCCC và CNCH dịp lễ giáng sinh năm 2026",
@@ -57,7 +79,7 @@
    "tom_tat": "Nhằm nâng cao khả năng thường trực sẵn sàng chiến đấu và công tác phối, kết hợp trong tổ chức chữa cháy, hướng dẫn thoát nạn, tìm kiếm cứu nạn, cứu hộ giữa…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/thuc-tap-phuong-an-chua-chay-va-cnch-tai-cang-2612250230",
    "anh": "anh/tin/66d5f0d3d7a9.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=443702&t=1798273777812",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=443702&t=1798283347609",
    "khu_vuc_24": false
   },
   {
@@ -69,28 +91,6 @@
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/phat-huy-thanh-tich-cong-tac-nam-2026-quyet-tam-2612250225",
    "anh": "anh/tin/99bd01851504.webp",
    "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=443662&t=1798165510228",
-   "khu_vuc_24": false
-  },
-  {
-   "ma": "ea18466284d8",
-   "tieu_de": "Tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027",
-   "ngay": "2026-12-25T02:16:00+07:00",
-   "don_vi": "Đội Chữa cháy và CNCH Khu vực 8",
-   "tom_tat": "Ngày 23/12/2026, thực hiện Kế hoạch số 4604/KH-PC07-Đ1 ngày 09/12/2026 của Phòng Cảnh sát PCCC và CNCH (PC07) – Công an TP. Hồ Chí Minh, Đội CC&CNCH Khu vực 8…",
-   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-2612250221",
-   "anh": "anh/tin/ea18466284d8.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=443622&t=1798165330749",
-   "khu_vuc_24": false
-  },
-  {
-   "ma": "c672077bf52e",
-   "tieu_de": "Tuyên truyền an toàn PCCC nâng cao kỹ năng phòng ngừa và xử lý sự cố cháy, nổ trong khu dân cư",
-   "ngay": "2026-12-25T01:12:00+07:00",
-   "don_vi": "Đội Chữa cháy và CNCH Khu vực 15",
-   "tom_tat": "Trước yêu cầu tăng cường công tác phòng ngừa cháy, nổ ngay từ địa bàn dân cư, việc xây dựng các mô hình chữa cháy tại chỗ có ý nghĩa quan trọng trong phát huy…",
-   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/tuyen-truyen-an-toan-pccc-nang-cao-ky-nang-phong-2612250114",
-   "anh": "anh/tin/c672077bf52e.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=443563&t=1798161312041",
    "khu_vuc_24": false
   },
   {
