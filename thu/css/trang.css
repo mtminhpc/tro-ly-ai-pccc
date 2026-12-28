@@ -343,7 +343,7 @@ button:disabled{cursor:not-allowed}
 .c-note .c-h{margin-top:0;color:var(--canh-d)}
 .c-note p{margin:0;font-size:17px;max-width:64ch}
 .c-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule2)}
-.c-disc{margin:0;font:16px/1.6 var(--sans);color:var(--ink2);max-width:72ch}
+.c-disc{margin:0;font:italic 13px/1.5 var(--sans);color:var(--ink2);max-width:72ch}
 .c-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .c-act button{min-height:46px;padding:0 15px;border:1.5px solid var(--edge2);border-radius:6px;background:#fff;font:600 16px/1.2 var(--sans);color:var(--ink)}
 .c-act button:hover{border-color:var(--pri);color:var(--pri)}
@@ -446,7 +446,6 @@ button:disabled{cursor:not-allowed}
 .dlcn-dy{margin:0 0 10px;font-weight:600}
 .dlcn-nut{flex-wrap:nowrap}
 .dlcn-nut .btn{flex:1 1 0;justify-content:center;text-align:center}
-.c-dlcn{margin-top:6px}
 .foot .dlcn-dong{margin-top:6px}
 .anh-xem{display:block;width:100%;height:auto;border:1px solid #C7CFC9;border-radius:6px;background:#FCFCFA}
 
@@ -602,7 +601,7 @@ button:disabled{cursor:not-allowed}
   .c-note{margin-top:12px;padding-left:12px}
   .c-note p{font-size:14px}
   .c-foot{margin-top:12px;padding-top:9px}
-  .c-disc{font-size:12px;line-height:1.5}
+  .c-disc{font-size:11.5px;line-height:1.45}
   .c-act button{min-height:40px;font-size:13.5px}
   .help li.chi-dt{display:grid}
   .c-act button{flex:1 1 auto}

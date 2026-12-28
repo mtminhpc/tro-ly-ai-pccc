@@ -233,13 +233,13 @@ test('hộp: aria đúng, hai nút ngang hàng cùng kiểu (không tô nổi n�
 // DLCN-v4: khớp hộp mới (IP, mã trình duyệt lưu nội bộ, tự động xoá sau 24 giờ)
 const DONG_A = 'Dữ liệu thu thập, kể cả địa chỉ IP, mã trình duyệt, chỉ dùng để trả lời, nâng cấp trang và chống tấn công mạng, chống lạm dụng. Địa chỉ IP, mã trình duyệt được lưu trữ nội bộ, tự động xoá sau 24 giờ. Chi tiết hiện khi anh/chị dùng Trợ lý AI.';
 
-test('dòng thông báo ngắn: ngay dưới miễn trừ chân trang và dưới miễn trừ mỗi thẻ trả lời', () => {
+test('dòng thông báo ngắn: ở miễn trừ chân trang; thẻ trả lời chỉ còn câu miễn trừ (Board 28/12)', () => {
   const mt = html.slice(html.indexOf('<section class="mien-tru"'), html.indexOf('</section>', html.indexOf('<section class="mien-tru"')));
   assert.ok(mt.indexOf(DONG_A) > mt.indexOf('lưu tối đa 90 ngày để cải thiện chất lượng.'), 'chân trang');
   assert.ok(!mt.includes('30 ngày'), 'miễn trừ không còn 30 ngày');
   const t = doc('../thu/js/trang.js');
-  assert.ok(t.includes(DONG_A), 'hằng trong trang.js');
-  assert.match(t, /<p class="c-disc">\$\{DISC_NGAN\}<\/p><p class="c-disc c-dlcn">\$\{DONG_DLCN\}<\/p>/);
+  assert.ok(!t.includes('Dữ liệu thu thập'), 'thẻ trả lời không lặp lại');
+  assert.match(t, /<p class="c-disc">\$\{DISC_NGAN\}<\/p><\/div>/);
 });
 
 test('mã: ghi chú Giai đoạn 2 phải ghi đồng ý ở máy chủ (NĐ 356 Điều 6)', () => {
