@@ -12,6 +12,7 @@ import { docGiayMoi, quenGiayMoi, docNDJSON, layTurnstile, hoiAI, gopYAI, doiKet
 const MA = 'ABCDEFGH'.repeat(3); // mã mẫu 24 ký tự
 const TRANG = 'https://trang.example/thu/';
 const DC = 'https://phuc-vu.example';
+const MAY = '0123456789abcdef'.repeat(2);
 const DY = { ban: 'DLCN-v4', luc: '2026-12-23T02:00:00.000Z' };
 
 const kho = (dau = {}) => {
@@ -64,6 +65,34 @@ test('docGiayMoi: chữ thường, thiếu ký tự thì từ chối; hash tin t
   assert.doesNotThrow(() => quenGiayMoi(khoChan()));
 });
 
+test('maMay: 32 ký tự hex, lưu rồi dùng lại; hỏng khuôn thì thay; quên giấy mời vẫn giữ mã', async () => {
+  const KHUON = /^[0-9a-f]{32}$/;
+  const luu = kho({ giay_moi: MA });
+  const may = goiAI.maMay(luu);
+  assert.match(may, KHUON);
+  assert.equal(luu.m.get('ma_may'), may);
+  quenGiayMoi(luu);
+  assert.equal(goiAI.maMay(luu), may);
+  const daCo = '0f'.repeat(16);
+  assert.equal(goiAI.maMay(kho({ ma_may: daCo })), daCo, 'mã đã lưu từ lần trước');
+  for (const x of ['', 'sai', daCo.toUpperCase(), daCo.slice(1), `${daCo}0`]) {
+    const hong = kho({ ma_may: x });
+    const moi = goiAI.maMay(hong);
+    assert.match(moi, KHUON, x);
+    assert.equal(hong.m.get('ma_may'), moi);
+  }
+  const lanMoKhac = await import('../thu/js/goi-ai.js?lan-mo-khac');
+  assert.notEqual(lanMoKhac.maMay(kho()), may, 'máy khác thì mã khác');
+});
+
+test('maMay: trình duyệt chặn lưu thì giữ một mã trong lần mở trang, không ném', () => {
+  const may = goiAI.maMay(khoChan());
+  assert.match(may, /^[0-9a-f]{32}$/);
+  assert.equal(goiAI.maMay(khoChan()), may);
+  assert.equal(goiAI.maMay(null), may);
+  assert.equal(goiAI.maMay({ ...kho(), setItem: khoChan().setItem }), may, 'đọc được mà không ghi được');
+});
+
 test('docNDJSON: cắt giữa byte chữ "ệ", hai dòng dính khối, dòng cuối không xuống dòng', async () => {
   const b = new TextEncoder().encode('{"buoc":"tim"}\n{"buoc":"soan"}\n{"loai":"tra-loi","noi_dung":"điện"}');
   const i = b.lastIndexOf(0xe1) + 1; // giữa ba byte của "ệ"
@@ -111,7 +140,7 @@ test('hoiAI: gửi đúng khuôn, báo bước thật', async () => {
   const gui = [];
   const buoc = [];
   const r = await hoiAI({
-    diaChi: DC, sitekey: 'k', ma: MA, cau: 'Câu hỏi?', boQuaFaq: false, dongY: DY,
+    diaChi: DC, sitekey: 'k', ma: MA, may: MAY, cau: 'Câu hỏi?', boQuaFaq: false, dongY: DY,
     khiBuoc: (b) => buoc.push(b),
     layTs: async (k, a) => `${k}-${a}`,
     goi: async (u, o) => { gui.push([u, o]); return new Response('{"buoc":"tim"}\n{"loai":"chao","noi_dung":"Chào"}\n'); },
@@ -120,7 +149,7 @@ test('hoiAI: gửi đúng khuôn, báo bước thật', async () => {
   assert.deepEqual(buoc, ['tim']);
   assert.equal(gui[0][0], `${DC}/hoi`);
   assert.equal(gui[0][1].method, 'POST');
-  assert.deepEqual(JSON.parse(gui[0][1].body), { cau: 'Câu hỏi?', ma: MA, dong_y: DY, bo_qua_faq: false, ts: 'k-hoi' });
+  assert.deepEqual(JSON.parse(gui[0][1].body), { cau: 'Câu hỏi?', ma: MA, may: MAY, dong_y: DY, bo_qua_faq: false, ts: 'k-hoi' });
 });
 
 test('hoiAI, gopYAI: chưa đồng ý thì không nạp Turnstile, không gọi; mọi lỗi ra một loai, không ném', async () => {
@@ -135,10 +164,10 @@ test('hoiAI, gopYAI: chưa đồng ý thì không nạp Turnstile, không gọi;
   assert.equal((await hoi({ goi: nem })).loai, 'khong-lien-lac');
   assert.equal((await hoi({ goi: tra('{"loai":"tra-loi"}', 403) })).loai, 'khong-lien-lac');
 
-  const gy = (them) => gopYAI({ diaChi: DC, sitekey: 'k', ma: MA, than: { ma_cau: 'KV24-231226-0001', loai: 'huu-ich' }, layTs: async (k, a) => a, ...them });
+  const gy = (them) => gopYAI({ diaChi: DC, sitekey: 'k', ma: MA, may: MAY, than: { ma_cau: 'KV24-231226-0001', loai: 'huu-ich' }, layTs: async (k, a) => a, ...them });
   let than;
   assert.deepEqual(await gy({ goi: async (u, o) => { than = [u, JSON.parse(o.body)]; return new Response('{"ok":true}'); } }), { ok: true });
-  assert.deepEqual(than, [`${DC}/gop-y`, { ma_cau: 'KV24-231226-0001', loai: 'huu-ich', ma: MA, ts: 'gop-y' }]);
+  assert.deepEqual(than, [`${DC}/gop-y`, { ma_cau: 'KV24-231226-0001', loai: 'huu-ich', ma: MA, may: MAY, ts: 'gop-y' }]);
   assert.equal((await gy({ goi: tra('{"loai":"giay-moi-sai"}') })).loai, 'giay-moi-sai');
   assert.equal((await gy({ goi: tra('{"loi":"x"}', 404) })).loai, 'khong-lien-lac');
   assert.equal((await gy({ goi: tra('không phải JSON') })).loai, 'khong-lien-lac');

@@ -3,7 +3,7 @@ import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTi
 import { taoHud } from './hud.js';
 import { taoBoTriHud } from './bo-tri.js';
 import { taoCongAI, ganHopDLCN, datLienHe, docDongY, KHOA_DLCN, PHIEN_BAN_DLCN } from './dong-y.js';
-import { docGiayMoi, luuGiayMoi, quenGiayMoi, hoiAI, gopYAI, doiKetQua, dongHieuLuc, canhBaoCanCu, CHU_LOAI } from './goi-ai.js';
+import { docGiayMoi, luuGiayMoi, quenGiayMoi, maMay, hoiAI, gopYAI, doiKetQua, dongHieuLuc, canhBaoCanCu, CHU_LOAI } from './goi-ai.js';
 import { chuanHoaCau, homNayVN, ngayNen, theoDoiDoiNgay } from './hieu-luc.js';
 
 const CHU_DE = [
@@ -441,7 +441,7 @@ async function chayAI(q, boQuaFaq, dongY, n, guiLai) {
     datBuoc(i, n);
     nk?.buoc(khoa);
   };
-  let r = await hoiAI({ diaChi: tt.diaChiAI, sitekey: tt.khoaTurnstile, ma: maMoi, cau: q, boQuaFaq, dongY, khiBuoc });
+  let r = await hoiAI({ diaChi: tt.diaChiAI, sitekey: tt.khoaTurnstile, ma: maMoi, may: maMay(luu), cau: q, boQuaFaq, dongY, khiBuoc });
   if (r.loai === 'can-dong-y') {
     if (!guiLai) {
       // máy không nhận bản đồng ý: xoá cờ rồi gửi lại đúng một lần, gui() sẽ mở lại hộp
@@ -533,7 +533,7 @@ function theTraLoiHTML({ kq, q, ma, gio, ai }) {
 /* ---------- Góp ý (chỉ câu trả lời AI mới gửi đi; câu mẫu thì không gửi) ---------- */
 /** Trả '' khi máy đã ghi, ngược lại là câu báo lỗi. */
 async function guiGopY(t, than) {
-  const r = await gopYAI({ diaChi: tt.diaChiAI, sitekey: tt.khoaTurnstile, ma: maMoi, than: { ma_cau: t.ma, ...than } });
+  const r = await gopYAI({ diaChi: tt.diaChiAI, sitekey: tt.khoaTurnstile, ma: maMoi, may: maMay(luu), than: { ma_cau: t.ma, ...than } });
   if (r.ok) return '';
   if (r.loai === 'giay-moi-sai') quenGiayMoi(luu);
   if (r.loai === 'het-luot') return HET_LUOT_GY;

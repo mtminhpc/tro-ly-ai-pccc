@@ -162,11 +162,13 @@ test('lưu trữ bị chặn: vẫn hỏi trọn một câu; chữ từ máy kh�
   assert.equal(t.gui[0][1].dong_y.ban, 'DLCN-v4');
   assert.ok(Date.parse(t.gui[0][1].dong_y.luc));
   assert.equal(t.gui[0][1].ma, MA);
+  assert.match(t.gui[0][1].may, /^[0-9a-f]{32}$/);
 
   t.bam('huu-ich');
   await cho(() => t.$('#ket-qua').querySelector('.c-msg').textContent, 'góp ý');
   assert.equal(t.$('#ket-qua').querySelector('.c-msg').textContent, 'Cảm ơn. Góp ý đã được ghi nhận.');
   assert.deepEqual([t.gui[1][0], t.gui[1][1].loai, t.gui[1][1].ma_cau], [`${DC}/gop-y`, 'huu-ich', AC]);
+  assert.equal(t.gui[1][1].may, t.gui[0][1].may, 'góp ý cùng mã thiết bị với câu hỏi');
 
   t.bam('chua-dung');
   const f = t.$('#gop-y').querySelector('form');
