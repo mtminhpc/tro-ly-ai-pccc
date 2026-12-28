@@ -3,7 +3,8 @@ import { lamSach, coSoCaNhan, locFaq, timMinhHoa, docTrangThai, dongLich, dongTi
 import { taoHud } from './hud.js';
 import { taoBoTriHud } from './bo-tri.js';
 import { taoCongAI, ganHopDLCN, datLienHe, docDongY, KHOA_DLCN, PHIEN_BAN_DLCN } from './dong-y.js';
-import { docGiayMoi, luuGiayMoi, quenGiayMoi, maMay, hoiAI, gopYAI, doiKetQua, dongHieuLuc, canhBaoCanCu, CHU_LOAI } from './goi-ai.js';
+import { docGiayMoi, luuGiayMoi, quenGiayMoi, hoiAI, gopYAI, doiKetQua, dongHieuLuc, canhBaoCanCu, CHU_LOAI } from './goi-ai.js';
+import { maMay, donMaMay } from './ma-may.js';
 import { chuanHoaCau, homNayVN, ngayNen, theoDoiDoiNgay } from './hieu-luc.js';
 
 const CHU_DE = [
@@ -837,6 +838,7 @@ async function khoiDong() {
       hep: HEP,
     });
   } catch { boTri = null; /* lớp trang trí, lỗi thì bỏ qua */ }
+  donMaMay(luu);
   apDungTrangThai();
   datPha('idle');
   khiGo();

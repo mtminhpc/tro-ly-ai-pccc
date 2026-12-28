@@ -45,10 +45,10 @@ async function cho(dk, ten) {
 }
 
 let lanNap = 0;
-async function dungTrang({ tt = { dia_chi_ai: DC, khoa_turnstile: 'khoa-mau' }, hash = `#moi=${MA}`, chanLuu = false, tsHong = false, traLoi = [], mau = [], treo = '', dienThoai = false } = {}) {
+async function dungTrang({ tt = { dia_chi_ai: DC, khoa_turnstile: 'khoa-mau' }, hash = `#moi=${MA}`, chanLuu = false, tsHong = false, traLoi = [], mau = [], treo = '', dienThoai = false, khoDau = {} } = {}) {
   chuVe = [];
   const goc = nut();
-  const kho = new Map();
+  const kho = new Map(Object.entries(khoDau));
   const nem = () => { throw new Error('bị chặn'); };
   const localStorage = chanLuu
     ? { getItem: nem, setItem: nem, removeItem: nem }
@@ -129,6 +129,11 @@ test('trang-thai.json để null: trang không gọi AI, không nạp Turnstile,
   await cho(() => t.$('#gui').disabled, 'bắt đầu trả lời minh hoạ');
   await new Promise((r) => setTimeout(r, 50));
   assert.deepEqual([t.gui.length, t.nap.length, t.kho.has('giay_moi'), t.dia.hash], [0, 0, false, `#moi=${MA}`]);
+});
+
+test('mở trang: mã thiết bị của hôm trước bị xoá ngay, chưa hỏi thì không sinh mã mới', async () => {
+  const t = await dungTrang({ khoDau: { ma_may: `2026-01-02 ${'0f'.repeat(16)}` } });
+  assert.equal(t.kho.has('ma_may'), false);
 });
 
 test('Turnstile không tải được: câu hỏi trở lại ô, có câu báo, nút bấm được', async () => {

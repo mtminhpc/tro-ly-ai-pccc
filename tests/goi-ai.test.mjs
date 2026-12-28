@@ -65,34 +65,6 @@ test('docGiayMoi: chữ thường, thiếu ký tự thì từ chối; hash tin t
   assert.doesNotThrow(() => quenGiayMoi(khoChan()));
 });
 
-test('maMay: 32 ký tự hex, lưu rồi dùng lại; hỏng khuôn thì thay; quên giấy mời vẫn giữ mã', async () => {
-  const KHUON = /^[0-9a-f]{32}$/;
-  const luu = kho({ giay_moi: MA });
-  const may = goiAI.maMay(luu);
-  assert.match(may, KHUON);
-  assert.equal(luu.m.get('ma_may'), may);
-  quenGiayMoi(luu);
-  assert.equal(goiAI.maMay(luu), may);
-  const daCo = '0f'.repeat(16);
-  assert.equal(goiAI.maMay(kho({ ma_may: daCo })), daCo, 'mã đã lưu từ lần trước');
-  for (const x of ['', 'sai', daCo.toUpperCase(), daCo.slice(1), `${daCo}0`]) {
-    const hong = kho({ ma_may: x });
-    const moi = goiAI.maMay(hong);
-    assert.match(moi, KHUON, x);
-    assert.equal(hong.m.get('ma_may'), moi);
-  }
-  const lanMoKhac = await import('../thu/js/goi-ai.js?lan-mo-khac');
-  assert.notEqual(lanMoKhac.maMay(kho()), may, 'máy khác thì mã khác');
-});
-
-test('maMay: trình duyệt chặn lưu thì giữ một mã trong lần mở trang, không ném', () => {
-  const may = goiAI.maMay(khoChan());
-  assert.match(may, /^[0-9a-f]{32}$/);
-  assert.equal(goiAI.maMay(khoChan()), may);
-  assert.equal(goiAI.maMay(null), may);
-  assert.equal(goiAI.maMay({ ...kho(), setItem: khoChan().setItem }), may, 'đọc được mà không ghi được');
-});
-
 test('docNDJSON: cắt giữa byte chữ "ệ", hai dòng dính khối, dòng cuối không xuống dòng', async () => {
   const b = new TextEncoder().encode('{"buoc":"tim"}\n{"buoc":"soan"}\n{"loai":"tra-loi","noi_dung":"điện"}');
   const i = b.lastIndexOf(0xe1) + 1; // giữa ba byte của "ệ"
@@ -246,6 +218,7 @@ test('gopYAI: máy không trả lời, hoặc trả nửa chừng rồi im, thì
 test('CHU_LOAI đúng nguyên văn', () => {
   assert.equal(CHU_LOAI['giay-moi-sai'], 'Mã mời không còn dùng được. Liên hệ người đã gửi mã.');
   assert.equal(CHU_LOAI['khong-lien-lac'], 'Chưa liên lạc được với trợ lý. Câu hỏi vẫn còn trong ô, anh/chị thử lại sau ít phút.');
+  assert.equal(CHU_LOAI['het-luot'], 'Đã hết lượt hỏi hôm nay của thiết bị này hoặc của đường dẫn mời. Mời quay lại ngày mai.');
   assert.deepEqual(Object.keys(CHU_LOAI).sort(), ['giay-moi-sai', 'het-luot', 'khong-lien-lac', 'ngoai-gio', 'qua-nhanh', 'tam-ngung', 'xac-minh-lai']);
 });
 

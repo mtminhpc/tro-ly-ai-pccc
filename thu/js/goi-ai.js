@@ -3,8 +3,6 @@
 
 const KHOA_MOI = 'giay_moi';
 const KHUON_MOI = /^[A-Z2-7]{24}$/;
-const KHOA_MAY = 'ma_may';
-const KHUON_MAY = /^[0-9a-f]{32}$/;
 const KICH_BAN = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 // Hạn chờ (mili giây): header của /hoi; im lặng giữa hai dòng (máy gửi dòng nhịp mỗi 15 giây); cả lượt góp ý
@@ -17,7 +15,7 @@ export const CHU_LOAI = {
   'khong-lien-lac': 'Chưa liên lạc được với trợ lý. Câu hỏi vẫn còn trong ô, anh/chị thử lại sau ít phút.',
   'qua-nhanh': 'Anh/chị gửi hơi nhanh. Chờ một phút rồi thử lại.',
   'xac-minh-lai': 'Chưa xác minh được trình duyệt. Anh/chị tải lại trang rồi gửi lại.',
-  'het-luot': 'Anh/chị đã dùng hết lượt hỏi hôm nay. Mời quay lại ngày mai.',
+  'het-luot': 'Đã hết lượt hỏi hôm nay của thiết bị này hoặc của đường dẫn mời. Mời quay lại ngày mai.',
 };
 
 export function luuGiayMoi(luu, ma) {
@@ -43,19 +41,6 @@ export function docGiayMoi(diaChiTrang, luu, xoaHash) {
 
 export function quenGiayMoi(luu) {
   try { luu?.removeItem(KHOA_MOI); } catch { /* không lưu được thì cũng không có gì để quên */ }
-}
-
-let mayNho = null; // mã thiết bị của lần mở trang này, dùng khi trình duyệt chặn lưu
-
-/** Mã thiết bị ngẫu nhiên để tính lượt riêng từng máy; quên giấy mời KHÔNG xoá mã này, nếu không là có thêm lượt. */
-export function maMay(luu) {
-  try {
-    const ma = luu?.getItem(KHOA_MAY) ?? '';
-    if (KHUON_MAY.test(ma)) return ma;
-  } catch { /* không đọc được: dùng mã trong bộ nhớ */ }
-  mayNho ??= Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
-  try { luu?.setItem(KHOA_MAY, mayNho); } catch { /* trình duyệt chặn lưu: chỉ dùng được trong lần mở này */ }
-  return mayNho;
 }
 
 /** Đọc từng dòng NDJSON, gọi khiDong cho mỗi dòng, khiNhan mỗi lần có dữ liệu về; trả đối tượng cuối có `loai`. */
