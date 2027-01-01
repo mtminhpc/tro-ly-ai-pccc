@@ -1,10 +1,54 @@
 {
- "cap_nhat": "2027-01-01T10:53:25+07:00",
+ "cap_nhat": "2027-01-01T22:55:36+07:00",
  "nguon": {
   "ten": "Phòng Cảnh sát PCCC và CNCH – Công an TP.HCM",
   "trang": "https://pccc-congan.hochiminhcity.gov.vn/"
  },
  "tin": [
+  {
+   "ma": "75c6ac7a4a7e",
+   "tieu_de": "TPHCM: Xử lý người đàn ông đốt rác không trông coi gây cháy",
+   "ngay": "2027-01-01T13:12:00+07:00",
+   "don_vi": "Đội Chữa cháy và CNCH Khu vực 12",
+   "tom_tat": "Ngày 01/01/2027, gia đình ông Nguyễn Văn C (ngụ tại Khu phố 4, phường Trung Mỹ Tây), có dọn dẹp, trang hoàng nhà cửa để ngày hôm sau tổ chức tiệc cưới cho con…",
+   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/tphcm-xu-ly-nguoi-dan-ong-dot-rac-khong-trong-2701011314",
+   "anh": "anh/tin/75c6ac7a4a7e.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452911&t=1798809272878",
+   "khu_vuc_24": false
+  },
+  {
+   "ma": "34feccb87223",
+   "tieu_de": "Đội CC&CNCH Khu vực 16 triển khai đồng bộ các hoạt động tuyên truyền, thực tập PCCC và bảo đảm an toàn dịp Tết Nguyên đán Đinh Mùi năm 2027",
+   "ngay": "2027-01-01T08:17:00+07:00",
+   "don_vi": "Đội Chữa cháy và CNCH Khu vực 16",
+   "tom_tat": "Thực hiện cao điểm bảo đảm an toàn phòng cháy, chữa cháy và cứu nạn, cứu hộ (PCCC và CNCH) dịp cuối năm và chuẩn bị đón Tết Nguyên đán Đinh Mùi năm 2027, Đội…",
+   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/doi-cc-cnch-khu-vuc-16-trien-khai-dong-bo-2701010820",
+   "anh": "anh/tin/34feccb87223.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452691&t=1798791695179",
+   "khu_vuc_24": false
+  },
+  {
+   "ma": "3df83bf53487",
+   "tieu_de": "TOÀN DÂN PHÒNG CHÁY CHỮA CHÁY - SẮP LÊN SÓNG SỐ ĐẦU TIÊN NĂM 2027",
+   "ngay": "2027-01-01T08:12:00+07:00",
+   "don_vi": "",
+   "tom_tat": "FORMAT HOÀN TOÀN MỚI Chuyên mục truyền hình về phòng cháy, chữa cháy và cứu nạn, cứu hộ. Do Công an TP. Hồ Chí Minh phối hợp với Đài Truyền hình TP. Hồ Chí…",
+   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/toan-dan-phong-chay-chua-chay-sap-len-song-so-2701010814",
+   "anh": "anh/tin/3df83bf53487.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452625&t=1798791308134",
+   "khu_vuc_24": false
+  },
+  {
+   "ma": "b2c5951c729c",
+   "tieu_de": "Cư dân tại Fist Home phường An Phú Đông, TP.HCM lần đầu trải nghiệm thực tập chữa cháy ngay trong đêm giao thừa 2027",
+   "ngay": "2027-01-01T03:22:00+07:00",
+   "don_vi": "Đội Chữa cháy và CNCH Khu vực 12",
+   "tom_tat": "Cháy xảy ra trong đêm luôn đi cùng với biết bao khó khăn trong quá trình cứu chữa và thoát nạn, không chỉ với lực lượng tại chỗ mà thử thách với cả lực lượng…",
+   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/cu-dan-tai-fist-home-phuong-an-phu-dong-tp.hcm-2701010324",
+   "anh": "anh/tin/b2c5951c729c.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452565&t=1798773875765",
+   "khu_vuc_24": false
+  },
   {
    "ma": "f5399d8ac131",
    "tieu_de": "Chủ động phòng cháy, an toàn sử dụng điện trong dịp tết dương lịch và tết Nguyên Đán 2027.",
@@ -24,7 +68,7 @@
    "tom_tat": "Sáng 31/12/2026, Trường Mầm non Sơn Ca, xã Long Hải, phối hợp với Đội Chữa cháy và cứu nạn, cứu hộ Khu vực 28 thuộc Phòng Cảnh sát phòng cháy, chữa cháy và…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/truong-mam-non-son-ca-to-chuc-trai-nghiem-ky-2701010120",
    "anh": "anh/tin/c15b047cc04c.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452377&t=1798766415339",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452377&t=1798778234938",
    "khu_vuc_24": false
   },
   {
@@ -46,7 +90,7 @@
    "tom_tat": "Sáng 31/12/2026, tiếp tục thực hiện đợt cao điểm tuyên truyền, bảo đảm an toàn phòng cháy, chữa cháy trước trong và tết Đinh Mùi 2027. Đội Chữa cháy và cứu…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/tiep-tuc-cao-diem-tuyen-truyen-phong-chay-chua-chay-2701010103",
    "anh": "anh/tin/75c4b776341f.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452288&t=1798765494479",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452288&t=1798808441604",
    "khu_vuc_24": false
   },
   {
@@ -57,40 +101,7 @@
    "tom_tat": "Nhằm nâng cao nhận thức, ý thức trách nhiệm và trang bị kiến thức, kỹ năng về phòng cháy, chữa cháy và cứu nạn, cứu hộ cho lực lượng nòng cốt tại cơ sở và…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/tuyen-truyen-an-toan-pccc-dip-le-tet-mua-hanh-2701010059",
    "anh": "anh/tin/fb0db9b1d393.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452248&t=1798765207810",
-   "khu_vuc_24": false
-  },
-  {
-   "ma": "4770af3b9ae3",
-   "tieu_de": "Hội nghị tổng kết công tác năm 2026 và triển khai nghị quyết, giải pháp, nhiệm vụ trọng tâm năm 2027",
-   "ngay": "2027-01-01T00:51:00+07:00",
-   "don_vi": "Đội Chữa cháy và CNCH Khu vực 24",
-   "tom_tat": "Chiều ngày 18/12/2026, Đội chữa cháy và cứu trợ, cứu hộ Khu vực 24 -Phòng Cảnh sát Cháy và CNCH - Công an Thành phố Hồ Chí Minh tổ chức Hội nghị tổng hợp công…",
-   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/hoi-nghi-tong-ket-cong-tac-nam-2026-va-trien-2701010052",
-   "anh": "anh/tin/4770af3b9ae3.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452208&t=1798764793763",
-   "khu_vuc_24": true
-  },
-  {
-   "ma": "3ad987b04cfb",
-   "tieu_de": "Tăng cường hiệp đồng liên lực lượng trong công tác PCCC và CNCH trên địa bàn xã Long Hải",
-   "ngay": "2026-12-31T06:16:00+07:00",
-   "don_vi": "Đội Chữa cháy và CNCH Khu vực 28",
-   "tom_tat": "Chiều ngày 30/12/2026, tại trụ sở Đồn Biên phòng Phước Tỉnh, Đội Chữa cháy và Cứu nạn, cứu hộ Khu vực 28 tổ chức Hội nghị triển khai và ký kết Quy chế phối…",
-   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/tang-cuong-hiep-dong-lien-luc-luong-trong-cong-tac-2612310618",
-   "anh": "anh/tin/3ad987b04cfb.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=451062&t=1798697921384",
-   "khu_vuc_24": false
-  },
-  {
-   "ma": "f4b4a82db4ca",
-   "tieu_de": "Đối thoại về dùng điện an toàn, phòng cháy từ khu phố tại phường Bảy Hiền",
-   "ngay": "2026-12-31T02:12:00+07:00",
-   "don_vi": "Đội Chữa cháy và CNCH Khu vực 14",
-   "tom_tat": "Thực hiện ý kiến chỉ đạo của đồng chí Đại tá Trần Trung Hiếu – Trưởng phòng Cảnh sát PCCC và CNCH – Công an Thành phố Hồ Chí Minh tại Hội nghị tổng kết công…",
-   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/doi-thoai-ve-dung-dien-an-toan-phong-chay-tu-2612310214",
-   "anh": "anh/tin/f4b4a82db4ca.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=450306&t=1798683278651",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452248&t=1798783263643",
    "khu_vuc_24": false
   },
   {
@@ -145,7 +156,7 @@
    "tom_tat": "Những ngày cận kề lễ Giáng sinh (Noel), không khí lễ hội đang tràn ngập khắp các tuyến phố, trung tâm thương mại, cơ sở tôn giáo và từng hộ gia đình. Tuy…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/can-trong-hiem-hoa-chay-no-mua-giang-sinh-dung-2612231001",
    "anh": "anh/tin/06c510ef3423.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=442809&t=1798752793906",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=442809&t=1798802584978",
    "khu_vuc_24": false
   },
   {
@@ -211,7 +222,7 @@
    "tom_tat": "Sáng ngày 03/12, Đội Chữa cháy và Cứu nạn cứu hộ Khu vực 3 (Đội CC&CNCH KV3) tổ chức lớp tuyên truyền phòng ngừa cháy, nổ trong kinh doanh, sử dụng khí dầu mỏ…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/125-dai-dien-co-so-kinh-doanh-nam-vung-cach-2612030801",
    "anh": "anh/tin/dd10d1a9a90b.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=431697&t=1798763330312",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=431697&t=1798798117092",
    "khu_vuc_24": false
   },
   {
@@ -299,18 +310,7 @@
    "tom_tat": "Chủ động nhận diện nguy cơ, hướng dẫn khắc phục và đưa kiến thức phòng cháy đến từng gia đình, cơ sở là những nội dung được Phòng Cảnh sát PCCC và CNCH, Công…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/tang-cuong-phoi-hop-lien-nganh-phong-ngua-chay-no-2610230329",
    "anh": "anh/tin/ee897dae7b38.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=365480&t=1798757988721",
-   "khu_vuc_24": false
-  },
-  {
-   "ma": "f2e104eef590",
-   "tieu_de": "Công an TPHCM ra mắt “Tổ tiếp nhận, xử lý thông tin khẩn cấp” và “Câu lạc bộ Khoa học - Công nghệ”",
-   "ngay": "2026-10-20T05:53:00+07:00",
-   "don_vi": "",
-   "tom_tat": "Sáng 20/10/2026, Công an TPHCM tổ chức Lễ ra mắt “Tổ tiếp nhận, xử lý thông tin khẩn cấp” và “Câu lạc bộ Khoa học công nghệ Công an TPHCM”. Đây là hai mô hình…",
-   "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/cong-an-tphcm-ra-mat-to-tiep-nhan-xu-ly-2610200606",
-   "anh": "anh/tin/f2e104eef590.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=362655&t=1798691954327",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=365480&t=1798804065422",
    "khu_vuc_24": false
   },
   {
@@ -321,7 +321,7 @@
    "tom_tat": "Trong bối cảnh tình hình cháy, nổ trên cả nước vẫn tiềm ẩn nhiều nguy cơ, việc nâng cao kỹ năng phòng ngừa và xử lý sự cố ngay từ cơ sở đang trở thành yêu cầu…",
    "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/xay-dung-la-chan-an-toan-tu-co-so-to-2607200332",
    "anh": "anh/tin/3b1c899de39b.webp",
-   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=269755&t=1798519105186",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=269755&t=1798802899224",
    "khu_vuc_24": false
   },
   {

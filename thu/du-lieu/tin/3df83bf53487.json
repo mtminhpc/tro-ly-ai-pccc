@@ -1,0 +1,66 @@
+{
+ "ma": "3df83bf53487",
+ "tieu_de": "TOÀN DÂN PHÒNG CHÁY CHỮA CHÁY - SẮP LÊN SÓNG SỐ ĐẦU TIÊN NĂM 2027",
+ "ngay": "2027-01-01T08:12:00+07:00",
+ "don_vi": "",
+ "lien_ket": "https://pccc-congan.hochiminhcity.gov.vn/w/toan-dan-phong-chay-chua-chay-sap-len-song-so-2701010814",
+ "cap_nhat": "2027-01-01T22:55:36+07:00",
+ "khoi": [
+  {
+   "loai": "anh",
+   "anh": "anh/tin/3df83bf53487-1.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/image/journal/article?img_id=452625&t=1798791308134",
+   "chu_thich": "",
+   "rong": 400,
+   "cao": 500
+  },
+  {
+   "loai": "doan",
+   "chu": "FORMAT HOÀN TOÀN MỚI",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Chuyên mục truyền hình về phòng cháy, chữa cháy và cứu nạn, cứu hộ. Do Công an TP. Hồ Chí Minh phối hợp với Đài Truyền hình TP. Hồ Chí Minh thực hiện.",
+   "dam": false
+  },
+  {
+   "loai": "anh",
+   "anh": "anh/tin/3df83bf53487-2.webp",
+   "anh_goc": "https://pccc-congan.hochiminhcity.gov.vn/documents/d/pc07/982455529_1914724189949092_8638845465537471810_n-jpg",
+   "chu_thich": "",
+   "rong": 960,
+   "cao": 1200
+  },
+  {
+   "loai": "doan",
+   "chu": "Chuyên mục truyền hình về phòng cháy, chữa cháy và cứu nạn, cứu hộ. Do Công an Thành phố Hồ Chí Minh phối hợp với Đài Phát thanh và truyền hình Thanh phố Hồ Chí Minh thực hiện.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Từ những câu chuyện thực tế, chuyên mục giúp quý vị nhận biết nguy cơ cháy, nổ, hiểu quy định pháp luật và biết cách ứng phó, thoát nạn để bảo vệ mình và người thân.",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "LỊCH PHÁT SÓNG HẰNG TUẦN",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "* HTV9 - 08h30 thứ Sáu",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "* HTV1 - 08h55 thứ Năm | 20h00 thứ Bảy | 12h30 Chủ nhật",
+   "dam": false
+  },
+  {
+   "loai": "doan",
+   "chu": "Kính mời các đồng chí, quý khán giả và bà con cùng đón xe",
+   "dam": false
+  }
+ ]
+}
